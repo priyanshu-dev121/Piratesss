@@ -22,7 +22,13 @@ export async function findImageReferences(
     exclude && exclude.resourceType === type ? { _id: { $ne: exclude.id } } : {};
 
   const [players, mgmt, achievements, jerseys, media, news, sponsors] = await Promise.all([
-    Player.countDocuments({ 'profileImage.public_id': publicId, ...notSelf('Player') }),
+    Player.countDocuments({
+      $or: [
+        { 'profileImage.public_id': publicId },
+        { 'galleryImages.public_id': publicId },
+      ],
+      ...notSelf('Player'),
+    }),
     ManagementMember.countDocuments({ 'profileImage.public_id': publicId, ...notSelf('Management') }),
     Achievement.countDocuments({
       $or: [

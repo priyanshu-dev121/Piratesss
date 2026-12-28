@@ -16,6 +16,8 @@ export interface IPlayer extends Document {
   ign: string;
   realName: string;
   profileImage: IImageAsset;
+  galleryImages: IImageAsset[];
+  gameplayVideos: string[];
   role: PlayerRole;
   jerseyNumber: string;
   biography: string;
@@ -36,6 +38,8 @@ const playerSchema = new Schema<IPlayer>(
     ign: { type: String, required: true, trim: true, maxlength: 60 },
     realName: { type: String, required: true, trim: true, maxlength: 100 },
     profileImage: { type: imageAssetSchema, default: () => ({ secure_url: '', public_id: '' }) },
+    galleryImages: { type: [imageAssetSchema], default: [] },
+    gameplayVideos: { type: [String], default: [] },
     role: {
       type: String,
       required: true,

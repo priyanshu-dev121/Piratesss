@@ -202,6 +202,14 @@ function mapPlayer(raw: Record<string, unknown>, idx: number): Player {
     status: rosterType,
     tenure: rosterType === 'former' ? 'Former Player' : rosterType === 'substitute' ? 'Substitute Roster' : 'Active Roster',
     image: extractImageUrl(raw.profileImage),
+    galleryImages: Array.isArray(raw.galleryImages)
+      ? (raw.galleryImages as unknown[])
+          .map(extractImageUrl)
+          .filter((u): u is string => Boolean(u))
+      : [],
+    gameplayVideos: Array.isArray(raw.gameplayVideos)
+      ? (raw.gameplayVideos as unknown[]).map((v) => String(v || '').trim()).filter(Boolean)
+      : [],
     bio: String(raw.biography ?? ''),
     notes: [],
     socials: Array.isArray(raw.socialLinks) ? (raw.socialLinks as SocialLink[]) : [],

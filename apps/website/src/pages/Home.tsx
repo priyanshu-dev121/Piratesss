@@ -241,10 +241,13 @@ export const Home: React.FC = () => {
                             <a
                               key={s.label}
                               href={s.url}
+                              target={s.url.startsWith('http') ? '_blank' : undefined}
+                              rel={s.url.startsWith('http') ? 'noreferrer' : undefined}
+                              onClick={(e) => e.stopPropagation()}
                               aria-label={`${player.ign} ${s.label}`}
-                              className="text-pewter transition-colors hover:text-brass"
+                              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-obsidian/75 text-mist/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/65 hover:bg-brass/15 hover:text-brass"
                             >
-                              <SocialIcon platform={s.platform} className="h-3.5 w-3.5" />
+                              <SocialIcon platform={s.platform} className="h-5 w-5" />
                             </a>
                           ))}
                         </div>

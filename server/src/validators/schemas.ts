@@ -68,6 +68,12 @@ export const playerSchema = z.object({
   ign: z.string().trim().min(1).max(60),
   realName: z.string().trim().min(1).max(100),
   profileImage: imageAssetInputSchema,
+  galleryImages: imageAssetArraySchema,
+  gameplayVideos: z
+    .array(z.string().trim().max(500))
+    .optional()
+    .default([])
+    .transform((items) => items.filter(Boolean)),
   role: z.enum(['IGL', 'Rusher', 'Support', 'Sniper', 'Substitute']),
   jerseyNumber: z.string().trim().max(10).optional().default('—'),
   biography: z.string().trim().max(2000).optional().default(''),

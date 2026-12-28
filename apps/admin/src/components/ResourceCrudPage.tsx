@@ -423,7 +423,7 @@ export const ResourceCrudPage: React.FC<ResourceCrudPageProps> = ({
                       ? field.resolveFolder(formState)
                       : field.folder || endpoint;
                     const labelHint = String(
-                      formState.productName || formState.tournamentName || formState.title || ''
+                      formState.ign || formState.productName || formState.tournamentName || formState.title || ''
                     );
                     const arr = Array.isArray(val) ? (val as ImageAsset[]) : [];
                     return (

@@ -12,6 +12,8 @@ export interface Player {
   status: RosterStatus;
   tenure: string;
   image?: string;
+  galleryImages?: string[];
+  gameplayVideos?: string[];
   bio: string;
   notes: string[];
   socials: SocialLink[];
