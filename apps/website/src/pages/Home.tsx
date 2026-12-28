@@ -7,6 +7,7 @@ import { Hero } from '../components/Hero/Hero';
 import { PlaceholderFrame } from '../components/Brand/PlaceholderFrame';
 import { SpotlightCard } from '../components/Brand/SpotlightCard';
 import { SocialIcon } from '../components/Brand/SocialIcon';
+import { ManagementProfileModal } from '../components/Management/ManagementProfileModal';
 
 const bandMotion = {
   initial: { opacity: 0, y: 20 },
@@ -51,6 +52,7 @@ export const Home: React.FC = () => {
   const latestNews = news.slice(0, 3);
   const [jerseySide, setJerseySide] = useState<'front' | 'back'>('front');
   const [jerseySize, setJerseySize] = useState<string>('M');
+  const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null);
 
   return (
     <main className="bg-transparent">
@@ -367,56 +369,87 @@ export const Home: React.FC = () => {
 
                 <div className="grid grid-cols-1 gap-3.5 sm:gap-5 md:grid-cols-3">
                   {commandStaff.map((member) => (
-                    <SpotlightCard
+                    <div
                       key={member.id}
-                      className="hud-corners group grid grid-cols-12 items-stretch overflow-hidden bg-gradient-to-br from-[#0F141B] via-slatebase to-[#0B0F14]"
+                      role="button"
+                      tabIndex={0}
+                      onClick={() => setSelectedStaffId(member.id)}
+                      onKeyDown={(e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                          e.preventDefault();
+                          setSelectedStaffId(member.id);
+                        }
+                      }}
+                      aria-label={`View profile for ${member.name} — ${member.designation}`}
+                      className="cursor-pointer text-left focus:outline-none"
                     >
-                      <div className="relative col-span-4 sm:col-span-5">
-                        <PlaceholderFrame
-                          src={member.image}
-                          alt={member.designation}
-                          aspectClass="aspect-[4/5] h-full"
-                          slotLabel={member.designation.toUpperCase()}
-                          variant="portrait"
-                        />
-                      </div>
-                      <div className="relative z-10 col-span-8 flex flex-col justify-between p-3.5 sm:col-span-7 sm:p-5">
-                        <div>
-                          <span
-                            className={
-                              member.department === 'Executive'
-                                ? 'role-badge-brass'
-                                : 'role-badge-sea'
-                            }
-                          >
-                            {member.department}
-                          </span>
-                          <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-tidal sm:mt-3.5 sm:text-[10px] sm:tracking-[0.2em]">
-                            {member.designation}
-                          </p>
-                          <h4 className="mt-0.5 font-display text-base font-medium text-mist transition-colors group-hover:text-brass sm:mt-1 sm:text-xl">
-                            {member.name}
-                          </h4>
-                          <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-pewter sm:mt-2 sm:text-xs">
-                            {member.description}
-                          </p>
+                      <SpotlightCard className="hud-corners group grid h-full grid-cols-12 items-stretch overflow-hidden bg-gradient-to-br from-[#0F141B] via-slatebase to-[#0B0F14] transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_22px_55px_-22px_rgba(200,169,120,0.28)]">
+                        <div className="relative col-span-4 overflow-hidden sm:col-span-5">
+                          <PlaceholderFrame
+                            src={member.image}
+                            alt={member.designation}
+                            aspectClass="aspect-[4/5] h-full"
+                            slotLabel={member.designation.toUpperCase()}
+                            variant="portrait"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-y-0 -left-full w-2/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.14] to-transparent opacity-0 transition-all duration-700 ease-out group-hover:translate-x-[260%] group-hover:opacity-100"
+                          />
                         </div>
-                        <div className="mt-3 flex items-center gap-1.5 border-t border-hairline pt-2.5 sm:mt-4 sm:gap-2 sm:pt-3">
-                          {member.socials.slice(0, 3).map((s) => (
-                            <a
-                              key={s.label}
-                              href={s.url}
-                              target={s.url.startsWith('http') ? '_blank' : undefined}
-                              rel={s.url.startsWith('http') ? 'noreferrer' : undefined}
-                              aria-label={`${member.designation} ${s.label}`}
-                              className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-mist/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/60 hover:bg-brass/15 hover:text-brass sm:h-9 sm:w-9"
-                            >
-                              <SocialIcon platform={s.platform} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
-                            </a>
-                          ))}
+                        <div className="relative z-10 col-span-8 flex flex-col justify-between p-3.5 sm:col-span-7 sm:p-5">
+                          <div>
+                            <div className="flex items-center justify-between gap-2">
+                              <span
+                                className={
+                                  member.department === 'Executive'
+                                    ? 'role-badge-brass'
+                                    : 'role-badge-sea'
+                                }
+                              >
+                                {member.department}
+                              </span>
+                              <span className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-pewter transition-all duration-300 group-hover:border-brass/60 group-hover:bg-brass/15 group-hover:text-brass sm:h-7 sm:w-7">
+                                <ArrowUpRight className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 sm:h-3.5 sm:w-3.5" />
+                              </span>
+                            </div>
+                            <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-tidal sm:mt-3.5 sm:text-[10px] sm:tracking-[0.2em]">
+                              {member.designation}
+                            </p>
+                            <h4 className="mt-0.5 font-display text-base font-medium text-mist transition-colors group-hover:text-brass sm:mt-1 sm:text-xl">
+                              {member.name}
+                            </h4>
+                            <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-pewter sm:mt-2 sm:text-xs">
+                              {member.description}
+                            </p>
+                          </div>
+                          <div className="mt-3 flex items-center justify-between gap-2 border-t border-hairline pt-2.5 sm:mt-4 sm:pt-3">
+                            <div className="flex items-center gap-1.5 sm:gap-2">
+                              {member.socials.slice(0, 3).map((s) => (
+                                <a
+                                  key={s.label}
+                                  href={s.url}
+                                  target={s.url.startsWith('http') ? '_blank' : undefined}
+                                  rel={s.url.startsWith('http') ? 'noreferrer' : undefined}
+                                  onClick={(e) => e.stopPropagation()}
+                                  aria-label={`${member.designation} ${s.label}`}
+                                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-mist/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/60 hover:bg-brass/15 hover:text-brass sm:h-9 sm:w-9"
+                                >
+                                  <SocialIcon platform={s.platform} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+                                </a>
+                              ))}
+                            </div>
+                            <span className="font-mono text-[9px] uppercase tracking-[0.16em] text-pewter transition-colors group-hover:text-brass">
+                              View →
+                            </span>
+                          </div>
                         </div>
-                      </div>
-                    </SpotlightCard>
+                      </SpotlightCard>
+                    </div>
                   ))}
                 </div>
               </div>
@@ -827,6 +860,11 @@ export const Home: React.FC = () => {
           </motion.div>
         </section>
       )}
+      <ManagementProfileModal
+        members={commandStaff}
+        selectedId={selectedStaffId}
+        onSelectId={setSelectedStaffId}
+      />
     </main>
   );
 };
