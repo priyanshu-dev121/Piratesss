@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, MessageCircle, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { Hero } from '../components/Hero/Hero';
@@ -42,6 +42,8 @@ export const Home: React.FC = () => {
   const mediaPreview = media.slice(0, 3);
   const featuredJersey = merch[0];
   const latestNews = news.slice(0, 3);
+  const [jerseySide, setJerseySide] = useState<'front' | 'back'>('front');
+  const [jerseySize, setJerseySize] = useState<string>('M');
 
   return (
     <main className="bg-transparent">
@@ -446,67 +448,175 @@ export const Home: React.FC = () => {
         </section>
       )}
 
-      {/* SECTION 6: MERCHANDISE */}
+      {/* SECTION 6: MERCHANDISE DROP SHOWCASE */}
       {v.jerseys && featuredJersey && (
-        <section className="border-b border-hairline bg-slatebase/45 py-20 backdrop-blur-[2px] lg:py-24">
+        <section className="relative border-b border-hairline bg-slatebase/45 py-20 backdrop-blur-[2px] lg:py-24">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                'radial-gradient(ellipse 46% 52% at 28% 50%, rgba(91,96,214,0.14), transparent 68%), radial-gradient(ellipse 42% 45% at 72% 50%, rgba(200,169,120,0.08), transparent 70%)',
+            }}
+          />
           <motion.div
             {...bandMotion}
-            className="editorial-container grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
+            className="editorial-container relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-12"
           >
             <div className="lg:col-span-5">
-              <SpotlightCard className="rounded-2xl bg-obsidian">
-                <Link to={`/merch/${featuredJersey.id}`} className="block">
+              <SpotlightCard className="hud-corners group relative overflow-hidden rounded-2xl bg-[#070C17]/95 p-3 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.9),0_0_55px_-28px_rgba(91,96,214,0.28)]">
+                <Link to={`/merch/${featuredJersey.id}`} className="relative block overflow-hidden rounded-xl">
                   <PlaceholderFrame
-                    src={featuredJersey.frontImage}
-                    alt={featuredJersey.name}
-                    aspectClass="aspect-[4/5]"
-                    slotLabel={featuredJersey.code}
+                    src={
+                      jerseySide === 'back' && featuredJersey.backImage
+                        ? featuredJersey.backImage
+                        : featuredJersey.frontImage
+                    }
+                    alt={`${featuredJersey.name} (${jerseySide} view)`}
+                    aspectClass="aspect-[3/4] rounded-xl"
+                    slotLabel={`${featuredJersey.code} · ${jerseySide.toUpperCase()}`}
                     variant="product"
                   />
+                  <span className="role-badge-brass absolute left-3.5 top-3.5 z-10">
+                    {featuredJersey.code} · {featuredJersey.availability}
+                  </span>
                 </Link>
+
+                {featuredJersey.backImage && (
+                  <div className="relative z-10 mt-3 grid grid-cols-2 gap-2">
+                    {(['front', 'back'] as const).map((side) => {
+                      const active = jerseySide === side;
+                      return (
+                        <button
+                          key={side}
+                          type="button"
+                          onClick={() => setJerseySide(side)}
+                          className={`rounded-lg border py-2 font-mono text-[10px] uppercase tracking-[0.2em] transition-all ${
+                            active
+                              ? 'border-brass/65 bg-brass/15 text-mist'
+                              : 'border-hairline bg-obsidian/70 text-pewter hover:border-white/25 hover:text-mist'
+                          }`}
+                        >
+                          {side} view
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
               </SpotlightCard>
             </div>
-            <div className="lg:col-span-7 lg:pl-6">
-              <span className="meta-label text-brass">Merchandise</span>
-              <h2 className="mt-2 font-display text-3xl font-medium text-mist sm:text-4xl">
+
+            <div className="lg:col-span-7 lg:pl-8">
+              <div className="flex items-center gap-3">
+                <span className="meta-label text-brass">Official Apparel Drop</span>
+                <span className="role-badge-sea">{featuredJersey.edition}</span>
+              </div>
+
+              <h2 className="mt-3 font-display text-3xl font-medium tracking-[-0.03em] text-mist sm:text-4xl lg:text-5xl">
                 {featuredJersey.name}
               </h2>
+
               <p className="mt-4 max-w-xl text-[15px] leading-relaxed text-pewter">
                 {featuredJersey.description}
               </p>
 
-              <div className="mt-6 flex flex-wrap items-center gap-6 border-y border-hairline py-4 text-sm">
+              {/* Clickable Front + Back Mini Previews */}
+              {featuredJersey.frontImage && featuredJersey.backImage && (
+                <div className="mt-6 flex items-center gap-3">
+                  {([
+                    { side: 'front' as const, src: featuredJersey.frontImage, label: 'Front' },
+                    { side: 'back' as const, src: featuredJersey.backImage, label: 'Back' },
+                  ]).map((thumb) => {
+                    const active = jerseySide === thumb.side;
+                    return (
+                      <button
+                        key={thumb.side}
+                        type="button"
+                        onClick={() => setJerseySide(thumb.side)}
+                        className={`group/thumb flex items-center gap-3 rounded-xl border p-2 pr-4 transition-all ${
+                          active
+                            ? 'border-brass/70 bg-brass/10'
+                            : 'border-hairline bg-obsidian/55 hover:border-white/25'
+                        }`}
+                      >
+                        <img
+                          src={thumb.src}
+                          alt={`${featuredJersey.name} ${thumb.label}`}
+                          className="h-14 w-11 rounded-lg border border-hairline object-cover"
+                        />
+                        <div className="text-left">
+                          <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-brass">
+                            {thumb.label}
+                          </span>
+                          <span className="text-xs text-mist/85">
+                            {thumb.side === 'front' ? 'Crest & Waves' : 'Name & #11'}
+                          </span>
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+              )}
+
+              {/* Specs & Interactive Size Selector */}
+              <div className="mt-6 grid grid-cols-2 gap-4 border-y border-hairline py-5 sm:grid-cols-3">
                 <div>
                   <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-pewter">
                     Price
                   </span>
-                  <span className="mt-1 block font-medium text-mist">{featuredJersey.price}</span>
+                  <span className="mt-1 block font-display text-lg font-medium text-mist">
+                    {featuredJersey.price}
+                  </span>
                 </div>
                 <div>
                   <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-pewter">
                     Availability
                   </span>
-                  <span className="mt-1 block font-medium text-brass">
+                  <span className="mt-1 block font-display text-lg font-medium text-brass">
                     {featuredJersey.availability}
                   </span>
                 </div>
-                <div>
+                <div className="col-span-2 sm:col-span-1">
                   <span className="block font-mono text-[10px] uppercase tracking-[0.18em] text-pewter">
-                    Sizes
+                    Select Size
                   </span>
-                  <span className="mt-1 block font-mono text-xs text-tidal">
-                    {featuredJersey.sizes.join(' · ')}
-                  </span>
+                  <div className="mt-1.5 flex flex-wrap gap-1.5">
+                    {featuredJersey.sizes.map((sz) => (
+                      <button
+                        key={sz}
+                        type="button"
+                        onClick={() => setJerseySize(sz)}
+                        className={`rounded-md border px-2 py-0.5 font-mono text-[11px] transition-colors ${
+                          jerseySize === sz
+                            ? 'border-mist bg-mist text-obsidian'
+                            : 'border-hairline text-pewter hover:border-brass/50 hover:text-mist'
+                        }`}
+                      >
+                        {sz}
+                      </button>
+                    ))}
+                  </div>
                 </div>
               </div>
 
               <div className="mt-8 flex flex-wrap gap-3">
-                <Link to="/merch" className="btn-primary">
-                  <span>View Merch</span>
+                <Link to={`/merch/${featuredJersey.id}`} className="btn-primary">
+                  <span>Inspect Jersey</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
-                <Link to={`/merch/${featuredJersey.id}`} className="btn-secondary">
-                  Product Details
+                <a
+                  href={`https://wa.me/${settings.whatsappNumber.replace(/\D/g, '')}?text=${encodeURIComponent(
+                    `Hello Pirates Esports, I would like to enquire about ${featuredJersey.name} (Size: ${jerseySize}).`
+                  )}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="btn-secondary"
+                >
+                  <MessageCircle className="h-4 w-4 text-sea" />
+                  <span>Enquire ({jerseySize})</span>
+                </a>
+                <Link to="/merch" className="btn-secondary">
+                  All Merch
                 </Link>
               </div>
             </div>

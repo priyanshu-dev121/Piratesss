@@ -42,7 +42,7 @@ export const MerchDetails: React.FC = () => {
   const whatsappUrl = digits ? `https://wa.me/${digits}?text=${message}` : `https://wa.me/?text=${message}`;
 
   return (
-    <main className="min-h-screen bg-obsidian pb-24 pt-[72px]">
+    <main className="min-h-screen bg-transparent pb-24 pt-[72px]">
       <div className="editorial-container py-10 sm:py-14">
         <Link
           to="/merch"
@@ -54,30 +54,41 @@ export const MerchDetails: React.FC = () => {
 
         <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
           <div className="space-y-4 lg:col-span-6">
-            <div className="overflow-hidden rounded-2xl border border-hairline bg-slatebase">
+            <div className="hud-corners overflow-hidden rounded-2xl border border-hairline bg-[#070C17] shadow-[0_28px_80px_-28px_rgba(0,0,0,0.9),0_0_50px_-28px_rgba(91,96,214,0.28)]">
               <PlaceholderFrame
                 src={viewSide === 'front' ? product.frontImage : product.backImage}
                 alt={`${product.name} ${viewSide} view`}
-                aspectClass="aspect-[4/5]"
+                aspectClass="aspect-[3/4]"
                 slotLabel={`${product.code} · ${viewSide.toUpperCase()}`}
                 variant="product"
               />
             </div>
             <div className="grid grid-cols-2 gap-3">
-              {(['front', 'back'] as const).map((side) => (
-                <button
-                  key={side}
-                  type="button"
-                  onClick={() => setViewSide(side)}
-                  className={`rounded-lg border py-2.5 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
-                    viewSide === side
-                      ? 'border-tidal bg-tidal/10 text-mist'
-                      : 'border-hairline text-pewter hover:border-white/25 hover:text-mist'
-                  }`}
-                >
-                  {side} view
-                </button>
-              ))}
+              {(['front', 'back'] as const).map((side) => {
+                const thumbSrc = side === 'front' ? product.frontImage : product.backImage;
+                const active = viewSide === side;
+                return (
+                  <button
+                    key={side}
+                    type="button"
+                    onClick={() => setViewSide(side)}
+                    className={`flex items-center justify-center gap-3 rounded-xl border p-2.5 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
+                      active
+                        ? 'border-brass/70 bg-brass/12 text-mist'
+                        : 'border-hairline bg-slatebase/50 text-pewter hover:border-white/25 hover:text-mist'
+                    }`}
+                  >
+                    {thumbSrc && (
+                      <img
+                        src={thumbSrc}
+                        alt={`${product.name} ${side}`}
+                        className="h-12 w-9 rounded-md border border-hairline object-cover"
+                      />
+                    )}
+                    <span>{side} view</span>
+                  </button>
+                );
+              })}
             </div>
           </div>
 

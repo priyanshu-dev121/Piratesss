@@ -52,7 +52,11 @@ export const PlaceholderFrame: React.FC<PlaceholderFrameProps> = ({
 
   if (optimizedSrc && !failed) {
     return (
-      <div className={`relative overflow-hidden bg-surface ${aspectClass} ${className}`}>
+      <div
+        className={`relative overflow-hidden ${
+          variant === 'product' ? 'bg-[#070C17]' : 'bg-surface'
+        } ${aspectClass} ${className}`}
+      >
         <img
           src={optimizedSrc}
           alt={alt}
