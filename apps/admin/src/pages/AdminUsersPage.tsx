@@ -152,7 +152,6 @@ export const AdminUsersPage: React.FC = () => {
           <input
             required
             value={form.name}
-            placeholder="e.g. PE.MADARA"
             onChange={(e) => setForm({ ...form, name: e.target.value })}
             className="admin-input"
           />
@@ -163,7 +162,6 @@ export const AdminUsersPage: React.FC = () => {
             required
             type="email"
             value={form.email}
-            placeholder="madara@piratesesports.com"
             onChange={(e) => setForm({ ...form, email: e.target.value })}
             className="admin-input"
           />
