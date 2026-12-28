@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { Check, Loader2, Save } from 'lucide-react';
 import { apiRequest } from '../lib/api';
+import { ImageUploader } from '../components/ImageUploader';
 
 interface SectionVisibility {
   about: boolean;
@@ -232,6 +233,13 @@ export const SettingsPage: React.FC = () => {
             onChange={(e) => setSettings({ ...settings, heroDescription: e.target.value })}
           />
         </div>
+        <ImageUploader
+          label="Hero Key Art / Team Roster Poster"
+          category="branding/banners"
+          labelHint="Shown in the website Hero right-side frame (recommended 4:5 or 3:4 portrait)"
+          value={{ secure_url: settings.logoUrl || '', public_id: '' }}
+          onChange={(asset) => setSettings({ ...settings, logoUrl: asset.secure_url })}
+        />
       </div>
 
       <div className="admin-card space-y-5 p-6">

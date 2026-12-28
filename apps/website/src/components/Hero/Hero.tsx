@@ -6,6 +6,7 @@ import { PiratesMark } from '../Brand/PiratesLogo';
 import { PlaceholderFrame } from '../Brand/PlaceholderFrame';
 import { TypewriterText } from '../Brand/TypewriterText';
 import { useContent } from '../../context/ContentContext';
+import heroRosterArt from '../../assets/images/team-roster-key-art.jpg';
 
 const HERO_TYPEWRITER_PHRASES = [
   'BUILT TO CONQUER.',
@@ -154,14 +155,17 @@ export const Hero: React.FC = () => {
               FF · DIV 01
             </span>
             <PlaceholderFrame
-              src={settings.logoUrl || undefined}
-              alt="Pirates Esports official branding artwork"
-              aspectClass="aspect-square rounded-xl sm:aspect-[4/5]"
+              src={settings.logoUrl || heroRosterArt}
+              alt="Pirates Esports competitive team roster key art"
+              aspectClass="aspect-[4/5] rounded-xl"
               slotLabel="TEAM / KEY ART SLOT"
               hint="UPLOAD VIA ADMIN CMS"
               variant="portrait"
+              preset="gallery"
+              imgClassName="object-top"
             />
-            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-xl border border-brass/25 bg-obsidian/88 px-3 py-2 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:px-4 sm:py-3">
+            <div className="pointer-events-none absolute inset-x-2 bottom-2 h-24 rounded-b-xl bg-gradient-to-t from-obsidian/90 via-obsidian/45 to-transparent sm:inset-x-3 sm:bottom-3" />
+            <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2 rounded-xl border border-brass/25 bg-obsidian/80 px-3 py-2 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:px-4 sm:py-3">
               <div className="flex items-center gap-2.5 sm:gap-3">
                 <PiratesMark className="h-6 w-6 sm:h-7 sm:w-7" />
                 <div className="leading-none">
