@@ -107,7 +107,7 @@ const settingsSchema = new Schema<IWebsiteSettings>(
         { label: 'Instagram', platform: 'instagram', url: 'https://www.instagram.com/pirates.264?gwpx=ZDNlZDc0MzIxNw==' },
         { label: 'YouTube', platform: 'youtube', url: '#youtube-placeholder' },
         { label: 'X / Twitter', platform: 'x', url: '#x-placeholder' },
-        { label: 'Discord', platform: 'discord', url: '#discord-placeholder' },
+        { label: 'Discord', platform: 'discord', url: 'https://discord.gg/u8YB8aPav' },
       ],
     },
     footerDescription: {
