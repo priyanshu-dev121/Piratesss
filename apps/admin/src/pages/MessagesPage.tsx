@@ -73,8 +73,8 @@ export const MessagesPage: React.FC = () => {
         </p>
       </div>
 
-      <div className="flex flex-wrap gap-3">
-        <div className="relative min-w-[220px] flex-1 max-w-sm">
+      <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+        <div className="relative w-full sm:min-w-[220px] sm:flex-1 sm:max-w-sm">
           <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-pewter" />
           <input
             value={search}
@@ -86,7 +86,7 @@ export const MessagesPage: React.FC = () => {
         <select
           value={category}
           onChange={(e) => setCategory(e.target.value)}
-          className="admin-input w-auto"
+          className="admin-input w-full sm:w-auto"
         >
           {CATEGORIES.map((c) => (
             <option key={c} value={c} className="bg-obsidian">

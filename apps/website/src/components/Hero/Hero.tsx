@@ -68,7 +68,7 @@ export const Hero: React.FC = () => {
         ))}
       </div>
 
-      <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
+      <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-10 py-10 sm:gap-12 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
         {/* Left Editorial Stack */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -114,12 +114,12 @@ export const Hero: React.FC = () => {
             {settings.heroDescription}
           </p>
 
-          <div className="mt-9 flex flex-wrap items-center gap-3">
-            <Link to="/roster" className="btn-primary px-6 py-3">
+          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
+            <Link to="/roster" className="btn-primary w-full px-6 py-3 sm:w-auto">
               <span>Explore the Roster</span>
               <ArrowRight className="h-4 w-4" />
             </Link>
-            <Link to="/about" className="btn-secondary px-6 py-3">
+            <Link to="/about" className="btn-secondary w-full px-6 py-3 sm:w-auto">
               <span>Our Journey</span>
             </Link>
           </div>
@@ -161,7 +161,7 @@ export const Hero: React.FC = () => {
               hint="UPLOAD VIA ADMIN CMS"
               variant="portrait"
             />
-            <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between rounded-xl border border-brass/25 bg-obsidian/88 px-4 py-3 backdrop-blur-md">
+            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 rounded-xl border border-brass/25 bg-obsidian/88 px-3 py-2.5 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:px-4 sm:py-3">
               <div className="flex items-center gap-3">
                 <PiratesMark className="h-7 w-7" />
                 <div className="leading-none">

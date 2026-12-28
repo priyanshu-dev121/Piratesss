@@ -278,8 +278,103 @@ export const ResourceCrudPage: React.FC<ResourceCrudPageProps> = ({
         </div>
       )}
 
-      {/* Data Table */}
-      <div className="admin-card overflow-x-auto">
+      {/* Mobile Card List (< md) */}
+      <div className="space-y-3 md:hidden">
+        {loading ? (
+          <div className="admin-card p-10 text-center text-pewter">
+            <Loader2 className="mx-auto h-5 w-5 animate-spin text-tidal" />
+          </div>
+        ) : items.length === 0 ? (
+          <div className="admin-card p-8 text-center text-sm text-pewter">
+            No records yet. Tap &ldquo;Add Entry&rdquo; to create your first item.
+          </div>
+        ) : (
+          items.map((item, idx) => (
+            <div key={String(item._id)} className="admin-card space-y-3 p-4">
+              <div className="grid grid-cols-2 gap-3 text-xs">
+                {columns.map((col) => (
+                  <div key={col.key} className="min-w-0">
+                    <span className="block font-mono text-[9.5px] uppercase tracking-[0.16em] text-pewter">
+                      {col.label}
+                    </span>
+                    <div className="mt-1 truncate text-mist/90">
+                      {col.render ? col.render(item) : String(item[col.key] ?? '—')}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {(canWrite || canDelete) && (
+                <div className="flex flex-wrap items-center justify-end gap-2 border-t border-hairline pt-3">
+                  {canWrite && supportsReorder && !search.trim() && (
+                    <>
+                      <button
+                        type="button"
+                        disabled={idx === 0}
+                        onClick={() => void moveItem(idx, -1)}
+                        aria-label="Move up"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline text-pewter hover:border-brass/60 hover:text-brass disabled:opacity-30"
+                      >
+                        <ArrowUp className="h-4 w-4" />
+                      </button>
+                      <button
+                        type="button"
+                        disabled={idx === items.length - 1}
+                        onClick={() => void moveItem(idx, 1)}
+                        aria-label="Move down"
+                        className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline text-pewter hover:border-brass/60 hover:text-brass disabled:opacity-30"
+                      >
+                        <ArrowDown className="h-4 w-4" />
+                      </button>
+                    </>
+                  )}
+                  {canWrite && supportsPublish && (
+                    <button
+                      type="button"
+                      onClick={() => void togglePublish(item)}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-hairline px-3 text-xs text-pewter hover:border-tidal/60 hover:text-mist"
+                    >
+                      {item.publishStatus === 'draft' || item.publishStatus === 'archived' ? (
+                        <>
+                          <Eye className="h-3.5 w-3.5 text-tidal" />
+                          <span>Publish</span>
+                        </>
+                      ) : (
+                        <>
+                          <EyeOff className="h-3.5 w-3.5" />
+                          <span>Hide</span>
+                        </>
+                      )}
+                    </button>
+                  )}
+                  {canWrite && (
+                    <button
+                      type="button"
+                      onClick={() => openEdit(item)}
+                      className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-hairline px-3 text-xs text-mist hover:border-tidal/60"
+                    >
+                      <Pencil className="h-3.5 w-3.5" />
+                      <span>Edit</span>
+                    </button>
+                  )}
+                  {canDelete && (
+                    <button
+                      type="button"
+                      onClick={() => setDeleteTarget(item)}
+                      aria-label="Delete record"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline text-pewter hover:border-red-400/50 hover:text-red-300"
+                    >
+                      <Trash2 className="h-4 w-4" />
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+          ))
+        )}
+      </div>
+
+      {/* Desktop / Tablet Data Table (>= md) */}
+      <div className="admin-card hidden overflow-x-auto md:block">
         <table className="w-full border-collapse text-left text-sm">
           <thead>
             <tr className="border-b border-hairline bg-obsidian/50">
@@ -416,7 +511,7 @@ export const ResourceCrudPage: React.FC<ResourceCrudPageProps> = ({
               exit={{ opacity: 0, y: 10 }}
               onClick={(e) => e.stopPropagation()}
               onSubmit={handleSave}
-              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto border border-hairline bg-slatebase p-6 sm:p-8"
+              className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-xl border border-hairline bg-slatebase p-5 sm:p-8"
             >
               <div className="mb-6 flex items-center justify-between border-b border-hairline pb-4">
                 <h2 className="font-display text-2xl font-medium text-mist">

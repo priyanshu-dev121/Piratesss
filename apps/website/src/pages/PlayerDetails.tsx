@@ -137,7 +137,7 @@ export const PlayerDetails: React.FC = () => {
   };
 
   return (
-    <main className="min-h-screen bg-transparent pb-24 pt-28 sm:pt-32">
+    <main className="min-h-screen bg-transparent pb-20 pt-24 sm:pb-24 sm:pt-32">
       <div className="editorial-container">
         <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
           <button
@@ -207,7 +207,7 @@ export const PlayerDetails: React.FC = () => {
               </span>
             </div>
 
-            <h1 className="mt-6 font-display text-[clamp(2.8rem,6vw,5rem)] font-medium leading-[0.98] tracking-[-0.04em] text-mist">
+            <h1 className="mt-6 break-words font-display text-[clamp(2.15rem,6.5vw,5rem)] font-medium leading-[0.98] tracking-[-0.04em] text-mist">
               {player.ign}
             </h1>
             <p className="mt-2 text-lg text-pewter">{player.realName}</p>

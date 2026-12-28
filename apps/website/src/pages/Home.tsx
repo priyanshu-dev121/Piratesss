@@ -293,9 +293,9 @@ export const Home: React.FC = () => {
                   {commandStaff.map((member) => (
                     <SpotlightCard
                       key={member.id}
-                      className="hud-corners group grid grid-cols-12 items-stretch overflow-hidden bg-gradient-to-br from-[#0F141B] via-slatebase to-[#0B0F14]"
+                      className="hud-corners group grid grid-cols-1 items-stretch overflow-hidden bg-gradient-to-br from-[#0F141B] via-slatebase to-[#0B0F14] sm:grid-cols-12"
                     >
-                      <div className="relative col-span-5">
+                      <div className="relative sm:col-span-5">
                         <PlaceholderFrame
                           src={member.image}
                           alt={member.designation}
@@ -304,7 +304,7 @@ export const Home: React.FC = () => {
                           variant="portrait"
                         />
                       </div>
-                      <div className="relative z-10 col-span-7 flex flex-col justify-between p-5">
+                      <div className="relative z-10 flex flex-col justify-between p-5 sm:col-span-7">
                         <div>
                           <span
                             className={
@@ -570,7 +570,7 @@ export const Home: React.FC = () => {
 
               {/* Clickable Front + Back Mini Previews */}
               {featuredJersey.frontImage && featuredJersey.backImage && (
-                <div className="mt-6 flex items-center gap-3">
+                <div className="mt-6 flex flex-wrap items-center gap-3">
                   {([
                     { side: 'front' as const, src: featuredJersey.frontImage, label: 'Front' },
                     { side: 'back' as const, src: featuredJersey.backImage, label: 'Back' },
@@ -647,8 +647,8 @@ export const Home: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-wrap gap-3">
-                <Link to={`/merch/${featuredJersey.id}`} className="btn-primary">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+                <Link to={`/merch/${featuredJersey.id}`} className="btn-primary w-full sm:w-auto">
                   <span>Inspect Jersey</span>
                   <ArrowRight className="h-4 w-4" />
                 </Link>
@@ -658,12 +658,12 @@ export const Home: React.FC = () => {
                   )}`}
                   target="_blank"
                   rel="noreferrer"
-                  className="btn-secondary"
+                  className="btn-secondary w-full sm:w-auto"
                 >
                   <MessageCircle className="h-4 w-4 text-sea" />
                   <span>Enquire ({jerseySize})</span>
                 </a>
-                <Link to="/merch" className="btn-secondary">
+                <Link to="/merch" className="btn-secondary w-full sm:w-auto">
                   All Merch
                 </Link>
               </div>

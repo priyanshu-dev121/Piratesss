@@ -246,11 +246,11 @@ export const Header: React.FC = () => {
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline text-mist transition-colors hover:border-tidal/50 lg:hidden"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hairline text-mist transition-colors hover:border-tidal/50 lg:hidden"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
@@ -264,7 +264,7 @@ export const Header: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-hairline bg-obsidian px-6 py-6 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-hairline bg-obsidian px-5 pb-12 pt-6 lg:hidden"
           >
             <div className="mx-auto max-w-md space-y-6">
               <div className="space-y-2 border-b border-hairline pb-4">

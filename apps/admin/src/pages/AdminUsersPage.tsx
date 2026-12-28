@@ -86,7 +86,7 @@ export const AdminUsersPage: React.FC = () => {
       )}
 
       {/* Create Admin Form */}
-      <form onSubmit={handleCreate} className="admin-card grid grid-cols-1 gap-4 p-6 sm:grid-cols-4">
+      <form onSubmit={handleCreate} className="admin-card grid grid-cols-1 gap-4 p-5 sm:grid-cols-2 sm:p-6 lg:grid-cols-4">
         <div>
           <label className="admin-label">Name</label>
           <input
