@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
@@ -28,10 +28,30 @@ const HERO_MOTES = [
 export const Hero: React.FC = () => {
   const { settings } = useContent();
   const [imgFailed, setImgFailed] = useState(false);
+  const artStageRef = useRef<HTMLDivElement>(null);
 
   const heroArtSrc =
     (!imgFailed && optimizeCloudinaryUrl(settings.logoUrl || undefined, 'gallery')) ||
     heroRosterArt;
+
+  const handleArtPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
+    if (e.pointerType !== 'mouse' || !artStageRef.current) return;
+    const rect = artStageRef.current.getBoundingClientRect();
+    const px = ((e.clientX - rect.left) / rect.width) * 100;
+    const py = ((e.clientY - rect.top) / rect.height) * 100;
+    const rx = ((50 - py) / 50) * 3.5;
+    const ry = ((px - 50) / 50) * 3.5;
+    artStageRef.current.style.setProperty('--hx', `${px.toFixed(1)}%`);
+    artStageRef.current.style.setProperty('--hy', `${py.toFixed(1)}%`);
+    artStageRef.current.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
+    artStageRef.current.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
+  };
+
+  const handleArtPointerLeave = () => {
+    if (!artStageRef.current) return;
+    artStageRef.current.style.setProperty('--rx', '0deg');
+    artStageRef.current.style.setProperty('--ry', '0deg');
+  };
 
   return (
     <section
@@ -136,18 +156,24 @@ export const Hero: React.FC = () => {
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.1 }}
-          className="relative z-10 flex items-end justify-center lg:col-span-6 lg:-ml-4"
+          className="group/heroart relative z-10 flex items-end justify-center lg:col-span-6 lg:-ml-4"
         >
+          {/* Ambient behind-roster depth glow that blooms gently on hover */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 h-[320px] w-[320px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(76,161,173,0.16),rgba(200,169,120,0.08)_45%,transparent_72%)] opacity-60 blur-2xl transition-all duration-700 group-hover/heroart:scale-110 group-hover/heroart:opacity-100 sm:h-[420px] sm:w-[420px]"
+          />
+
           {/* Subtle rotating naval compass arcs orbiting behind the team */}
           <div
             aria-hidden="true"
-            className="animate-compass-slow pointer-events-none absolute left-1/2 top-1/2 hidden h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-sea/[0.16] sm:block lg:h-[520px] lg:w-[520px]"
+            className="animate-compass-slow pointer-events-none absolute left-1/2 top-1/2 hidden h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-sea/[0.16] transition-all duration-700 group-hover/heroart:scale-[1.04] group-hover/heroart:border-sea/[0.34] sm:block lg:h-[520px] lg:w-[520px]"
           >
             <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-brass/80 shadow-[0_0_12px_rgba(200,169,120,0.85)]" />
           </div>
           <div
             aria-hidden="true"
-            className="animate-compass-reverse pointer-events-none absolute left-1/2 top-1/2 hidden h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brass/[0.1] lg:block"
+            className="animate-compass-reverse pointer-events-none absolute left-1/2 top-1/2 hidden h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brass/[0.1] transition-all duration-700 group-hover/heroart:scale-[1.03] group-hover/heroart:border-brass/[0.25] lg:block"
           >
             <span className="absolute left-1/2 top-0 h-2.5 w-px -translate-x-1/2 bg-brass/55" />
             <span className="absolute bottom-0 left-1/2 h-2.5 w-px -translate-x-1/2 bg-brass/55" />
@@ -155,42 +181,79 @@ export const Hero: React.FC = () => {
             <span className="absolute right-0 top-1/2 h-px w-2.5 -translate-y-1/2 bg-sea/55" />
           </div>
 
-          <div className="relative w-full max-w-[460px] sm:max-w-[520px] lg:max-w-[600px]">
-            <div
-              className="relative aspect-[4/5] w-full overflow-hidden"
-              style={{
-                WebkitMaskImage:
-                  'radial-gradient(ellipse 88% 92% at 50% 46%, #000 62%, rgba(0,0,0,0.75) 80%, transparent 99%)',
-                maskImage:
-                  'radial-gradient(ellipse 88% 92% at 50% 46%, #000 62%, rgba(0,0,0,0.75) 80%, transparent 99%)',
-              }}
-            >
-              <img
-                src={heroArtSrc}
-                alt="Pirates Esports competitive team roster"
-                decoding="async"
-                onError={() => setImgFailed(true)}
-                className="h-full w-full object-cover object-top"
-              />
-              {/* Edge feather gradients so there is zero visible frame edge */}
+          <div
+            ref={artStageRef}
+            onPointerMove={handleArtPointerMove}
+            onPointerLeave={handleArtPointerLeave}
+            style={
+              {
+                '--hx': '50%',
+                '--hy': '42%',
+                '--rx': '0deg',
+                '--ry': '0deg',
+                transform: 'perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry))',
+                transition: 'transform 0.35s cubic-bezier(0.22, 1, 0.36, 1)',
+              } as React.CSSProperties
+            }
+            className="relative w-full max-w-[460px] will-change-transform sm:max-w-[520px] lg:max-w-[600px]"
+          >
+            <Link to="/roster" aria-label="View full Pirates Esports roster" className="block">
               <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#070B14] via-[#070B14]/60 to-transparent"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#070B14]/80 to-transparent"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#070B14]/80 to-transparent"
-              />
-            </div>
+                className="relative aspect-[4/5] w-full overflow-hidden"
+                style={{
+                  WebkitMaskImage:
+                    'radial-gradient(ellipse 88% 92% at 50% 46%, #000 62%, rgba(0,0,0,0.75) 80%, transparent 99%)',
+                  maskImage:
+                    'radial-gradient(ellipse 88% 92% at 50% 46%, #000 62%, rgba(0,0,0,0.75) 80%, transparent 99%)',
+                }}
+              >
+                <img
+                  src={heroArtSrc}
+                  alt="Pirates Esports competitive team roster"
+                  decoding="async"
+                  onError={() => setImgFailed(true)}
+                  className="h-full w-full object-cover object-top transition-all duration-700 ease-out group-hover/heroart:scale-[1.045] group-hover/heroart:brightness-[1.07] group-hover/heroart:contrast-[1.03]"
+                />
+
+                {/* Cursor-following champagne brass & sea-teal spotlight aura */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-0 opacity-0 mix-blend-screen transition-opacity duration-500 group-hover/heroart:opacity-100"
+                  style={{
+                    background:
+                      'radial-gradient(280px circle at var(--hx, 50%) var(--hy, 42%), rgba(200,169,120,0.22), rgba(76,161,173,0.16) 44%, transparent 74%)',
+                  }}
+                />
+
+                {/* Diagonal editorial sheen sweep on hover */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 -left-1/2 w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.12] to-transparent opacity-0 transition-all duration-1000 ease-out group-hover/heroart:translate-x-[320%] group-hover/heroart:opacity-100"
+                />
+
+                {/* Edge feather gradients so there is zero visible frame edge */}
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#070B14] via-[#070B14]/60 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#070B14]/80 to-transparent"
+                />
+                <div
+                  aria-hidden="true"
+                  className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#070B14]/80 to-transparent"
+                />
+              </div>
+            </Link>
 
             {/* Restrained division badge floating cleanly in lower fade */}
-            <div className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between gap-2 rounded-xl border border-brass/20 bg-obsidian/75 px-3.5 py-2 backdrop-blur-md sm:bottom-6 sm:left-8 sm:right-8 sm:px-4 sm:py-2.5">
+            <Link
+              to="/roster"
+              className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between gap-2 rounded-xl border border-brass/20 bg-obsidian/75 px-3.5 py-2 backdrop-blur-md transition-all duration-500 group-hover/heroart:-translate-y-0.5 group-hover/heroart:border-brass/45 group-hover/heroart:bg-obsidian/88 group-hover/heroart:shadow-[0_14px_38px_-14px_rgba(200,169,120,0.35)] sm:bottom-6 sm:left-8 sm:right-8 sm:px-4 sm:py-2.5"
+            >
               <div className="flex items-center gap-2.5 sm:gap-3">
-                <PiratesMark className="h-6 w-6 sm:h-7 sm:w-7" />
+                <PiratesMark className="h-6 w-6 transition-transform duration-500 group-hover/heroart:scale-105 sm:h-7 sm:w-7" />
                 <div className="leading-none">
                   <p className="font-display text-[11px] font-medium uppercase tracking-[0.14em] text-mist sm:text-xs sm:tracking-[0.16em]">
                     Official Division
@@ -200,10 +263,11 @@ export const Hero: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-sea sm:text-[10px]">
-                FF · DIV 01
+              <span className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-sea transition-colors duration-300 group-hover/heroart:text-brass sm:text-[10px]">
+                <span>FF · DIV 01</span>
+                <ArrowRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover/heroart:translate-x-0 group-hover/heroart:opacity-100" />
               </span>
-            </div>
+            </Link>
           </div>
         </motion.div>
       </div>
