@@ -318,6 +318,8 @@ export const PlayerDetails: React.FC = () => {
                         aspectClass="aspect-[4/5]"
                         slotLabel={`PIC · ${String(idx + 1).padStart(2, '0')}`}
                         variant="portrait"
+                        preset="gallery"
+                        imgClassName="object-top"
                         className="transition-transform duration-700 ease-out group-hover:scale-[1.04]"
                       />
                       <div
