@@ -505,15 +505,22 @@ export const Home: React.FC = () => {
 
             {latestAchievement ? (
               <SpotlightCard className="grid grid-cols-1 overflow-hidden rounded-2xl bg-obsidian/75 lg:grid-cols-12">
-                <div className="lg:col-span-6">
+                <Link to="/achievements" className="group/achimg relative block bg-[#060913] lg:col-span-6">
                   <PlaceholderFrame
                     src={latestAchievement.eventImage || latestAchievement.tournamentLogo}
                     alt={latestAchievement.tournamentName}
                     aspectClass="aspect-[16/10] h-full"
                     slotLabel="EVENT ARTWORK"
                     variant="landscape"
+                    preset="gallery"
+                    imgClassName="!object-contain"
                   />
-                </div>
+                  {latestAchievement.eventImages && latestAchievement.eventImages.length > 1 && (
+                    <span className="absolute bottom-3 right-3 rounded-full border border-white/15 bg-obsidian/80 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-brass backdrop-blur-md">
+                      {latestAchievement.eventImages.length} Photos
+                    </span>
+                  )}
+                </Link>
                 <div className="relative z-10 flex flex-col justify-center p-5 sm:p-10 lg:col-span-6">
                   <span className="inline-flex w-fit rounded-full border border-brass/35 bg-brass/10 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-brass sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.18em]">
                     {latestAchievement.year}

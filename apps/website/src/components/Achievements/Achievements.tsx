@@ -1,10 +1,17 @@
-import React, { useRef } from 'react';
-import { motion, useScroll, useTransform } from 'framer-motion';
-import { Trophy } from 'lucide-react';
+import React, { useEffect, useRef, useState } from 'react';
+import { AnimatePresence, motion, useScroll, useTransform } from 'framer-motion';
+import { ChevronLeft, ChevronRight, Images, Maximize2, Trophy, X } from 'lucide-react';
 import { useContent } from '../../context/ContentContext';
 import { SectionHeading } from '../Brand/SectionHeading';
 import { PlaceholderFrame } from '../Brand/PlaceholderFrame';
-import { defaultViewport, fadeUp, staggerContainer } from '../../animations/motion';
+import {
+  defaultViewport,
+  fadeUp,
+  modalBackdrop,
+  modalPanel,
+  staggerContainer,
+} from '../../animations/motion';
+import { optimizeCloudinaryUrl } from '../../utils/cloudinary';
 
 export const Achievements: React.FC = () => {
   const { achievements, settings } = useContent();
@@ -15,6 +22,37 @@ export const Achievements: React.FC = () => {
     offset: ['start 72%', 'end 60%'],
   });
   const lineScaleY = useTransform(scrollYProgress, [0, 1], [0, 1]);
+  const [galleryModal, setGalleryModal] = useState<{
+    title: string;
+    images: string[];
+    index: number;
+  } | null>(null);
+
+  useEffect(() => {
+    if (!galleryModal) return;
+    document.body.style.overflow = 'hidden';
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setGalleryModal(null);
+      else if (galleryModal.images.length > 1) {
+        if (e.key === 'ArrowRight') {
+          setGalleryModal((prev) =>
+            prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null
+          );
+        } else if (e.key === 'ArrowLeft') {
+          setGalleryModal((prev) =>
+            prev
+              ? { ...prev, index: (prev.index - 1 + prev.images.length) % prev.images.length }
+              : null
+          );
+        }
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [galleryModal]);
 
   return (
     <section
@@ -25,7 +63,7 @@ export const Achievements: React.FC = () => {
         <SectionHeading
           eyebrow="04 / ACHIEVEMENTS"
           title={['BUILT THROUGH', 'EVERY BATTLE.']}
-          description="All competitive statistics and tournament milestones below are intentional editable placeholders. Update verified results inside src/data/achievements.ts."
+          description="Verified competitive tournament milestones, placements, and campaign photography curated by Pirates Esports."
         />
 
         {/* Editable KPI Stats Row */}
@@ -95,16 +133,63 @@ export const Achievements: React.FC = () => {
                       isRight ? 'lg:order-2 lg:pl-8' : 'lg:order-1 lg:pr-8'
                     }`}
                   >
-                    <div className="overflow-hidden border border-hairline bg-surface transition-colors duration-500 group-hover:border-tidal/35">
-                      <PlaceholderFrame
-                        src={item.eventImage}
-                        alt={`${item.tournamentName} event photo placeholder`}
-                        aspectClass="aspect-[16/10]"
-                        slotLabel="EVENT PHOTO SLOT"
-                        hint={item.tier}
-                        variant="landscape"
-                      />
-                    </div>
+                    {(() => {
+                      const pics =
+                        item.eventImages && item.eventImages.length > 0
+                          ? item.eventImages
+                          : item.eventImage
+                            ? [item.eventImage]
+                            : [];
+                      const openGallery = () => {
+                        if (pics.length > 0) {
+                          setGalleryModal({
+                            title: item.tournamentName,
+                            images: pics,
+                            index: 0,
+                          });
+                        }
+                      };
+                      return (
+                        <div
+                          role={pics.length > 0 ? 'button' : undefined}
+                          tabIndex={pics.length > 0 ? 0 : undefined}
+                          onClick={openGallery}
+                          onKeyDown={(e) => {
+                            if (pics.length > 0 && (e.key === 'Enter' || e.key === ' ')) {
+                              e.preventDefault();
+                              openGallery();
+                            }
+                          }}
+                          className={`relative overflow-hidden border border-hairline bg-[#060913] transition-colors duration-500 group-hover:border-tidal/35 ${
+                            pics.length > 0 ? 'cursor-pointer' : ''
+                          }`}
+                        >
+                          <PlaceholderFrame
+                            src={item.eventImage}
+                            alt={`${item.tournamentName} event photo`}
+                            aspectClass="aspect-[16/10]"
+                            slotLabel="EVENT PHOTO SLOT"
+                            hint={item.tier}
+                            variant="landscape"
+                            preset="gallery"
+                            imgClassName="!object-contain"
+                          />
+                          {pics.length > 0 && (
+                            <div className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5">
+                              {pics.length > 1 && (
+                                <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-obsidian/80 px-2.5 py-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-mist backdrop-blur-md">
+                                  <Images className="h-3 w-3 text-brass" />
+                                  <span>{pics.length}</span>
+                                </span>
+                              )}
+                              <span className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/20 bg-obsidian/80 text-mist opacity-85 backdrop-blur-md transition-all group-hover:border-brass/60 group-hover:text-brass group-hover:opacity-100">
+                                <Maximize2 className="h-3.5 w-3.5" />
+                              </span>
+                            </div>
+                          )}
+                        </div>
+                      );
+                    })()}
                   </div>
 
                   {/* Editorial Detail Column */}
@@ -171,6 +256,86 @@ export const Achievements: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Achievement Photo Gallery Lightbox */}
+      <AnimatePresence>
+        {galleryModal && galleryModal.images[galleryModal.index] && (
+          <motion.div
+            variants={modalBackdrop}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={() => setGalleryModal(null)}
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/88 p-3 backdrop-blur-md sm:p-6"
+          >
+            <motion.div
+              variants={modalPanel}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              className="w-full max-w-3xl overflow-hidden rounded-2xl border border-hairline bg-slatebase"
+            >
+              <div className="flex items-center justify-between border-b border-hairline px-4 py-3 sm:px-5 sm:py-3.5">
+                <span className="truncate font-mono text-[10px] uppercase tracking-[0.18em] text-brass sm:text-[10.5px]">
+                  {galleryModal.title} · PIC {String(galleryModal.index + 1).padStart(2, '0')} /{' '}
+                  {String(galleryModal.images.length).padStart(2, '0')}
+                </span>
+                <button
+                  type="button"
+                  onClick={() => setGalleryModal(null)}
+                  aria-label="Close event gallery"
+                  className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-hairline text-pewter hover:border-brass/50 hover:text-mist"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="relative flex max-h-[80vh] items-center justify-center bg-obsidian p-2">
+                <img
+                  src={optimizeCloudinaryUrl(galleryModal.images[galleryModal.index], 'gallery')}
+                  alt={`${galleryModal.title} photo ${galleryModal.index + 1}`}
+                  className="max-h-[76vh] w-auto rounded-lg object-contain"
+                />
+                {galleryModal.images.length > 1 && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setGalleryModal((prev) =>
+                          prev
+                            ? {
+                                ...prev,
+                                index: (prev.index - 1 + prev.images.length) % prev.images.length,
+                              }
+                            : null
+                        )
+                      }
+                      aria-label="Previous event photo"
+                      className="absolute left-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-obsidian/80 text-mist backdrop-blur-md hover:border-brass hover:text-brass sm:left-3 sm:h-10 sm:w-10"
+                    >
+                      <ChevronLeft className="h-5 w-5" />
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setGalleryModal((prev) =>
+                          prev ? { ...prev, index: (prev.index + 1) % prev.images.length } : null
+                        )
+                      }
+                      aria-label="Next event photo"
+                      className="absolute right-2 top-1/2 inline-flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-obsidian/80 text-mist backdrop-blur-md hover:border-brass hover:text-brass sm:right-3 sm:h-10 sm:w-10"
+                    >
+                      <ChevronRight className="h-5 w-5" />
+                    </button>
+                  </>
+                )}
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </section>
   );
 };

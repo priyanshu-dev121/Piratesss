@@ -265,7 +265,9 @@ function mapManagement(raw: Record<string, unknown>, idx: number): ManagementMem
 }
 
 function mapAchievement(raw: Record<string, unknown>, idx: number): AchievementEntry {
-  const images = Array.isArray(raw.eventImages) ? raw.eventImages : [];
+  const images = Array.isArray(raw.eventImages)
+    ? (raw.eventImages as unknown[]).map(extractImageUrl).filter((u): u is string => Boolean(u))
+    : [];
   return {
     id: String(raw._id || `ach-${idx}`),
     year: String(raw.tournamentDate ?? 'YEAR TBD'),
@@ -273,7 +275,8 @@ function mapAchievement(raw: Record<string, unknown>, idx: number): AchievementE
     placement: String(raw.position ?? 'Placement TBD'),
     prizePool: String(raw.prizeMoney ?? 'TBD'),
     tournamentLogo: extractImageUrl(raw.tournamentLogo),
-    eventImage: extractImageUrl(images[0]),
+    eventImage: images[0],
+    eventImages: images,
     description: String(raw.description ?? ''),
     tier: raw.featured ? 'Featured Event' : 'Official Circuit',
   };

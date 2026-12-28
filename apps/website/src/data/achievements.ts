@@ -13,6 +13,7 @@ export interface AchievementEntry {
   prizePool: string;
   tournamentLogo?: string;
   eventImage?: string;
+  eventImages?: string[];
   description: string;
   tier: string;
 }
