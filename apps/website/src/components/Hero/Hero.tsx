@@ -1,11 +1,11 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { PiratesMark } from '../Brand/PiratesLogo';
-import { PlaceholderFrame } from '../Brand/PlaceholderFrame';
 import { TypewriterText } from '../Brand/TypewriterText';
 import { useContent } from '../../context/ContentContext';
+import { optimizeCloudinaryUrl } from '../../utils/cloudinary';
 import heroRosterArt from '../../assets/images/team-roster-key-art.jpg';
 
 const HERO_TYPEWRITER_PHRASES = [
@@ -27,6 +27,11 @@ const HERO_MOTES = [
 
 export const Hero: React.FC = () => {
   const { settings } = useContent();
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const heroArtSrc =
+    (!imgFailed && optimizeCloudinaryUrl(settings.logoUrl || undefined, 'gallery')) ||
+    heroRosterArt;
 
   return (
     <section
@@ -69,13 +74,13 @@ export const Hero: React.FC = () => {
         ))}
       </div>
 
-      <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-7 py-8 sm:gap-12 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
+      <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-6 pb-4 pt-8 sm:gap-10 sm:pt-16 lg:grid-cols-12 lg:items-end lg:gap-8 lg:pb-0 lg:pt-12">
         {/* Left Editorial Stack */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6 }}
-          className="lg:col-span-7"
+          className="relative z-20 lg:col-span-6 lg:self-center lg:pb-20 lg:pt-6"
         >
           {/* Corner-anchor badge with steel + sea + brass corners */}
           <div className="relative mb-5 inline-flex items-center gap-2 border border-white/10 bg-slatebase/90 px-2.5 py-1 backdrop-blur-sm sm:mb-7 sm:gap-2.5 sm:px-3.5 sm:py-1.5">
@@ -93,7 +98,7 @@ export const Hero: React.FC = () => {
             </span>
           </div>
 
-          <h1 className="font-display text-[clamp(1.85rem,7.8vw,2.65rem)] font-medium uppercase leading-[1.04] tracking-[-0.035em] text-mist sm:text-[clamp(2.35rem,5.2vw,4.5rem)] sm:leading-[1.03]">
+          <h1 className="font-display text-[clamp(1.85rem,7.8vw,2.65rem)] font-medium uppercase leading-[1.04] tracking-[-0.035em] text-mist sm:text-[clamp(2.3rem,4.5vw,4.25rem)] sm:leading-[1.03]">
             <span className="block">We don&apos;t follow</span>
             <span className="block text-mist/90">the current.</span>
             <span className="mt-1 block">
@@ -126,46 +131,64 @@ export const Hero: React.FC = () => {
           </div>
         </motion.div>
 
-        {/* Right Cinematic Visual Frame with slow naval compass rings */}
+        {/* Right Borderless Seamlessly Merged Team Key Art */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.65, delay: 0.1 }}
-          className="relative flex justify-center lg:col-span-5"
+          className="relative z-10 flex items-end justify-center lg:col-span-6 lg:-ml-4"
         >
-          {/* Subtle rotating compass arcs + orbiting brass beacon */}
+          {/* Subtle rotating naval compass arcs orbiting behind the team */}
           <div
             aria-hidden="true"
-            className="animate-compass-slow pointer-events-none absolute -inset-6 hidden rounded-full border border-dashed border-sea/[0.22] sm:block"
+            className="animate-compass-slow pointer-events-none absolute left-1/2 top-1/2 hidden h-[440px] w-[440px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-sea/[0.16] sm:block lg:h-[520px] lg:w-[520px]"
           >
-            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-brass shadow-[0_0_12px_rgba(200,169,120,0.9)]" />
+            <span className="absolute -top-1 left-1/2 h-2 w-2 -translate-x-1/2 rounded-full bg-brass/80 shadow-[0_0_12px_rgba(200,169,120,0.85)]" />
           </div>
           <div
             aria-hidden="true"
-            className="animate-compass-reverse pointer-events-none absolute -inset-12 hidden rounded-full border border-brass/[0.12] lg:block"
+            className="animate-compass-reverse pointer-events-none absolute left-1/2 top-1/2 hidden h-[540px] w-[540px] -translate-x-1/2 -translate-y-1/2 rounded-full border border-brass/[0.1] lg:block"
           >
-            <span className="absolute left-1/2 top-0 h-2.5 w-px -translate-x-1/2 bg-brass/65" />
-            <span className="absolute bottom-0 left-1/2 h-2.5 w-px -translate-x-1/2 bg-brass/65" />
-            <span className="absolute left-0 top-1/2 h-px w-2.5 -translate-y-1/2 bg-sea/65" />
-            <span className="absolute right-0 top-1/2 h-px w-2.5 -translate-y-1/2 bg-sea/65" />
+            <span className="absolute left-1/2 top-0 h-2.5 w-px -translate-x-1/2 bg-brass/55" />
+            <span className="absolute bottom-0 left-1/2 h-2.5 w-px -translate-x-1/2 bg-brass/55" />
+            <span className="absolute left-0 top-1/2 h-px w-2.5 -translate-y-1/2 bg-sea/55" />
+            <span className="absolute right-0 top-1/2 h-px w-2.5 -translate-y-1/2 bg-sea/55" />
           </div>
 
-          <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-surface/95 via-[#0E151B] to-slatebase/95 p-2 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.9),0_0_60px_-30px_rgba(90,162,168,0.22)] sm:p-3">
-            <span className="pointer-events-none absolute right-4 top-4 z-20 rounded-md border border-sea/25 bg-obsidian/75 px-2 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.18em] text-sea backdrop-blur-sm sm:right-6 sm:top-6 sm:text-[9.5px] sm:tracking-[0.2em]">
-              FF · DIV 01
-            </span>
-            <PlaceholderFrame
-              src={settings.logoUrl || heroRosterArt}
-              alt="Pirates Esports competitive team roster key art"
-              aspectClass="aspect-[4/5] rounded-xl"
-              slotLabel="TEAM / KEY ART SLOT"
-              hint="UPLOAD VIA ADMIN CMS"
-              variant="portrait"
-              preset="gallery"
-              imgClassName="object-top"
-            />
-            <div className="pointer-events-none absolute inset-x-2 bottom-2 h-24 rounded-b-xl bg-gradient-to-t from-obsidian/90 via-obsidian/45 to-transparent sm:inset-x-3 sm:bottom-3" />
-            <div className="absolute bottom-3 left-3 right-3 z-10 flex items-center justify-between gap-2 rounded-xl border border-brass/25 bg-obsidian/80 px-3 py-2 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:px-4 sm:py-3">
+          <div className="relative w-full max-w-[460px] sm:max-w-[520px] lg:max-w-[600px]">
+            <div
+              className="relative aspect-[4/5] w-full overflow-hidden"
+              style={{
+                WebkitMaskImage:
+                  'radial-gradient(ellipse 84% 88% at 52% 44%, #000 56%, rgba(0,0,0,0.72) 74%, transparent 98%)',
+                maskImage:
+                  'radial-gradient(ellipse 84% 88% at 52% 44%, #000 56%, rgba(0,0,0,0.72) 74%, transparent 98%)',
+              }}
+            >
+              <img
+                src={heroArtSrc}
+                alt="Pirates Esports competitive team roster"
+                decoding="async"
+                onError={() => setImgFailed(true)}
+                className="h-full w-full object-cover object-top"
+              />
+              {/* Edge feather gradients so there is zero visible frame edge */}
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-[#070B14] via-[#070B14]/60 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 left-0 w-14 bg-gradient-to-r from-[#070B14]/80 to-transparent"
+              />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-0 right-0 w-14 bg-gradient-to-l from-[#070B14]/80 to-transparent"
+              />
+            </div>
+
+            {/* Restrained division badge floating cleanly in lower fade */}
+            <div className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between gap-2 rounded-xl border border-brass/20 bg-obsidian/75 px-3.5 py-2 backdrop-blur-md sm:bottom-6 sm:left-8 sm:right-8 sm:px-4 sm:py-2.5">
               <div className="flex items-center gap-2.5 sm:gap-3">
                 <PiratesMark className="h-6 w-6 sm:h-7 sm:w-7" />
                 <div className="leading-none">
@@ -177,8 +200,8 @@ export const Hero: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-brass sm:text-[10px] sm:tracking-[0.16em]">
-                EST. TBD
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-sea sm:text-[10px]">
+                FF · DIV 01
               </span>
             </div>
           </div>
