@@ -3,6 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowLeft,
   ArrowRight,
+  Check,
   ChevronLeft,
   ChevronRight,
   ExternalLink,
@@ -10,6 +11,7 @@ import {
   Images,
   Maximize2,
   Play,
+  Share2,
   X,
 } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
@@ -25,60 +27,7 @@ import {
   modalPanel,
   staggerContainer,
 } from '../animations/motion';
-
-interface ParsedVideo {
-  id: string;
-  title: string;
-  url: string;
-  kind: 'youtube' | 'mp4' | 'external';
-  youtubeId?: string;
-}
-
-function extractYouTubeId(rawUrl: string): string | null {
-  try {
-    const u = new URL(rawUrl);
-    if (u.hostname.includes('youtu.be')) {
-      const seg = u.pathname.replace(/^\//, '').split('/')[0];
-      return seg || null;
-    }
-    if (u.hostname.includes('youtube.com')) {
-      const v = u.searchParams.get('v');
-      if (v) return v;
-      const parts = u.pathname.split('/').filter(Boolean);
-      const idx = parts.findIndex((p) => p === 'shorts' || p === 'embed' || p === 'live');
-      if (idx >= 0 && parts[idx + 1]) return parts[idx + 1];
-    }
-  } catch {
-    return null;
-  }
-  return null;
-}
-
-function parseVideoEntry(entry: string, idx: number): ParsedVideo | null {
-  const trimmed = entry.trim();
-  if (!trimmed) return null;
-
-  let title = `Gameplay Highlight #${String(idx + 1).padStart(2, '0')}`;
-  let url = trimmed;
-
-  if (trimmed.includes('|')) {
-    const [rawTitle, ...rest] = trimmed.split('|');
-    const candidateUrl = rest.join('|').trim();
-    if (candidateUrl) {
-      if (rawTitle.trim()) title = rawTitle.trim();
-      url = candidateUrl;
-    }
-  }
-
-  const ytId = extractYouTubeId(url);
-  if (ytId) {
-    return { id: `vid-${idx}`, title, url, kind: 'youtube', youtubeId: ytId };
-  }
-  if (/\.(mp4|webm|mov)(\?|$)/i.test(url) || url.includes('/video/upload/')) {
-    return { id: `vid-${idx}`, title, url, kind: 'mp4' };
-  }
-  return { id: `vid-${idx}`, title, url, kind: 'external' };
-}
+import { parseVideoEntry, type ParsedVideo } from '../utils/video';
 
 export const PlayerDetails: React.FC = () => {
   const { players } = useContent();
@@ -87,6 +36,7 @@ export const PlayerDetails: React.FC = () => {
 
   const [lightboxIdx, setLightboxIdx] = useState<number | null>(null);
   const [activeVideo, setActiveVideo] = useState<ParsedVideo | null>(null);
+  const [copiedShare, setCopiedShare] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -163,17 +113,60 @@ export const PlayerDetails: React.FC = () => {
     navigate('/roster');
   };
 
+  const handleShare = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${player.ign} — Pirates Esports`,
+          text: `Check out ${player.ign} on Pirates Esports`,
+          url,
+        });
+        return;
+      } catch {
+        // Fallback to clipboard
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedShare(true);
+      window.setTimeout(() => setCopiedShare(false), 2200);
+    } catch {
+      // Ignore clipboard failures
+    }
+  };
+
   return (
     <main className="min-h-screen bg-transparent pb-24 pt-28 sm:pt-32">
       <div className="editorial-container">
-        <button
-          type="button"
-          onClick={handleBackToRoster}
-          className="mb-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-pewter transition-colors hover:text-mist"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 text-tidal" />
-          <span>Back to Roster</span>
-        </button>
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={handleBackToRoster}
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-pewter transition-colors hover:text-mist"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-tidal" />
+            <span>Back to Roster</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleShare()}
+            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-slatebase/70 px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-mist transition-colors hover:border-brass/60 hover:text-brass"
+          >
+            {copiedShare ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-sea" />
+                <span>Link Copied</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="h-3.5 w-3.5 text-brass" />
+                <span>Share Profile</span>
+              </>
+            )}
+          </button>
+        </div>
 
         {/* HERO PROFILE SECTION */}
         <motion.div

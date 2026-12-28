@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Eye, EyeOff, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
+import { ArrowDown, ArrowUp, Eye, EyeOff, Loader2, Pencil, Plus, Search, Trash2, X } from 'lucide-react';
 import { apiRequest, type ImageAsset } from '../lib/api';
 import { ImageUploader } from './ImageUploader';
 import { MultiImageUploader } from './MultiImageUploader';
@@ -175,6 +175,31 @@ export const ResourceCrudPage: React.FC<ResourceCrudPageProps> = ({
   };
 
   const supportsPublish = fields.some((f) => f.key === 'publishStatus');
+  const supportsReorder = fields.some((f) => f.key === 'displayOrder');
+
+  const moveItem = async (index: number, delta: -1 | 1) => {
+    const targetIdx = index + delta;
+    if (targetIdx < 0 || targetIdx >= items.length) return;
+    const current = items[index];
+    const swap = items[targetIdx];
+    const currentOrder = index;
+    const swapOrder = targetIdx;
+    try {
+      await Promise.all([
+        apiRequest(`/admin/${endpoint}/${String(current._id)}`, {
+          method: 'PUT',
+          body: JSON.stringify({ displayOrder: swapOrder }),
+        }),
+        apiRequest(`/admin/${endpoint}/${String(swap._id)}`, {
+          method: 'PUT',
+          body: JSON.stringify({ displayOrder: currentOrder }),
+        }),
+      ]);
+      await load();
+    } catch (err) {
+      setError((err as Error).message || 'Could not reorder items.');
+    }
+  };
 
   const togglePublish = async (item: Record<string, unknown>) => {
     const isCurrentlyPublished = item.publishStatus !== 'draft' && item.publishStatus !== 'archived';
@@ -287,7 +312,7 @@ export const ResourceCrudPage: React.FC<ResourceCrudPageProps> = ({
                 </td>
               </tr>
             ) : (
-              items.map((item) => (
+              items.map((item, idx) => (
                 <tr key={String(item._id)} className="transition-colors hover:bg-white/[0.02]">
                   {columns.map((col) => (
                     <td key={col.key} className="px-5 py-4 text-mist/90">
@@ -297,6 +322,30 @@ export const ResourceCrudPage: React.FC<ResourceCrudPageProps> = ({
                   {(canWrite || canDelete) && (
                     <td className="px-5 py-4 text-right">
                       <div className="inline-flex items-center gap-1.5">
+                        {canWrite && supportsReorder && !search.trim() && (
+                          <>
+                            <button
+                              type="button"
+                              disabled={idx === 0}
+                              onClick={() => void moveItem(idx, -1)}
+                              aria-label="Move up"
+                              title="Move up"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-hairline text-pewter transition-colors hover:border-brass/60 hover:text-brass disabled:opacity-30"
+                            >
+                              <ArrowUp className="h-3.5 w-3.5" />
+                            </button>
+                            <button
+                              type="button"
+                              disabled={idx === items.length - 1}
+                              onClick={() => void moveItem(idx, 1)}
+                              aria-label="Move down"
+                              title="Move down"
+                              className="inline-flex h-8 w-8 items-center justify-center rounded-lg border border-hairline text-pewter transition-colors hover:border-brass/60 hover:text-brass disabled:opacity-30"
+                            >
+                              <ArrowDown className="h-3.5 w-3.5" />
+                            </button>
+                          </>
+                        )}
                         {canWrite && supportsPublish && (
                           <button
                             type="button"

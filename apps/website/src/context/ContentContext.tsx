@@ -103,6 +103,7 @@ interface ContentContextValue {
   news: NewsItem[];
   partners: PartnerSlot[];
   isLiveApi: boolean;
+  isLoading: boolean;
 }
 
 const defaultVisibility: SectionVisibility = {
@@ -161,6 +162,7 @@ const ContentContext = createContext<ContentContextValue>({
   news: fallbackNews,
   partners: fallbackPartners,
   isLiveApi: false,
+  isLoading: true,
 });
 
 // Clean adapters mapping canonical MongoDB Atlas fields into unchanged public UI props
@@ -175,10 +177,15 @@ function mapSettings(raw: Record<string, unknown>): PublicSettings {
       : defaultSettings.heroHeadingLines,
     heroDescription: String(raw.heroDescription ?? defaultSettings.heroDescription),
     aboutIntro: String(raw.aboutDescription ?? defaultSettings.aboutIntro),
+    vision: String(raw.vision || defaultSettings.vision),
+    mission: String(raw.mission || defaultSettings.mission),
+    philosophyStatement: String(raw.philosophyStatement || defaultSettings.philosophyStatement),
     contactEmail: String(raw.contactEmail ?? defaultSettings.contactEmail),
-    socials: Array.isArray(raw.socialLinks)
-      ? (raw.socialLinks as SocialLink[])
-      : defaultSettings.socials,
+    whatsappNumber: String(raw.whatsappNumber ?? defaultSettings.whatsappNumber),
+    socials:
+      Array.isArray(raw.socialLinks) && raw.socialLinks.length > 0
+        ? (raw.socialLinks as SocialLink[])
+        : defaultSettings.socials,
     footerDescription: String(raw.footerDescription ?? defaultSettings.footerDescription),
     stats: Array.isArray(raw.homepageStatistics) && raw.homepageStatistics.length > 0
       ? (raw.homepageStatistics as AchievementStat[])
@@ -283,6 +290,11 @@ function mapJersey(raw: Record<string, unknown>, idx: number): MerchProduct {
     sizes: Array.isArray(raw.availableSizes) ? (raw.availableSizes as string[]) : ['S', 'M', 'L', 'XL'],
     frontImage: extractImageUrl(raw.frontImage),
     backImage: extractImageUrl(raw.backImage),
+    galleryImages: Array.isArray(raw.additionalImages)
+      ? (raw.additionalImages as unknown[])
+          .map(extractImageUrl)
+          .filter((u): u is string => Boolean(u))
+      : [],
     description: String(raw.description ?? ''),
     details: raw.inventory ? [`Available stock: ${String(raw.inventory)}`] : ['Official Pirates Esports release'],
   };
@@ -396,6 +408,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
     news: fallbackNews,
     partners: fallbackPartners,
     isLiveApi: false,
+    isLoading: true,
   });
 
   useEffect(() => {
@@ -424,7 +437,10 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
       ]);
 
       if (controller.signal.aborted) return;
-      if (!results.some((r) => r.status === 'fulfilled')) return;
+      if (!results.some((r) => r.status === 'fulfilled')) {
+        setState((prev) => ({ ...prev, isLoading: false }));
+        return;
+      }
 
       setState((prev) => ({
         settings:
@@ -479,6 +495,7 @@ export const ContentProvider: React.FC<{ children: React.ReactNode }> = ({ child
             ? results[11].value.items.map(mapUpcomingTournament)
             : prev.upcomingTournaments,
         isLiveApi: true,
+        isLoading: false,
       }));
     }
 

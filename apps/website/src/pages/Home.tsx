@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, MessageCircle, Play } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Calendar, MessageCircle, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { Hero } from '../components/Hero/Hero';
@@ -21,8 +21,10 @@ const bandMotion = {
  * Footer remains untouched and renders directly below via App.tsx.
  */
 export const Home: React.FC = () => {
-  const { settings, players, management, achievements, media, merch, news } = useContent();
+  const { settings, players, management, achievements, upcomingTournaments, media, merch, news, isLoading } =
+    useContent();
   const v = settings.sectionVisibility;
+  const nextTournament = upcomingTournaments[0];
 
   const featuredPlayers = players.filter((p) => p.status === 'active').slice(0, 4);
   const commandStaff = React.useMemo(() => {
@@ -204,7 +206,20 @@ export const Home: React.FC = () => {
                 </div>
 
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                  {featuredPlayers.map((player) => (
+                  {isLoading
+                    ? Array.from({ length: 4 }).map((_, i) => (
+                        <div
+                          key={i}
+                          className="overflow-hidden rounded-xl border border-hairline bg-slatebase/65 animate-pulse"
+                        >
+                          <div className="aspect-[4/5] bg-surface/60" />
+                          <div className="space-y-2 p-4">
+                            <div className="h-5 w-28 rounded bg-white/10" />
+                            <div className="h-3 w-20 rounded bg-white/5" />
+                          </div>
+                        </div>
+                      ))
+                    : featuredPlayers.map((player) => (
                     <SpotlightCard key={player.id} className="hud-corners group bg-slatebase/75">
                       <Link to={`/players/${player.id}`} className="block">
                         <div className="relative">
@@ -315,10 +330,12 @@ export const Home: React.FC = () => {
                             <a
                               key={s.label}
                               href={s.url}
+                              target={s.url.startsWith('http') ? '_blank' : undefined}
+                              rel={s.url.startsWith('http') ? 'noreferrer' : undefined}
                               aria-label={`${member.designation} ${s.label}`}
-                              className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline text-pewter transition-colors hover:border-brass/50 hover:text-brass"
+                              className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-mist/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/60 hover:bg-brass/15 hover:text-brass"
                             >
-                              <SocialIcon platform={s.platform} className="h-3 w-3" />
+                              <SocialIcon platform={s.platform} className="h-4 w-4" />
                             </a>
                           ))}
                         </div>
@@ -348,6 +365,34 @@ export const Home: React.FC = () => {
                 <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
+
+            {nextTournament && (
+              <SpotlightCard className="hud-corners mb-6 flex flex-wrap items-center justify-between gap-4 rounded-xl bg-obsidian/80 px-6 py-4">
+                <div className="flex flex-wrap items-center gap-4">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-sea/40 bg-sea/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-sea">
+                    <Calendar className="h-3 w-3" />
+                    <span>Next Event</span>
+                  </span>
+                  <div>
+                    <p className="font-display text-lg font-medium text-mist">
+                      {nextTournament.tournamentName}
+                    </p>
+                    <p className="font-mono text-[11px] text-pewter">
+                      {new Date(nextTournament.tournamentDate).toLocaleDateString(undefined, {
+                        day: 'numeric',
+                        month: 'short',
+                        year: 'numeric',
+                      })}{' '}
+                      · {nextTournament.tier} · {nextTournament.participationStatus}
+                    </p>
+                  </div>
+                </div>
+                <Link to="/tournament-history" className="btn-secondary text-xs">
+                  <span>Full Schedule</span>
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </Link>
+              </SpotlightCard>
+            )}
 
             {latestAchievement ? (
               <SpotlightCard className="grid grid-cols-1 overflow-hidden rounded-2xl bg-obsidian/75 lg:grid-cols-12">

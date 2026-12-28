@@ -8,6 +8,7 @@ export interface MerchProduct {
   sizes: string[];
   frontImage?: string;
   backImage?: string;
+  galleryImages?: string[];
   description: string;
   details: string[];
 }

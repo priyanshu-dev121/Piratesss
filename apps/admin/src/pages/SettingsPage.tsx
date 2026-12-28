@@ -25,7 +25,11 @@ interface SettingsState {
   heroHeading: string[];
   heroDescription: string;
   aboutDescription: string;
+  vision?: string;
+  mission?: string;
+  philosophyStatement?: string;
   contactEmail: string;
+  whatsappNumber?: string;
   footerDescription: string;
   homepageStatistics: { id: string; label: string; value: string; note: string }[];
   socialLinks: { label: string; platform: string; url: string }[];
@@ -184,6 +188,15 @@ export const SettingsPage: React.FC = () => {
               onChange={(e) => setSettings({ ...settings, contactEmail: e.target.value })}
             />
           </div>
+          <div>
+            <label className="admin-label">WhatsApp Enquiry Number (digits with country code)</label>
+            <input
+              className="admin-input"
+              placeholder="e.g. 919876543210"
+              value={settings.whatsappNumber ?? ''}
+              onChange={(e) => setSettings({ ...settings, whatsappNumber: e.target.value })}
+            />
+          </div>
         </div>
         <div>
           <label className="admin-label">Tagline</label>
@@ -227,6 +240,35 @@ export const SettingsPage: React.FC = () => {
             className="admin-input"
             value={settings.aboutDescription}
             onChange={(e) => setSettings({ ...settings, aboutDescription: e.target.value })}
+          />
+        </div>
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div>
+            <label className="admin-label">Vision</label>
+            <textarea
+              rows={2}
+              className="admin-input"
+              value={settings.vision ?? ''}
+              onChange={(e) => setSettings({ ...settings, vision: e.target.value })}
+            />
+          </div>
+          <div>
+            <label className="admin-label">Mission</label>
+            <textarea
+              rows={2}
+              className="admin-input"
+              value={settings.mission ?? ''}
+              onChange={(e) => setSettings({ ...settings, mission: e.target.value })}
+            />
+          </div>
+        </div>
+        <div>
+          <label className="admin-label">Competitive Philosophy</label>
+          <textarea
+            rows={2}
+            className="admin-input"
+            value={settings.philosophyStatement ?? ''}
+            onChange={(e) => setSettings({ ...settings, philosophyStatement: e.target.value })}
           />
         </div>
         <div>

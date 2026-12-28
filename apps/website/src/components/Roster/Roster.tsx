@@ -22,7 +22,7 @@ const tabs: { id: FilterValue; label: string }[] = [
 const ROLE_FILTERS = ['All Roles', 'IGL', 'Rusher', 'Support', 'Sniper', 'Substitute'] as const;
 
 export const Roster: React.FC = () => {
-  const { players, management, settings } = useContent();
+  const { players, management, settings, isLoading } = useContent();
   const [filter, setFilter] = useState<FilterValue>('active');
   const [roleFilter, setRoleFilter] = useState<string>('All Roles');
 
@@ -122,6 +122,22 @@ export const Roster: React.FC = () => {
         </div>
 
         {/* Player Cards Grid */}
+        {isLoading ? (
+          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+            {Array.from({ length: 4 }).map((_, i) => (
+              <div
+                key={i}
+                className="overflow-hidden rounded-xl border border-hairline bg-obsidian/70 animate-pulse"
+              >
+                <div className="aspect-[4/5] bg-surface/60" />
+                <div className="space-y-2.5 p-5">
+                  <div className="h-6 w-32 rounded bg-white/10" />
+                  <div className="h-3 w-24 rounded bg-white/5" />
+                </div>
+              </div>
+            ))}
+          </div>
+        ) : (
         <motion.div
           layout
           className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
@@ -211,6 +227,7 @@ export const Roster: React.FC = () => {
             ))}
           </AnimatePresence>
         </motion.div>
+        )}
 
         {/* Team Leadership & Coaching Staff Strip (Director · Coach · Manager) */}
         {settings.sectionVisibility.management && teamStaff.length > 0 && (

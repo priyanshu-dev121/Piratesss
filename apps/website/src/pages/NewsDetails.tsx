@@ -1,6 +1,6 @@
-import React, { useEffect } from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, ArrowUpRight } from 'lucide-react';
+import { ArrowLeft, ArrowUpRight, Check, Share2 } from 'lucide-react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { PlaceholderFrame } from '../components/Brand/PlaceholderFrame';
@@ -10,6 +10,7 @@ export const NewsDetails: React.FC = () => {
   const { news: newsItems } = useContent();
   const { id } = useParams<{ id: string }>();
   const navigate = useNavigate();
+  const [copiedShare, setCopiedShare] = useState(false);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -43,17 +44,56 @@ export const NewsDetails: React.FC = () => {
     navigate('/news');
   };
 
+  const handleShare = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: article.title, text: article.excerpt, url });
+        return;
+      } catch {
+        // Fallback
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      setCopiedShare(true);
+      window.setTimeout(() => setCopiedShare(false), 2200);
+    } catch {
+      // Ignore
+    }
+  };
+
   return (
     <main className="min-h-screen bg-obsidian pb-24 pt-28 sm:pt-32">
       <div className="editorial-container">
-        <button
-          type="button"
-          onClick={handleBackToNews}
-          className="mb-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-pewter transition-colors hover:text-mist"
-        >
-          <ArrowLeft className="h-3.5 w-3.5 text-tidal" />
-          <span>Back to Dispatches</span>
-        </button>
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <button
+            type="button"
+            onClick={handleBackToNews}
+            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-pewter transition-colors hover:text-mist"
+          >
+            <ArrowLeft className="h-3.5 w-3.5 text-tidal" />
+            <span>Back to Dispatches</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleShare()}
+            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-slatebase/70 px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-mist transition-colors hover:border-brass/60 hover:text-brass"
+          >
+            {copiedShare ? (
+              <>
+                <Check className="h-3.5 w-3.5 text-sea" />
+                <span>Link Copied</span>
+              </>
+            ) : (
+              <>
+                <Share2 className="h-3.5 w-3.5 text-brass" />
+                <span>Share Dispatch</span>
+              </>
+            )}
+          </button>
+        </div>
 
         <motion.article
           initial={{ opacity: 0, y: 18 }}

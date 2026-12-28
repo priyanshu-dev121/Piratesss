@@ -1,22 +1,48 @@
-import React, { useEffect, useState } from 'react';
-import { ArrowLeft, MessageCircle } from 'lucide-react';
+import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowLeft, MessageCircle, Ruler, X } from 'lucide-react';
 import { Link, useParams } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
 import { PlaceholderFrame } from '../components/Brand/PlaceholderFrame';
 import { EmptyState } from '../components/Brand/EmptyState';
+import { modalBackdrop, modalPanel } from '../animations/motion';
+
+const SIZE_CHART = [
+  { size: 'XS', chest: '36"', length: '26"', fit: 'Slim Fit' },
+  { size: 'S', chest: '38"', length: '27"', fit: 'Regular' },
+  { size: 'M', chest: '40"', length: '28"', fit: 'Regular' },
+  { size: 'L', chest: '42"', length: '29"', fit: 'Regular' },
+  { size: 'XL', chest: '44"', length: '30"', fit: 'Relaxed' },
+  { size: 'XXL', chest: '46"', length: '31"', fit: 'Relaxed' },
+];
 
 export const MerchDetails: React.FC = () => {
   const { id } = useParams<{ id: string }>();
   const { merch, settings } = useContent();
   const product = merch.find((p) => p.id === id);
 
-  const [viewSide, setViewSide] = useState<'front' | 'back'>('front');
+  const [activeViewIdx, setActiveViewIdx] = useState(0);
   const [selectedSize, setSelectedSize] = useState('M');
+  const [sizeGuideOpen, setSizeGuideOpen] = useState(false);
+
+  const views = useMemo(() => {
+    if (!product) return [];
+    const list: { label: string; src?: string }[] = [
+      { label: 'Front', src: product.frontImage },
+      { label: 'Back', src: product.backImage },
+    ];
+    (product.galleryImages ?? []).forEach((src, i) => {
+      if (src && src !== product.frontImage && src !== product.backImage) {
+        list.push({ label: `Detail ${i + 1}`, src });
+      }
+    });
+    return list;
+  }, [product]);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' });
     if (product) {
-      setViewSide('front');
+      setActiveViewIdx(0);
       setSelectedSize(product.sizes.includes('M') ? 'M' : product.sizes[0] ?? 'M');
     }
   }, [id, product]);
@@ -56,36 +82,35 @@ export const MerchDetails: React.FC = () => {
           <div className="space-y-4 lg:col-span-6">
             <div className="hud-corners overflow-hidden rounded-2xl border border-hairline bg-[#070C17] shadow-[0_28px_80px_-28px_rgba(0,0,0,0.9),0_0_50px_-28px_rgba(91,96,214,0.28)]">
               <PlaceholderFrame
-                src={viewSide === 'front' ? product.frontImage : product.backImage}
-                alt={`${product.name} ${viewSide} view`}
+                src={views[activeViewIdx]?.src}
+                alt={`${product.name} ${views[activeViewIdx]?.label || 'front'} view`}
                 aspectClass="aspect-[3/4]"
-                slotLabel={`${product.code} · ${viewSide.toUpperCase()}`}
+                slotLabel={`${product.code} · ${(views[activeViewIdx]?.label || 'FRONT').toUpperCase()}`}
                 variant="product"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3">
-              {(['front', 'back'] as const).map((side) => {
-                const thumbSrc = side === 'front' ? product.frontImage : product.backImage;
-                const active = viewSide === side;
+            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+              {views.map((v, idx) => {
+                const active = activeViewIdx === idx;
                 return (
                   <button
-                    key={side}
+                    key={`${v.label}-${idx}`}
                     type="button"
-                    onClick={() => setViewSide(side)}
+                    onClick={() => setActiveViewIdx(idx)}
                     className={`flex items-center justify-center gap-3 rounded-xl border p-2.5 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
                       active
                         ? 'border-brass/70 bg-brass/12 text-mist'
                         : 'border-hairline bg-slatebase/50 text-pewter hover:border-white/25 hover:text-mist'
                     }`}
                   >
-                    {thumbSrc && (
+                    {v.src && (
                       <img
-                        src={thumbSrc}
-                        alt={`${product.name} ${side}`}
+                        src={v.src}
+                        alt={`${product.name} ${v.label}`}
                         className="h-12 w-9 rounded-md border border-hairline object-cover"
                       />
                     )}
-                    <span>{side} view</span>
+                    <span>{v.label}</span>
                   </button>
                 );
               })}
@@ -110,7 +135,17 @@ export const MerchDetails: React.FC = () => {
             </p>
 
             <div className="mt-7">
-              <span className="meta-label mb-3 block">Select Size</span>
+              <div className="mb-3 flex items-center justify-between gap-4">
+                <span className="meta-label block">Select Size</span>
+                <button
+                  type="button"
+                  onClick={() => setSizeGuideOpen(true)}
+                  className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-tidal transition-colors hover:text-brass"
+                >
+                  <Ruler className="h-3.5 w-3.5" />
+                  <span>Size Guide</span>
+                </button>
+              </div>
               <div className="flex flex-wrap gap-2">
                 {product.sizes.map((size) => (
                   <button
@@ -152,6 +187,72 @@ export const MerchDetails: React.FC = () => {
           </div>
         </div>
       </div>
+
+      {/* Size Guide Modal */}
+      <AnimatePresence>
+        {sizeGuideOpen && (
+          <motion.div
+            variants={modalBackdrop}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={() => setSizeGuideOpen(false)}
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+          >
+            <motion.div
+              variants={modalPanel}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              className="w-full max-w-lg rounded-2xl border border-hairline bg-slatebase p-6 sm:p-8"
+            >
+              <div className="flex items-center justify-between border-b border-hairline pb-4">
+                <div>
+                  <span className="meta-label text-brass">Jersey Measurements</span>
+                  <h2 className="mt-1 font-display text-2xl font-medium text-mist">Size Guide</h2>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setSizeGuideOpen(false)}
+                  aria-label="Close size guide"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline text-pewter hover:border-brass/50 hover:text-mist"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+
+              <div className="mt-5 overflow-x-auto">
+                <table className="w-full border-collapse text-left text-xs">
+                  <thead>
+                    <tr className="border-b border-hairline font-mono text-[10px] uppercase tracking-[0.18em] text-pewter">
+                      <th className="py-2.5 pr-4">Size</th>
+                      <th className="py-2.5 pr-4">Chest</th>
+                      <th className="py-2.5 pr-4">Length</th>
+                      <th className="py-2.5">Fit</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-hairline">
+                    {SIZE_CHART.map((row) => (
+                      <tr key={row.size} className="text-mist/90">
+                        <td className="py-2.5 pr-4 font-mono font-semibold text-brass">{row.size}</td>
+                        <td className="py-2.5 pr-4">{row.chest}</td>
+                        <td className="py-2.5 pr-4">{row.length}</td>
+                        <td className="py-2.5 text-pewter">{row.fit}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+              <p className="mt-4 text-[11px] text-pewter">
+                Measurements are approximate garment tolerances (±0.5 in). For a looser esports fit, size up once.
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </main>
   );
 };

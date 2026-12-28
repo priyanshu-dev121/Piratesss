@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { Maximize2, X } from 'lucide-react';
+import { ExternalLink, Maximize2, Play, X } from 'lucide-react';
 import {
   mediaCategories,
   type MediaCategory,
@@ -10,6 +10,7 @@ import { useContent } from '../../context/ContentContext';
 import { SectionHeading } from '../Brand/SectionHeading';
 import { PlaceholderFrame } from '../Brand/PlaceholderFrame';
 import { EDITORIAL_EASE, modalBackdrop, modalPanel } from '../../animations/motion';
+import { parseVideoEntry } from '../../utils/video';
 
 export const Media: React.FC = () => {
   const { media: mediaItems } = useContent();
@@ -102,6 +103,12 @@ export const Media: React.FC = () => {
                   <div className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-obsidian/70 text-mist opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
                     <Maximize2 className="h-3.5 w-3.5" />
                   </div>
+                  {(item.category === 'highlights' || item.category === 'youtube' || item.format === 'VIDEO') && (
+                    <span className="absolute left-4 top-4 inline-flex items-center gap-1.5 rounded-full border border-brass/50 bg-obsidian/80 px-3 py-1 font-mono text-[9.5px] uppercase tracking-[0.18em] text-brass backdrop-blur-md">
+                      <Play className="h-3 w-3 fill-current" />
+                      <span>Watch</span>
+                    </span>
+                  )}
                 </div>
 
                 <div className="flex flex-1 flex-col p-6">
@@ -160,17 +167,60 @@ export const Media: React.FC = () => {
                 </button>
               </div>
               <div className="p-6">
-                <PlaceholderFrame
-                  src={activeItem.image}
-                  alt={activeItem.title}
-                  aspectClass="aspect-[16/9]"
-                  slotLabel={activeItem.format}
-                  hint="DROP OFFICIAL MEDIA IN src/assets/"
-                  variant="landscape"
-                />
+                {(() => {
+                  const parsed = activeItem.externalUrl
+                    ? parseVideoEntry(activeItem.externalUrl, 0, activeItem.title)
+                    : null;
+                  if (parsed?.kind === 'youtube' && parsed.youtubeId) {
+                    return (
+                      <div className="aspect-video w-full overflow-hidden rounded-lg border border-hairline bg-black">
+                        <iframe
+                          src={`https://www.youtube.com/embed/${parsed.youtubeId}?autoplay=1&rel=0`}
+                          title={activeItem.title}
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                          allowFullScreen
+                          className="h-full w-full border-0"
+                        />
+                      </div>
+                    );
+                  }
+                  if (parsed?.kind === 'mp4') {
+                    return (
+                      <div className="aspect-video w-full overflow-hidden rounded-lg border border-hairline bg-black">
+                        <video
+                          src={parsed.url}
+                          controls
+                          autoPlay
+                          playsInline
+                          className="h-full w-full object-contain"
+                        />
+                      </div>
+                    );
+                  }
+                  return (
+                    <PlaceholderFrame
+                      src={activeItem.image}
+                      alt={activeItem.title}
+                      aspectClass="aspect-[16/9]"
+                      slotLabel={activeItem.format}
+                      variant="landscape"
+                    />
+                  );
+                })()}
                 <p className="mt-5 text-[15px] leading-relaxed text-pewter">
                   {activeItem.caption}
                 </p>
+                {activeItem.externalUrl && (
+                  <a
+                    href={activeItem.externalUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="btn-secondary mt-5 inline-flex text-xs"
+                  >
+                    <ExternalLink className="h-3.5 w-3.5 text-brass" />
+                    <span>Open Original Source</span>
+                  </a>
+                )}
               </div>
             </motion.div>
           </motion.div>

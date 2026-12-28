@@ -32,7 +32,11 @@ export interface IWebsiteSettings extends Document {
   heroHeading: string[];
   heroDescription: string;
   aboutDescription: string;
+  vision: string;
+  mission: string;
+  philosophyStatement: string;
   contactEmail: string;
+  whatsappNumber: string;
   socialLinks: ISocialLink[];
   footerDescription: string;
   homepageStatistics: IStatItem[];
@@ -78,7 +82,23 @@ const settingsSchema = new Schema<IWebsiteSettings>(
       default:
         'Pirates Esports is an independent competitive organisation competing in Free Fire. Structured around discipline, clarity, and long-term ambition, we approach competitive gaming with the precision and restraint of a global brand.',
     },
+    vision: {
+      type: String,
+      default:
+        'To establish an enduring international esports organisation recognised equally for competitive composure, design excellence, and community integrity.',
+    },
+    mission: {
+      type: String,
+      default:
+        'To discover, develop, and support committed players, coaches, and creative talent inside an environment built for sustained performance.',
+    },
+    philosophyStatement: {
+      type: String,
+      default:
+        'Matches are decided long before the final zone closes. We prioritise calm communication, tactical adaptability, and repeatable fundamentals over impulsive play.',
+    },
     contactEmail: { type: String, default: 'contact@piratesesports.placeholder' },
+    whatsappNumber: { type: String, default: '', trim: true },
     socialLinks: {
       type: [socialLinkSchema],
       default: [

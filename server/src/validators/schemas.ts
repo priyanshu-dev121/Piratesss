@@ -263,7 +263,11 @@ export const settingsSchema = z.object({
   heroHeading: z.array(z.string().trim().max(100)).optional(),
   heroDescription: z.string().trim().max(500).optional(),
   aboutDescription: z.string().trim().max(1500).optional(),
+  vision: z.string().trim().max(1000).optional(),
+  mission: z.string().trim().max(1000).optional(),
+  philosophyStatement: z.string().trim().max(1000).optional(),
   contactEmail: z.string().trim().max(160).optional(),
+  whatsappNumber: z.string().trim().max(30).optional(),
   socialLinks: z.array(socialLinkSchema).optional(),
   footerDescription: z.string().trim().max(500).optional(),
   homepageStatistics: z

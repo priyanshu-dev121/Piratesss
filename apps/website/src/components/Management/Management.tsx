@@ -130,10 +130,12 @@ export const Management: React.FC = () => {
                           <a
                             key={social.label}
                             href={social.url}
+                            target={social.url.startsWith('http') ? '_blank' : undefined}
+                            rel={social.url.startsWith('http') ? 'noreferrer' : undefined}
                             aria-label={`${member.designation} ${social.label}`}
-                            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline text-pewter transition-colors hover:border-brass/50 hover:text-brass"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-mist/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/60 hover:bg-brass/15 hover:text-brass"
                           >
-                            <SocialIcon platform={social.platform} className="h-3 w-3" />
+                            <SocialIcon platform={social.platform} className="h-4 w-4" />
                           </a>
                         ))}
                       </div>
@@ -237,10 +239,12 @@ export const Management: React.FC = () => {
                           <a
                             key={social.label}
                             href={social.url}
+                            target={social.url.startsWith('http') ? '_blank' : undefined}
+                            rel={social.url.startsWith('http') ? 'noreferrer' : undefined}
                             aria-label={`${member.designation} ${social.label}`}
-                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline text-pewter transition-all duration-300 hover:border-brass/50 hover:bg-brass/10 hover:text-brass"
+                            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-mist/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/60 hover:bg-brass/15 hover:text-brass"
                           >
-                            <SocialIcon platform={social.platform} className="h-3.5 w-3.5" />
+                            <SocialIcon platform={social.platform} className="h-4 w-4" />
                           </a>
                         ))}
                       </div>
