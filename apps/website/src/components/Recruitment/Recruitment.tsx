@@ -155,7 +155,7 @@ export const Recruitment: React.FC = () => {
   };
 
   const inputClass = (hasError?: boolean) =>
-    `w-full border bg-obsidian/70 px-4 py-3 text-sm text-mist placeholder:text-pewter/50 transition-colors focus:border-tidal focus:outline-none ${
+    `w-full border bg-obsidian/70 px-3.5 py-2.5 text-base text-mist placeholder:text-pewter/50 transition-colors focus:border-tidal focus:outline-none sm:px-4 sm:py-3 sm:text-sm ${
       hasError ? 'border-red-400/60' : 'border-hairline hover:border-white/20'
     }`;
 
@@ -175,7 +175,7 @@ export const Recruitment: React.FC = () => {
           }
         />
 
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-16">
+        <div className="grid grid-cols-1 gap-8 sm:gap-12 lg:grid-cols-12 lg:gap-16">
           {/* Recruitment Categories */}
           <motion.div
             variants={fadeUp}
@@ -184,7 +184,7 @@ export const Recruitment: React.FC = () => {
             viewport={defaultViewport}
             className="lg:col-span-5"
           >
-            <span className="meta-label mb-5 block text-mist">Open Categories</span>
+            <span className="meta-label mb-3.5 block text-mist sm:mb-5">Open Categories</span>
             <div className="divide-y divide-hairline border-y border-hairline">
               {categories.map((cat, idx) => {
                 const active = form.preferredRole === cat.id;
@@ -193,25 +193,25 @@ export const Recruitment: React.FC = () => {
                     key={cat.id}
                     type="button"
                     onClick={() => updateField('preferredRole', cat.id)}
-                    className={`flex w-full items-start justify-between gap-4 py-5 text-left transition-colors ${
+                    className={`flex w-full items-start justify-between gap-3 py-3.5 text-left transition-colors sm:gap-4 sm:py-5 ${
                       active ? 'text-mist' : 'text-pewter hover:text-mist'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center gap-3">
-                        <span className="font-mono text-[10.5px] text-tidal">
+                      <div className="flex items-center gap-2.5 sm:gap-3">
+                        <span className="font-mono text-[10px] text-tidal sm:text-[10.5px]">
                           0{idx + 1}
                         </span>
-                        <span className="font-display text-xl font-medium">
+                        <span className="font-display text-base font-medium sm:text-xl">
                           {cat.id}
                         </span>
                       </div>
-                      <p className="mt-1.5 pl-7 text-xs leading-relaxed text-pewter">
+                      <p className="mt-1 pl-6 text-xs leading-relaxed text-pewter sm:mt-1.5 sm:pl-7">
                         {cat.desc}
                       </p>
                     </div>
                     <span
-                      className={`mt-2 h-2 w-2 shrink-0 rounded-full transition-colors ${
+                      className={`mt-1.5 h-2 w-2 shrink-0 rounded-full transition-colors sm:mt-2 ${
                         active ? 'bg-tidal' : 'bg-white/15'
                       }`}
                     />
@@ -220,7 +220,7 @@ export const Recruitment: React.FC = () => {
               })}
             </div>
 
-            <div className="mt-8 border border-hairline bg-obsidian/45 p-5">
+            <div className="mt-5 border border-hairline bg-obsidian/45 p-4 sm:mt-8 sm:p-5">
               <div className="flex items-start gap-3">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-tidal" />
                 <p className="text-xs leading-relaxed text-pewter">
@@ -245,7 +245,7 @@ export const Recruitment: React.FC = () => {
             <form
               onSubmit={handleSubmit}
               noValidate
-              className="border border-hairline bg-surface/45 p-6 sm:p-8 lg:p-10"
+              className="border border-hairline bg-surface/45 p-4 sm:p-8 lg:p-10"
             >
               {/* Hidden honeypot field against automated spam */}
               <input
@@ -399,11 +399,11 @@ export const Recruitment: React.FC = () => {
                 </div>
               </div>
 
-              <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div className="mt-6 flex flex-col gap-3 sm:mt-8 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-mist px-7 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-obsidian transition-colors hover:bg-tidal disabled:opacity-60"
+                  className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-mist px-5 py-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-obsidian transition-colors hover:bg-tidal disabled:opacity-60 sm:w-auto sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[11px] sm:tracking-[0.2em]"
                 >
                   <Send className="h-3.5 w-3.5" />
                   <span>{submitting ? 'Submitting…' : 'Submit Application'}</span>

@@ -91,27 +91,27 @@ export const PlaceholderFrame: React.FC<PlaceholderFrameProps> = ({
       />
 
       {/* Hairline architectural cross-corners */}
-      <span className="pointer-events-none absolute left-3.5 top-3.5 h-3 w-3 border-l border-t border-brass/35" />
-      <span className="pointer-events-none absolute right-3.5 top-3.5 h-3 w-3 border-r border-t border-sea/35" />
-      <span className="pointer-events-none absolute bottom-3.5 left-3.5 h-3 w-3 border-b border-l border-sea/35" />
-      <span className="pointer-events-none absolute bottom-3.5 right-3.5 h-3 w-3 border-b border-r border-brass/35" />
+      <span className="pointer-events-none absolute left-2.5 top-2.5 h-2.5 w-2.5 border-l border-t border-brass/35 sm:left-3.5 sm:top-3.5 sm:h-3 sm:w-3" />
+      <span className="pointer-events-none absolute right-2.5 top-2.5 h-2.5 w-2.5 border-r border-t border-sea/35 sm:right-3.5 sm:top-3.5 sm:h-3 sm:w-3" />
+      <span className="pointer-events-none absolute bottom-2.5 left-2.5 h-2.5 w-2.5 border-b border-l border-sea/35 sm:bottom-3.5 sm:left-3.5 sm:h-3 sm:w-3" />
+      <span className="pointer-events-none absolute bottom-2.5 right-2.5 h-2.5 w-2.5 border-b border-r border-brass/35 sm:bottom-3.5 sm:right-3.5 sm:h-3 sm:w-3" />
 
       {/* Subtle silhouette cue depending on variant */}
-      <div className="relative z-10 flex h-full w-full flex-col items-center justify-center p-6 text-center transition-transform duration-700 ease-out group-hover:scale-[1.03]">
+      <div className="relative z-10 flex h-full w-full flex-col items-center justify-center p-3 text-center transition-transform duration-700 ease-out group-hover:scale-[1.03] sm:p-6">
         {variant === 'portrait' && (
-          <div className="flex flex-col items-center gap-3 opacity-55">
-            <div className="flex h-16 w-16 items-center justify-center rounded-full border border-white/10 bg-obsidian/45">
-              <PiratesMark className="h-9 w-9 opacity-80" />
+          <div className="flex flex-col items-center gap-2 opacity-55 sm:gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-obsidian/45 sm:h-16 sm:w-16">
+              <PiratesMark className="h-6 w-6 opacity-80 sm:h-9 sm:w-9" />
             </div>
-            <div className="h-px w-12 bg-white/10" />
+            <div className="h-px w-8 bg-white/10 sm:w-12" />
           </div>
         )}
 
         {variant === 'product' && (
-          <div className="relative flex flex-col items-center gap-4 opacity-70">
+          <div className="relative flex flex-col items-center gap-3 opacity-70 sm:gap-4">
             <svg
               viewBox="0 0 80 88"
-              className="h-24 w-20 text-tidal/50 sm:h-28 sm:w-24"
+              className="h-16 w-14 text-tidal/50 sm:h-28 sm:w-24"
               fill="none"
               aria-hidden="true"
             >
@@ -127,23 +127,23 @@ export const PlaceholderFrame: React.FC<PlaceholderFrameProps> = ({
         )}
 
         {(variant === 'landscape' || variant === 'square') && (
-          <div className="flex flex-col items-center gap-3 opacity-55">
-            <PiratesMark className="h-11 w-11 opacity-75" />
-            <div className="h-px w-16 bg-white/10" />
+          <div className="flex flex-col items-center gap-2 opacity-55 sm:gap-3">
+            <PiratesMark className="h-8 w-8 opacity-75 sm:h-11 sm:w-11" />
+            <div className="h-px w-12 bg-white/10 sm:w-16" />
           </div>
         )}
 
         {variant === 'logo' && (
           <div className="flex items-center justify-center opacity-45">
-            <PiratesMark className="h-10 w-10" />
+            <PiratesMark className="h-8 w-8 sm:h-10 sm:w-10" />
           </div>
         )}
 
-        <span className="mt-4 font-mono text-[10px] uppercase tracking-[0.26em] text-brass/85">
+        <span className="mt-2.5 font-mono text-[8.5px] uppercase tracking-[0.18em] text-brass/85 sm:mt-4 sm:text-[10px] sm:tracking-[0.26em]">
           {slotLabel}
         </span>
         {hint && (
-          <span className="mt-1.5 font-mono text-[10px] text-pewter/75">{hint}</span>
+          <span className="mt-1 font-mono text-[8.5px] text-pewter/75 sm:mt-1.5 sm:text-[10px]">{hint}</span>
         )}
       </div>
     </div>

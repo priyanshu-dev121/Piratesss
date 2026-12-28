@@ -49,7 +49,7 @@ export const Media: React.FC = () => {
         />
 
         {/* Category Filter Bar */}
-        <div className="mb-12 flex flex-wrap gap-2">
+        <div className="mb-7 flex flex-wrap gap-1.5 sm:mb-12 sm:gap-2">
           {mediaCategories.map((cat) => {
             const active = category === cat.id;
             return (
@@ -57,7 +57,7 @@ export const Media: React.FC = () => {
                 key={cat.id}
                 type="button"
                 onClick={() => setCategory(cat.id)}
-                className={`rounded-full border px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.18em] transition-all duration-300 ${
+                className={`rounded-full border px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] transition-all duration-300 sm:px-4 sm:py-2 sm:text-[10.5px] sm:tracking-[0.18em] ${
                   active
                     ? 'border-mist bg-mist text-obsidian'
                     : 'border-hairline bg-transparent text-pewter hover:border-tidal/50 hover:text-mist'
@@ -70,7 +70,7 @@ export const Media: React.FC = () => {
         </div>
 
         {/* Editorial Gallery Grid */}
-        <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+        <motion.div layout className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-2 lg:grid-cols-3">
           <AnimatePresence mode="popLayout">
             {filtered.map((item) => (
               <motion.article
@@ -111,17 +111,17 @@ export const Media: React.FC = () => {
                   )}
                 </div>
 
-                <div className="flex flex-1 flex-col p-6">
+                <div className="flex flex-1 flex-col p-4 sm:p-6">
                   <div className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-tidal">
+                    <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-tidal sm:text-[10px] sm:tracking-[0.2em]">
                       {item.categoryLabel}
                     </span>
-                    <span className="font-mono text-[10px] text-pewter">{item.date}</span>
+                    <span className="font-mono text-[9.5px] text-pewter sm:text-[10px]">{item.date}</span>
                   </div>
-                  <h3 className="mt-2 font-display text-xl font-medium text-mist transition-colors group-hover:text-tidal">
+                  <h3 className="mt-1.5 font-display text-lg font-medium text-mist transition-colors group-hover:text-tidal sm:mt-2 sm:text-xl">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-pewter">{item.caption}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-pewter sm:mt-2 sm:text-sm">{item.caption}</p>
                 </div>
               </motion.article>
             ))}
@@ -138,7 +138,7 @@ export const Media: React.FC = () => {
             animate="visible"
             exit="exit"
             onClick={() => setActiveItem(null)}
-            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-6"
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-2.5 backdrop-blur-md sm:p-6"
           >
             <motion.div
               variants={modalPanel}
@@ -150,10 +150,10 @@ export const Media: React.FC = () => {
               aria-modal="true"
               className="w-full max-w-3xl border border-hairline bg-slatebase"
             >
-              <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
+              <div className="flex items-center justify-between border-b border-hairline px-4 py-3 sm:px-6 sm:py-4">
                 <div>
                   <span className="meta-label text-tidal">{activeItem.categoryLabel}</span>
-                  <h3 className="mt-1 font-display text-xl font-medium text-mist">
+                  <h3 className="mt-1 font-display text-lg font-medium text-mist sm:text-xl">
                     {activeItem.title}
                   </h3>
                 </div>
@@ -161,12 +161,12 @@ export const Media: React.FC = () => {
                   type="button"
                   onClick={() => setActiveItem(null)}
                   aria-label="Close media preview"
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-pewter transition-colors hover:border-tidal/50 hover:text-mist"
+                  className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline text-pewter transition-colors hover:border-tidal/50 hover:text-mist sm:h-9 sm:w-9"
                 >
                   <X className="h-4 w-4" />
                 </button>
               </div>
-              <div className="p-6">
+              <div className="p-4 sm:p-6">
                 {(() => {
                   const parsed = activeItem.externalUrl
                     ? parseVideoEntry(activeItem.externalUrl, 0, activeItem.title)

@@ -64,13 +64,13 @@ export const NewsDetails: React.FC = () => {
   };
 
   return (
-    <main className="min-h-screen bg-obsidian pb-24 pt-28 sm:pt-32">
+    <main className="min-h-screen bg-obsidian pb-14 pt-20 sm:pb-24 sm:pt-32">
       <div className="editorial-container">
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-10 sm:gap-4">
           <button
             type="button"
             onClick={handleBackToNews}
-            className="inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.2em] text-pewter transition-colors hover:text-mist"
+            className="inline-flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.18em] text-pewter transition-colors hover:text-mist sm:text-[11px] sm:tracking-[0.2em]"
           >
             <ArrowLeft className="h-3.5 w-3.5 text-tidal" />
             <span>Back to Dispatches</span>
@@ -79,16 +79,16 @@ export const NewsDetails: React.FC = () => {
           <button
             type="button"
             onClick={() => void handleShare()}
-            className="inline-flex items-center gap-2 rounded-full border border-hairline bg-slatebase/70 px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.18em] text-mist transition-colors hover:border-brass/60 hover:text-brass"
+            className="inline-flex items-center gap-1.5 rounded-full border border-hairline bg-slatebase/70 px-3 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.15em] text-mist transition-colors hover:border-brass/60 hover:text-brass sm:gap-2 sm:px-4 sm:py-2 sm:text-[10.5px] sm:tracking-[0.18em]"
           >
             {copiedShare ? (
               <>
-                <Check className="h-3.5 w-3.5 text-sea" />
+                <Check className="h-3 w-3 text-sea sm:h-3.5 sm:w-3.5" />
                 <span>Link Copied</span>
               </>
             ) : (
               <>
-                <Share2 className="h-3.5 w-3.5 text-brass" />
+                <Share2 className="h-3 w-3 text-brass sm:h-3.5 sm:w-3.5" />
                 <span>Share Dispatch</span>
               </>
             )}
@@ -101,22 +101,22 @@ export const NewsDetails: React.FC = () => {
           transition={{ duration: 0.65, ease: EDITORIAL_EASE }}
           className="mx-auto max-w-4xl"
         >
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="rounded-full border border-tidal/40 bg-tidal/10 px-3.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] text-tidal">
+          <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <span className="rounded-full border border-tidal/40 bg-tidal/10 px-3 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.18em] text-tidal sm:px-3.5 sm:py-1 sm:text-[10px] sm:tracking-[0.2em]">
               {article.category}
             </span>
-            <span className="font-mono text-[11px] text-pewter">
+            <span className="font-mono text-[10px] text-pewter sm:text-[11px]">
               {article.date} · {article.readTime}
             </span>
           </div>
 
-          <h1 className="mt-6 font-display text-[clamp(2rem,4.6vw,3.6rem)] font-medium leading-[1.06] tracking-[-0.035em] text-mist">
+          <h1 className="mt-4 font-display text-[clamp(1.65rem,6.8vw,2.35rem)] font-medium leading-[1.08] tracking-[-0.035em] text-mist sm:mt-6 sm:text-[clamp(2rem,4.6vw,3.6rem)] sm:leading-[1.06]">
             {article.title}
           </h1>
 
-          <p className="mt-6 text-lg leading-relaxed text-pewter">{article.excerpt}</p>
+          <p className="mt-4 text-sm leading-relaxed text-pewter sm:mt-6 sm:text-lg">{article.excerpt}</p>
 
-          <div className="mt-10 overflow-hidden border border-hairline bg-surface">
+          <div className="mt-6 overflow-hidden border border-hairline bg-surface sm:mt-10">
             <PlaceholderFrame
               src={article.image}
               alt={article.title}
@@ -127,7 +127,7 @@ export const NewsDetails: React.FC = () => {
             />
           </div>
 
-          <div className="mt-12 space-y-6 border-b border-hairline pb-16 text-[16.5px] leading-[1.8] text-mist/85">
+          <div className="mt-8 space-y-4 border-b border-hairline pb-10 text-sm leading-[1.75] text-mist/85 sm:mt-12 sm:space-y-6 sm:pb-16 sm:text-[16.5px] sm:leading-[1.8]">
             {article.content.map((paragraph, idx) => (
               <p key={idx}>{paragraph}</p>
             ))}
@@ -135,14 +135,14 @@ export const NewsDetails: React.FC = () => {
         </motion.article>
 
         {/* Related Dispatches */}
-        <section className="mx-auto mt-16 max-w-5xl">
-          <span className="meta-label mb-8 block text-mist">More Dispatches</span>
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <section className="mx-auto mt-10 max-w-5xl sm:mt-16">
+          <span className="meta-label mb-5 block text-mist sm:mb-8">More Dispatches</span>
+          <div className="grid grid-cols-1 gap-4 sm:gap-6 md:grid-cols-3">
             {related.map((item) => (
               <Link
                 key={item.id}
                 to={`/news/${item.id}`}
-                className="group flex flex-col border border-hairline bg-surface/35 p-6 transition-colors hover:border-tidal/40"
+                className="group flex flex-col border border-hairline bg-surface/35 p-4 transition-colors hover:border-tidal/40 sm:p-6"
               >
                 <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-tidal">
                   {item.category}

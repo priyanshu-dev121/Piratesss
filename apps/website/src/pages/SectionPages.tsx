@@ -37,24 +37,24 @@ export const TeamLandingPage: React.FC = () => {
   ].filter((l) => l.show);
 
   return (
-    <main className="min-h-screen bg-obsidian pt-[72px]">
+    <main className="min-h-screen bg-obsidian pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Team"
         title="The People Behind Pirates Esports"
         description="Browse our competitive roster, leadership team, Hall of Fame inductees, and monthly recognitions."
         breadcrumbs={[{ label: 'Team' }]}
       />
-      <div className="editorial-container grid grid-cols-1 gap-5 py-16 sm:grid-cols-2">
+      <div className="editorial-container grid grid-cols-1 gap-4 py-10 sm:grid-cols-2 sm:gap-5 sm:py-16">
         {links.map((item) => (
-          <Link key={item.to} to={item.to} className="clean-card group flex flex-col justify-between p-8">
+          <Link key={item.to} to={item.to} className="clean-card group flex flex-col justify-between p-5 sm:p-8">
             <div>
-              <h2 className="font-display text-2xl font-medium text-mist group-hover:text-tidal">
+              <h2 className="font-display text-xl font-medium text-mist group-hover:text-tidal sm:text-2xl">
                 {item.label}
               </h2>
-              <p className="mt-2 text-sm text-pewter">{item.desc}</p>
+              <p className="mt-1.5 text-xs text-pewter sm:mt-2 sm:text-sm">{item.desc}</p>
             </div>
-            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-tidal">
-              Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-tidal sm:mt-6 sm:text-sm">
+              Explore <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
             </span>
           </Link>
         ))}
@@ -74,24 +74,24 @@ export const CompetitiveLandingPage: React.FC = () => {
   ].filter((l) => l.show);
 
   return (
-    <main className="min-h-screen bg-obsidian pt-[72px]">
+    <main className="min-h-screen bg-obsidian pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Competitive"
         title="Results, History & Direction"
         description="Follow Pirates Esports across official Free Fire tournaments, milestones, and long-term goals."
         breadcrumbs={[{ label: 'Competitive' }]}
       />
-      <div className="editorial-container grid grid-cols-1 gap-5 py-16 md:grid-cols-3">
+      <div className="editorial-container grid grid-cols-1 gap-4 py-10 sm:gap-5 sm:py-16 md:grid-cols-3">
         {links.map((item) => (
-          <Link key={item.to} to={item.to} className="clean-card group flex flex-col justify-between p-8">
+          <Link key={item.to} to={item.to} className="clean-card group flex flex-col justify-between p-5 sm:p-8">
             <div>
-              <h2 className="font-display text-2xl font-medium text-mist group-hover:text-tidal">
+              <h2 className="font-display text-xl font-medium text-mist group-hover:text-tidal sm:text-2xl">
                 {item.label}
               </h2>
-              <p className="mt-2 text-sm text-pewter">{item.desc}</p>
+              <p className="mt-1.5 text-xs text-pewter sm:mt-2 sm:text-sm">{item.desc}</p>
             </div>
-            <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-tidal">
-              Explore <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+            <span className="mt-4 inline-flex items-center gap-1.5 text-xs font-medium text-tidal sm:mt-6 sm:text-sm">
+              Explore <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5 sm:h-4 sm:w-4" />
             </span>
           </Link>
         ))}
@@ -103,7 +103,7 @@ export const CompetitiveLandingPage: React.FC = () => {
 export const AboutPage: React.FC = () => {
   useScrollTop();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="About"
         title="About Pirates Esports"
@@ -119,7 +119,7 @@ export const AboutPage: React.FC = () => {
 export const RosterPage: React.FC = () => {
   useScrollTop();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Team · Roster"
         title="Player Roster"
@@ -136,14 +136,14 @@ export const GirlsRosterPage: React.FC = () => {
   const { settings } = useContent();
   if (!settings.sectionVisibility.girlsRoster) {
     return (
-      <main className="min-h-screen bg-obsidian pt-[72px]">
+      <main className="min-h-screen bg-obsidian pt-[60px] sm:pt-[72px]">
         <PageHeader
           eyebrow="Team · Girls Lineup"
           title="Girls Lineup"
           description="This lineup is currently hidden from public view."
           breadcrumbs={[{ label: 'Team', to: '/team' }, { label: 'Girls Lineup' }]}
         />
-        <div className="editorial-container py-20">
+        <div className="editorial-container py-12 sm:py-20">
           <EmptyState
             eyebrow="Coming Soon"
             title="Girls lineup is not live yet."
@@ -156,7 +156,7 @@ export const GirlsRosterPage: React.FC = () => {
     );
   }
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Team · Girls Lineup"
         title="Girls Lineup"
@@ -171,7 +171,7 @@ export const GirlsRosterPage: React.FC = () => {
 export const ManagementPage: React.FC = () => {
   useScrollTop();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Team · Leadership"
         title="Management"
@@ -187,7 +187,7 @@ export const HallOfFamePage: React.FC = () => {
   useScrollTop();
   const { hallOfFame } = useContent();
   return (
-    <main className="min-h-screen bg-obsidian pt-[72px]">
+    <main className="min-h-screen bg-obsidian pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Team · Legacy"
         title="Hall of Fame"
@@ -197,7 +197,7 @@ export const HallOfFamePage: React.FC = () => {
       {hallOfFame.length > 0 ? (
         <HallOfFame />
       ) : (
-        <div className="editorial-container py-20">
+        <div className="editorial-container py-12 sm:py-20">
           <EmptyState
             eyebrow="Hall of Fame"
             title="No inductees published yet."
@@ -215,7 +215,7 @@ export const PotmPage: React.FC = () => {
   useScrollTop();
   const { playerOfTheMonth } = useContent();
   return (
-    <main className="min-h-screen bg-obsidian pt-[72px]">
+    <main className="min-h-screen bg-obsidian pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Team · Recognition"
         title="Player of the Month"
@@ -225,7 +225,7 @@ export const PotmPage: React.FC = () => {
       {playerOfTheMonth.current ? (
         <PlayerOfTheMonth />
       ) : (
-        <div className="editorial-container py-20">
+        <div className="editorial-container py-12 sm:py-20">
           <EmptyState
             eyebrow="Monthly Recognition"
             title="No winner published yet."
@@ -242,7 +242,7 @@ export const PotmPage: React.FC = () => {
 export const AchievementsPage: React.FC = () => {
   useScrollTop();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Competitive · Honours"
         title="Achievements"
@@ -258,20 +258,20 @@ export const TournamentHistoryPage: React.FC = () => {
   useScrollTop();
   const { achievements, upcomingTournaments } = useContent();
   return (
-    <main className="min-h-screen bg-obsidian pt-[72px]">
+    <main className="min-h-screen bg-obsidian pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Competitive · Events"
         title="Tournament History"
         description="Completed tournament campaigns and upcoming appearances."
         breadcrumbs={[{ label: 'Competitive', to: '/competitive' }, { label: 'Tournament History' }]}
       />
-      <div className="editorial-container space-y-14 py-16">
+      <div className="editorial-container space-y-10 py-10 sm:space-y-14 sm:py-16">
         <section>
-          <h2 className="mb-6 font-display text-2xl font-medium text-mist">Completed Tournaments</h2>
+          <h2 className="mb-4 font-display text-xl font-medium text-mist sm:mb-6 sm:text-2xl">Completed Tournaments</h2>
           {achievements.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
               {achievements.map((item) => (
-                <article key={item.id} className="clean-card p-6">
+                <article key={item.id} className="clean-card p-4 sm:p-6">
                   <div className="flex items-center justify-between text-xs font-mono">
                     <span className="text-tidal">{item.year}</span>
                     <span className="text-mist">{item.placement}</span>
@@ -293,11 +293,11 @@ export const TournamentHistoryPage: React.FC = () => {
         </section>
 
         <section>
-          <h2 className="mb-6 font-display text-2xl font-medium text-mist">Upcoming Tournaments</h2>
+          <h2 className="mb-4 font-display text-xl font-medium text-mist sm:mb-6 sm:text-2xl">Upcoming Tournaments</h2>
           {upcomingTournaments.length > 0 ? (
-            <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
+            <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-2">
               {upcomingTournaments.map((item) => (
-                <article key={item.id} className="clean-card p-6">
+                <article key={item.id} className="clean-card p-4 sm:p-6">
                   <div className="flex items-center justify-between text-xs font-mono">
                     <span className="text-brass">
                       {item.tournamentDate ? new Date(item.tournamentDate).toLocaleString() : 'DATE TBD'}
@@ -330,7 +330,7 @@ export const TournamentHistoryPage: React.FC = () => {
 export const RoadmapPage: React.FC = () => {
   useScrollTop();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Competitive · Direction"
         title="Organisation Roadmap"
@@ -345,7 +345,7 @@ export const RoadmapPage: React.FC = () => {
 export const MerchPage: React.FC = () => {
   useScrollTop();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Official Apparel"
         title="Merchandise"
@@ -360,7 +360,7 @@ export const MerchPage: React.FC = () => {
 export const MediaPage: React.FC = () => {
   useScrollTop();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Gallery"
         title="Media"
@@ -375,7 +375,7 @@ export const MediaPage: React.FC = () => {
 export const NewsPage: React.FC = () => {
   useScrollTop();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Dispatches"
         title="News & Updates"
@@ -390,7 +390,7 @@ export const NewsPage: React.FC = () => {
 export const JoinPage: React.FC = () => {
   useScrollTop();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Recruitment"
         title="Join Pirates Esports"
@@ -406,7 +406,7 @@ export const ContactPage: React.FC = () => {
   useScrollTop();
   const { settings, partners, isLiveApi } = useContent();
   return (
-    <main className="pt-[72px]">
+    <main className="pt-[60px] sm:pt-[72px]">
       <PageHeader
         eyebrow="Contact"
         title="Contact & Partnerships"

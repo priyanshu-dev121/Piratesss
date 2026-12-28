@@ -98,7 +98,7 @@ export const Header: React.FC = () => {
             : 'border-b border-hairline/40 bg-obsidian/80 backdrop-blur-sm'
         }`}
       >
-        <div className="editorial-container flex h-[72px] items-center justify-between gap-4">
+        <div className="editorial-container flex h-[60px] items-center justify-between gap-3 sm:h-[72px] sm:gap-4">
           <Link to="/" aria-label="Pirates Esports Home" className="shrink-0">
             <PiratesLogo size="sm" />
           </Link>
@@ -238,20 +238,20 @@ export const Header: React.FC = () => {
           </nav>
 
           {/* Right CTA + Mobile Toggle */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 sm:gap-3">
             {v.recruitment && (
-              <Link to="/join" className="btn-primary hidden px-4 py-2 text-xs lg:inline-flex">
+              <Link to="/join" className="btn-primary hidden px-4 py-2 text-xs md:inline-flex">
                 Join Us
               </Link>
             )}
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-hairline text-mist transition-colors hover:border-tidal/50 lg:hidden"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-hairline text-mist transition-colors hover:border-tidal/50 sm:h-10 sm:w-10 lg:hidden"
               aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
               aria-expanded={mobileOpen}
             >
-              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+              {mobileOpen ? <X className="h-4 w-4 sm:h-5 sm:w-5" /> : <Menu className="h-4 w-4 sm:h-5 sm:w-5" />}
             </button>
           </div>
         </div>
@@ -265,11 +265,11 @@ export const Header: React.FC = () => {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
             transition={{ duration: 0.18 }}
-            className="fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-hairline bg-obsidian px-5 pb-12 pt-6 lg:hidden"
+            className="fixed inset-x-0 bottom-0 top-[60px] z-40 overflow-y-auto border-t border-hairline bg-obsidian px-4 pb-10 pt-5 sm:top-[72px] sm:px-5 lg:hidden"
           >
-            <div className="mx-auto max-w-md space-y-6">
-              <div className="space-y-2 border-b border-hairline pb-4">
-                <Link to="/" className="block py-1.5 text-base font-medium text-mist">
+            <div className="mx-auto max-w-md space-y-5">
+              <div className="space-y-1.5 border-b border-hairline pb-3.5">
+                <Link to="/" className="block py-1.5 text-sm font-medium text-mist">
                   Home
                 </Link>
                 {v.about && (
@@ -280,12 +280,12 @@ export const Header: React.FC = () => {
               </div>
 
               {teamItems.length > 0 && (
-                <div className="space-y-2 border-b border-hairline pb-4">
-                  <Link to="/team" className="block font-mono text-[10.5px] uppercase tracking-[0.2em] text-tidal">
+                <div className="space-y-1.5 border-b border-hairline pb-3.5">
+                  <Link to="/team" className="block font-mono text-[10px] uppercase tracking-[0.2em] text-tidal">
                     Team
                   </Link>
                   {teamItems.map((item) => (
-                    <Link key={item.to} to={item.to} className="block py-1.5 text-sm text-mist/90">
+                    <Link key={item.to} to={item.to} className="block py-1 text-sm text-mist/90">
                       {item.label}
                     </Link>
                   ))}
@@ -293,27 +293,27 @@ export const Header: React.FC = () => {
               )}
 
               {competitiveItems.length > 0 && (
-                <div className="space-y-2 border-b border-hairline pb-4">
-                  <Link to="/competitive" className="block font-mono text-[10.5px] uppercase tracking-[0.2em] text-tidal">
+                <div className="space-y-1.5 border-b border-hairline pb-3.5">
+                  <Link to="/competitive" className="block font-mono text-[10px] uppercase tracking-[0.2em] text-tidal">
                     Competitive
                   </Link>
                   {competitiveItems.map((item) => (
-                    <Link key={item.to} to={item.to} className="block py-1.5 text-sm text-mist/90">
+                    <Link key={item.to} to={item.to} className="block py-1 text-sm text-mist/90">
                       {item.label}
                     </Link>
                   ))}
                 </div>
               )}
 
-              <div className="space-y-2 border-b border-hairline pb-4">
-                {v.jerseys && <Link to="/merch" className="block py-1.5 text-sm text-mist/90">Merch</Link>}
-                {v.media && <Link to="/media" className="block py-1.5 text-sm text-mist/90">Media</Link>}
-                {v.news && <Link to="/news" className="block py-1.5 text-sm text-mist/90">News</Link>}
-                {v.contact && <Link to="/contact" className="block py-1.5 text-sm text-mist/90">Contact</Link>}
+              <div className="space-y-1.5 border-b border-hairline pb-3.5">
+                {v.jerseys && <Link to="/merch" className="block py-1 text-sm text-mist/90">Merch</Link>}
+                {v.media && <Link to="/media" className="block py-1 text-sm text-mist/90">Media</Link>}
+                {v.news && <Link to="/news" className="block py-1 text-sm text-mist/90">News</Link>}
+                {v.contact && <Link to="/contact" className="block py-1 text-sm text-mist/90">Contact</Link>}
               </div>
 
               {v.recruitment && (
-                <Link to="/join" className="btn-primary w-full py-3">
+                <Link to="/join" className="btn-primary w-full py-2.5 text-xs">
                   Join Pirates Esports
                 </Link>
               )}

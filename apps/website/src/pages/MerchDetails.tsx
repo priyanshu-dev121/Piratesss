@@ -68,18 +68,18 @@ export const MerchDetails: React.FC = () => {
   const whatsappUrl = digits ? `https://wa.me/${digits}?text=${message}` : `https://wa.me/?text=${message}`;
 
   return (
-    <main className="min-h-screen bg-transparent pb-24 pt-[72px]">
-      <div className="editorial-container py-10 sm:py-14">
+    <main className="min-h-screen bg-transparent pb-14 pt-[60px] sm:pb-24 sm:pt-[72px]">
+      <div className="editorial-container py-6 sm:py-14">
         <Link
           to="/merch"
-          className="mb-8 inline-flex items-center gap-2 text-sm text-pewter transition-colors hover:text-mist"
+          className="mb-5 inline-flex items-center gap-2 text-xs text-pewter transition-colors hover:text-mist sm:mb-8 sm:text-sm"
         >
-          <ArrowLeft className="h-4 w-4 text-tidal" />
+          <ArrowLeft className="h-3.5 w-3.5 text-tidal sm:h-4 sm:w-4" />
           <span>Back to Merch</span>
         </Link>
 
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="space-y-4 lg:col-span-6">
+        <div className="grid grid-cols-1 gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-14">
+          <div className="space-y-3 sm:space-y-4 lg:col-span-6">
             <div className="hud-corners overflow-hidden rounded-2xl border border-hairline bg-[#070C17] shadow-[0_28px_80px_-28px_rgba(0,0,0,0.9),0_0_50px_-28px_rgba(91,96,214,0.28)]">
               <PlaceholderFrame
                 src={views[activeViewIdx]?.src}
@@ -89,7 +89,7 @@ export const MerchDetails: React.FC = () => {
                 variant="product"
               />
             </div>
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
               {views.map((v, idx) => {
                 const active = activeViewIdx === idx;
                 return (
@@ -97,7 +97,7 @@ export const MerchDetails: React.FC = () => {
                     key={`${v.label}-${idx}`}
                     type="button"
                     onClick={() => setActiveViewIdx(idx)}
-                    className={`flex items-center justify-center gap-3 rounded-xl border p-2.5 text-xs font-medium uppercase tracking-[0.16em] transition-colors ${
+                    className={`flex items-center justify-center gap-2 rounded-xl border p-1.5 text-[10px] font-medium uppercase tracking-[0.14em] transition-colors sm:gap-3 sm:p-2.5 sm:text-xs sm:tracking-[0.16em] ${
                       active
                         ? 'border-brass/70 bg-brass/12 text-mist'
                         : 'border-hairline bg-slatebase/50 text-pewter hover:border-white/25 hover:text-mist'
@@ -107,7 +107,7 @@ export const MerchDetails: React.FC = () => {
                       <img
                         src={v.src}
                         alt={`${product.name} ${v.label}`}
-                        className="h-12 w-9 rounded-md border border-hairline object-cover"
+                        className="h-9 w-7 rounded-md border border-hairline object-cover sm:h-12 sm:w-9"
                       />
                     )}
                     <span>{v.label}</span>
@@ -119,40 +119,40 @@ export const MerchDetails: React.FC = () => {
 
           <div className="flex flex-col justify-center lg:col-span-6">
             <span className="meta-label text-tidal">{product.edition}</span>
-            <h1 className="mt-2 font-display text-4xl font-medium text-mist">
+            <h1 className="mt-1.5 font-display text-2xl font-medium text-mist sm:mt-2 sm:text-4xl">
               {product.name}
             </h1>
 
-            <div className="mt-5 flex items-center gap-4 border-y border-hairline py-4">
-              <span className="font-display text-2xl text-mist">{product.price}</span>
-              <span className="rounded-full border border-tidal/35 bg-tidal/10 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.18em] text-tidal">
+            <div className="mt-4 flex items-center gap-4 border-y border-hairline py-3 sm:mt-5 sm:py-4">
+              <span className="font-display text-xl text-mist sm:text-2xl">{product.price}</span>
+              <span className="rounded-full border border-tidal/35 bg-tidal/10 px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-tidal sm:px-3 sm:py-1 sm:text-[10px] sm:tracking-[0.18em]">
                 {product.availability}
               </span>
             </div>
 
-            <p className="mt-6 text-[15px] leading-relaxed text-pewter">
+            <p className="mt-4 text-sm leading-relaxed text-pewter sm:mt-6 sm:text-[15px]">
               {product.description}
             </p>
 
-            <div className="mt-7">
-              <div className="mb-3 flex items-center justify-between gap-4">
+            <div className="mt-5 sm:mt-7">
+              <div className="mb-2.5 flex items-center justify-between gap-4 sm:mb-3">
                 <span className="meta-label block">Select Size</span>
                 <button
                   type="button"
                   onClick={() => setSizeGuideOpen(true)}
-                  className="inline-flex items-center gap-1.5 font-mono text-[10.5px] uppercase tracking-[0.16em] text-tidal transition-colors hover:text-brass"
+                  className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.14em] text-tidal transition-colors hover:text-brass sm:text-[10.5px] sm:tracking-[0.16em]"
                 >
                   <Ruler className="h-3.5 w-3.5" />
                   <span>Size Guide</span>
                 </button>
               </div>
-              <div className="flex flex-wrap gap-2">
+              <div className="flex flex-wrap gap-1.5 sm:gap-2">
                 {product.sizes.map((size) => (
                   <button
                     key={size}
                     type="button"
                     onClick={() => setSelectedSize(size)}
-                    className={`min-w-[48px] rounded-lg border px-3 py-2 font-mono text-xs transition-colors ${
+                    className={`min-w-[40px] rounded-lg border px-2.5 py-1.5 font-mono text-[11px] transition-colors sm:min-w-[48px] sm:px-3 sm:py-2 sm:text-xs ${
                       selectedSize === size
                         ? 'border-mist bg-mist text-obsidian'
                         : 'border-hairline text-pewter hover:border-tidal/50 hover:text-mist'
@@ -164,21 +164,21 @@ export const MerchDetails: React.FC = () => {
               </div>
             </div>
 
-            <ul className="mt-7 space-y-2 border-t border-hairline pt-5">
+            <ul className="mt-5 space-y-2 border-t border-hairline pt-4 sm:mt-7 sm:pt-5">
               {product.details.map((d) => (
-                <li key={d} className="flex items-center gap-2.5 text-sm text-pewter">
+                <li key={d} className="flex items-center gap-2.5 text-xs text-pewter sm:text-sm">
                   <span className="h-px w-3 bg-tidal/60" />
                   <span>{d}</span>
                 </li>
               ))}
             </ul>
 
-            <div className="mt-9">
+            <div className="mt-6 sm:mt-9">
               <a
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="btn-primary w-full justify-center py-3.5 sm:w-auto sm:px-8"
+                className="btn-primary w-full justify-center py-2.5 sm:w-auto sm:px-8 sm:py-3.5"
               >
                 <MessageCircle className="h-4 w-4" />
                 <span>Enquire on WhatsApp</span>
@@ -197,7 +197,7 @@ export const MerchDetails: React.FC = () => {
             animate="visible"
             exit="exit"
             onClick={() => setSizeGuideOpen(false)}
-            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-4 backdrop-blur-md"
+            className="fixed inset-0 z-[90] flex items-center justify-center bg-black/80 p-3 backdrop-blur-md sm:p-4"
           >
             <motion.div
               variants={modalPanel}
@@ -207,7 +207,7 @@ export const MerchDetails: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
-              className="w-full max-w-lg rounded-2xl border border-hairline bg-slatebase p-6 sm:p-8"
+              className="w-full max-w-lg rounded-2xl border border-hairline bg-slatebase p-4 sm:p-8"
             >
               <div className="flex items-center justify-between border-b border-hairline pb-4">
                 <div>

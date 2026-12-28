@@ -56,15 +56,15 @@ export const Footer: React.FC = () => {
       <FooterSpotlightText />
 
       {/* Lower Balanced 4-Column Layout */}
-      <div className="editorial-container pb-16 pt-6 lg:pb-20 lg:pt-10">
-        <div className="grid grid-cols-1 gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+      <div className="editorial-container pb-10 pt-4 sm:pb-16 sm:pt-6 lg:pb-20 lg:pt-10">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 sm:grid-cols-2 sm:gap-12 lg:grid-cols-12 lg:gap-10">
           {/* COLUMN 1 — BRAND & SOCIALS */}
-          <div className="lg:col-span-4">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-4">
             <Link to="/" aria-label="Pirates Esports Home" className="inline-block">
               <PiratesLogo size="md" />
             </Link>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
+            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
               {settings.socials.map((social) => (
                 <a
                   key={social.label}
@@ -72,25 +72,25 @@ export const Footer: React.FC = () => {
                   aria-label={social.label}
                   target={social.url.startsWith('http') ? '_blank' : undefined}
                   rel={social.url.startsWith('http') ? 'noreferrer' : undefined}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-full text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white sm:h-10 sm:w-10"
                 >
-                  <SocialIcon platform={social.platform} className="h-[18px] w-[18px]" />
+                  <SocialIcon platform={social.platform} className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
                 </a>
               ))}
             </div>
           </div>
 
           {/* COLUMN 2 — ABOUT */}
-          <div className="lg:col-span-2">
-            <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
+          <div className="col-span-1 lg:col-span-2">
+            <h3 className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white sm:mb-5 sm:text-[11px]">
               About
             </h3>
-            <ul className="space-y-3.5">
+            <ul className="space-y-2.5 sm:space-y-3.5">
               {ABOUT_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-sm text-[#9299A3] transition-colors duration-200 hover:text-white"
+                    className="text-xs text-[#9299A3] transition-colors duration-200 hover:text-white sm:text-sm"
                   >
                     {link.label}
                   </Link>
@@ -100,16 +100,16 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* COLUMN 3 — EXPLORE */}
-          <div className="lg:col-span-3">
-            <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
+          <div className="col-span-1 lg:col-span-3">
+            <h3 className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white sm:mb-5 sm:text-[11px]">
               Explore
             </h3>
-            <ul className="space-y-3.5">
+            <ul className="space-y-2.5 sm:space-y-3.5">
               {EXPLORE_LINKS.map((link) => (
                 <li key={link.label}>
                   <Link
                     to={link.to}
-                    className="text-sm text-[#9299A3] transition-colors duration-200 hover:text-white"
+                    className="text-xs text-[#9299A3] transition-colors duration-200 hover:text-white sm:text-sm"
                   >
                     {link.label}
                   </Link>
@@ -119,11 +119,11 @@ export const Footer: React.FC = () => {
           </div>
 
           {/* COLUMN 4 — CONTACT */}
-          <div className="lg:col-span-3">
-            <h3 className="mb-5 text-[11px] font-semibold uppercase tracking-[0.18em] text-white">
+          <div className="col-span-2 sm:col-span-1 lg:col-span-3">
+            <h3 className="mb-3.5 text-[10.5px] font-semibold uppercase tracking-[0.18em] text-white sm:mb-5 sm:text-[11px]">
               Contact
             </h3>
-            <ul className="space-y-3.5 text-sm text-[#C4CAD2]">
+            <ul className="space-y-2.5 text-xs text-[#C4CAD2] sm:space-y-3.5 sm:text-sm">
               <li>
                 <a
                   href={`mailto:${settings.contactEmail}`}
@@ -167,7 +167,7 @@ export const Footer: React.FC = () => {
         </div>
 
         {/* Bottom Subtle Divider & Legal Row */}
-        <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 sm:flex-row sm:items-center">
+        <div className="mt-10 flex flex-col items-start justify-between gap-3 border-t border-white/[0.08] pt-6 sm:mt-16 sm:flex-row sm:items-center sm:gap-4 sm:pt-8">
           <p className="text-xs text-[#9299A3]">
             © Pirates Esports. All Rights Reserved.
           </p>
@@ -209,7 +209,7 @@ export const Footer: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
-              className="w-full max-w-xl rounded-xl border border-white/10 bg-slatebase p-8 sm:p-10"
+              className="w-full max-w-xl rounded-xl border border-white/10 bg-slatebase p-5 sm:p-10"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>

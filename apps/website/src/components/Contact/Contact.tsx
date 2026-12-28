@@ -74,7 +74,7 @@ export const Contact: React.FC = () => {
           whileInView="visible"
           viewport={defaultViewport}
           onSubmit={handleSubmit}
-          className="mx-auto max-w-3xl border border-hairline bg-obsidian/55 p-6 sm:p-10"
+          className="mx-auto max-w-3xl border border-hairline bg-obsidian/55 p-4 sm:p-10"
         >
           <input
             type="text"
@@ -87,20 +87,20 @@ export const Contact: React.FC = () => {
             className="hidden"
           />
 
-          <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5">
             <div>
-              <label htmlFor="c-name" className="meta-label mb-2 block">Name *</label>
+              <label htmlFor="c-name" className="meta-label mb-1.5 block sm:mb-2">Name *</label>
               <input
                 id="c-name"
                 required
                 value={form.name}
                 onChange={(e) => setForm({ ...form, name: e.target.value })}
                 placeholder="Your name"
-                className="w-full border border-hairline bg-slatebase px-4 py-3 text-sm text-mist placeholder:text-pewter/50 focus:border-tidal focus:outline-none"
+                className="w-full border border-hairline bg-slatebase px-3.5 py-2.5 text-base text-mist placeholder:text-pewter/50 focus:border-tidal focus:outline-none sm:px-4 sm:py-3 sm:text-sm"
               />
             </div>
             <div>
-              <label htmlFor="c-email" className="meta-label mb-2 block">Email *</label>
+              <label htmlFor="c-email" className="meta-label mb-1.5 block sm:mb-2">Email *</label>
               <input
                 id="c-email"
                 type="email"
@@ -108,27 +108,27 @@ export const Contact: React.FC = () => {
                 value={form.email}
                 onChange={(e) => setForm({ ...form, email: e.target.value })}
                 placeholder="you@example.com"
-                className="w-full border border-hairline bg-slatebase px-4 py-3 text-sm text-mist placeholder:text-pewter/50 focus:border-tidal focus:outline-none"
+                className="w-full border border-hairline bg-slatebase px-3.5 py-2.5 text-base text-mist placeholder:text-pewter/50 focus:border-tidal focus:outline-none sm:px-4 sm:py-3 sm:text-sm"
               />
             </div>
             <div>
-              <label htmlFor="c-subject" className="meta-label mb-2 block">Subject *</label>
+              <label htmlFor="c-subject" className="meta-label mb-1.5 block sm:mb-2">Subject *</label>
               <input
                 id="c-subject"
                 required
                 value={form.subject}
                 onChange={(e) => setForm({ ...form, subject: e.target.value })}
                 placeholder="Enquiry subject"
-                className="w-full border border-hairline bg-slatebase px-4 py-3 text-sm text-mist placeholder:text-pewter/50 focus:border-tidal focus:outline-none"
+                className="w-full border border-hairline bg-slatebase px-3.5 py-2.5 text-base text-mist placeholder:text-pewter/50 focus:border-tidal focus:outline-none sm:px-4 sm:py-3 sm:text-sm"
               />
             </div>
             <div>
-              <label htmlFor="c-type" className="meta-label mb-2 block">Category *</label>
+              <label htmlFor="c-type" className="meta-label mb-1.5 block sm:mb-2">Category *</label>
               <select
                 id="c-type"
                 value={form.type}
                 onChange={(e) => setForm({ ...form, type: e.target.value })}
-                className="w-full border border-hairline bg-slatebase px-4 py-3 text-sm text-mist focus:border-tidal focus:outline-none"
+                className="w-full border border-hairline bg-slatebase px-3.5 py-2.5 text-base text-mist focus:border-tidal focus:outline-none sm:px-4 sm:py-3 sm:text-sm"
               >
                 {CATEGORIES.map((c) => (
                   <option key={c} value={c} className="bg-obsidian">{c}</option>
@@ -136,7 +136,7 @@ export const Contact: React.FC = () => {
               </select>
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="c-message" className="meta-label mb-2 block">Message *</label>
+              <label htmlFor="c-message" className="meta-label mb-1.5 block sm:mb-2">Message *</label>
               <textarea
                 id="c-message"
                 required
@@ -145,16 +145,16 @@ export const Contact: React.FC = () => {
                 value={form.message}
                 onChange={(e) => setForm({ ...form, message: e.target.value })}
                 placeholder="Share details of your enquiry."
-                className="w-full border border-hairline bg-slatebase px-4 py-3 text-sm text-mist placeholder:text-pewter/50 focus:border-tidal focus:outline-none"
+                className="w-full border border-hairline bg-slatebase px-3.5 py-2.5 text-base text-mist placeholder:text-pewter/50 focus:border-tidal focus:outline-none sm:px-4 sm:py-3 sm:text-sm"
               />
             </div>
           </div>
 
-          <div className="mt-7 flex flex-wrap items-center justify-between gap-4">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-4 sm:mt-7">
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex items-center gap-2.5 rounded-full bg-mist px-7 py-3.5 font-mono text-[11px] font-medium uppercase tracking-[0.2em] text-obsidian transition-colors hover:bg-tidal disabled:opacity-60"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-mist px-5 py-2.5 font-mono text-[10.5px] font-medium uppercase tracking-[0.18em] text-obsidian transition-colors hover:bg-tidal disabled:opacity-60 sm:w-auto sm:gap-2.5 sm:px-7 sm:py-3.5 sm:text-[11px] sm:tracking-[0.2em]"
             >
               <Send className="h-3.5 w-3.5" />
               <span>{submitting ? 'Sending…' : 'Send Enquiry'}</span>

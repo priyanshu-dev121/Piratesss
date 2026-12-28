@@ -28,7 +28,7 @@ export const HallOfFame: React.FC = () => {
           initial="hidden"
           whileInView="visible"
           viewport={defaultViewport}
-          className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3"
+          className="grid grid-cols-1 gap-5 sm:gap-8 md:grid-cols-2 lg:grid-cols-3"
         >
           {hallOfFame.map((member) => (
             <motion.article
@@ -44,18 +44,18 @@ export const HallOfFame: React.FC = () => {
                 hint={member.activeYears}
                 variant="portrait"
               />
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-4 sm:p-6">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-tidal">
+                  <span className="font-mono text-[9.5px] uppercase tracking-[0.18em] text-tidal sm:text-[10px] sm:tracking-[0.2em]">
                     {member.role}
                   </span>
                   {member.activeYears && (
-                    <span className="font-mono text-[10px] text-pewter">
+                    <span className="font-mono text-[9.5px] text-pewter sm:text-[10px]">
                       {member.activeYears}
                     </span>
                   )}
                 </div>
-                <h3 className="mt-2 font-display text-2xl font-medium text-mist">
+                <h3 className="mt-1.5 font-display text-xl font-medium text-mist sm:mt-2 sm:text-2xl">
                   {member.ign}
                 </h3>
                 {member.realName && (

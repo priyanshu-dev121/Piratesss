@@ -30,7 +30,7 @@ export const Hero: React.FC = () => {
   return (
     <section
       id="home"
-      className="relative overflow-hidden border-b border-hairline bg-transparent pt-[72px]"
+      className="relative overflow-hidden border-b border-hairline bg-transparent pt-[60px] sm:pt-[72px]"
     >
       {/* Tactile matte film-grain + subtle architectural grid */}
       <div
@@ -68,7 +68,7 @@ export const Hero: React.FC = () => {
         ))}
       </div>
 
-      <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-10 py-10 sm:gap-12 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
+      <div className="editorial-container relative z-10 grid grid-cols-1 items-center gap-7 py-8 sm:gap-12 sm:py-20 lg:grid-cols-12 lg:gap-14 lg:py-24">
         {/* Left Editorial Stack */}
         <motion.div
           initial={{ opacity: 0, y: 18 }}
@@ -77,22 +77,22 @@ export const Hero: React.FC = () => {
           className="lg:col-span-7"
         >
           {/* Corner-anchor badge with steel + sea + brass corners */}
-          <div className="relative mb-7 inline-flex items-center gap-2.5 border border-white/10 bg-slatebase/90 px-3.5 py-1.5 backdrop-blur-sm">
+          <div className="relative mb-5 inline-flex items-center gap-2 border border-white/10 bg-slatebase/90 px-2.5 py-1 backdrop-blur-sm sm:mb-7 sm:gap-2.5 sm:px-3.5 sm:py-1.5">
             <span className="pointer-events-none absolute -left-[2px] -top-[2px] h-1.5 w-1.5 border-l border-t border-brass" />
             <span className="pointer-events-none absolute -right-[2px] -top-[2px] h-1.5 w-1.5 border-r border-t border-sea" />
             <span className="pointer-events-none absolute -bottom-[2px] -left-[2px] h-1.5 w-1.5 border-b border-l border-sea" />
             <span className="pointer-events-none absolute -bottom-[2px] -right-[2px] h-1.5 w-1.5 border-b border-r border-brass" />
-            <span className="relative flex h-2 w-2">
+            <span className="relative flex h-1.5 w-1.5 sm:h-2 sm:w-2">
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-brass/55" />
-              <span className="relative inline-flex h-2 w-2 rounded-full bg-brass" />
+              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-brass sm:h-2 sm:w-2" />
             </span>
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-mist/90">
+            <span className="font-mono text-[9.5px] uppercase tracking-[0.15em] text-mist/90 sm:text-[11px] sm:tracking-[0.2em]">
               {settings.orgName} <span className="text-pewter">·</span>{' '}
               <span className="text-sea">{settings.gameTitle}</span>
             </span>
           </div>
 
-          <h1 className="font-display text-[clamp(2.35rem,5.2vw,4.5rem)] font-medium uppercase leading-[1.03] tracking-[-0.035em] text-mist">
+          <h1 className="font-display text-[clamp(1.85rem,7.8vw,2.65rem)] font-medium uppercase leading-[1.04] tracking-[-0.035em] text-mist sm:text-[clamp(2.35rem,5.2vw,4.5rem)] sm:leading-[1.03]">
             <span className="block">We don&apos;t follow</span>
             <span className="block text-mist/90">the current.</span>
             <span className="mt-1 block">
@@ -101,8 +101,8 @@ export const Hero: React.FC = () => {
           </h1>
 
           {/* Smooth Typewriter Effect */}
-          <div className="mt-6 flex flex-wrap items-center gap-3 font-mono text-xs uppercase tracking-[0.22em]">
-            <span className="h-px w-7 bg-gradient-to-r from-sea to-brass" />
+          <div className="mt-4 flex flex-wrap items-center gap-2 font-mono text-[10px] uppercase tracking-[0.15em] sm:mt-6 sm:gap-3 sm:text-xs sm:tracking-[0.22em]">
+            <span className="h-px w-4 bg-gradient-to-r from-sea to-brass sm:w-7" />
             <span className="text-pewter">PIRATES ESPORTS —</span>
             <TypewriterText
               phrases={HERO_TYPEWRITER_PHRASES}
@@ -110,16 +110,16 @@ export const Hero: React.FC = () => {
             />
           </div>
 
-          <p className="mt-5 max-w-xl text-[15.5px] leading-relaxed text-pewter">
+          <p className="mt-4 max-w-xl text-sm leading-relaxed text-pewter sm:mt-5 sm:text-[15.5px]">
             {settings.heroDescription}
           </p>
 
-          <div className="mt-8 flex flex-col gap-3 sm:mt-9 sm:flex-row sm:flex-wrap sm:items-center">
-            <Link to="/roster" className="btn-primary w-full px-6 py-3 sm:w-auto">
+          <div className="mt-6 flex flex-wrap items-center gap-2.5 sm:mt-9 sm:flex-row sm:gap-3">
+            <Link to="/roster" className="btn-primary whitespace-nowrap px-4 py-2 text-xs sm:w-auto sm:px-6 sm:py-3 sm:text-sm">
               <span>Explore the Roster</span>
-              <ArrowRight className="h-4 w-4" />
+              <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
             </Link>
-            <Link to="/about" className="btn-secondary w-full px-6 py-3 sm:w-auto">
+            <Link to="/about" className="btn-secondary whitespace-nowrap px-4 py-2 text-xs sm:w-auto sm:px-6 sm:py-3 sm:text-sm">
               <span>Our Journey</span>
             </Link>
           </div>
@@ -149,31 +149,31 @@ export const Hero: React.FC = () => {
             <span className="absolute right-0 top-1/2 h-px w-2.5 -translate-y-1/2 bg-sea/65" />
           </div>
 
-          <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-surface/95 via-[#0E151B] to-slatebase/95 p-3 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.9),0_0_60px_-30px_rgba(90,162,168,0.22)]">
-            <span className="pointer-events-none absolute right-6 top-6 z-20 rounded-md border border-sea/25 bg-obsidian/75 px-2 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.2em] text-sea backdrop-blur-sm">
+          <div className="relative w-full overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-surface/95 via-[#0E151B] to-slatebase/95 p-2 shadow-[0_32px_90px_-28px_rgba(0,0,0,0.9),0_0_60px_-30px_rgba(90,162,168,0.22)] sm:p-3">
+            <span className="pointer-events-none absolute right-4 top-4 z-20 rounded-md border border-sea/25 bg-obsidian/75 px-2 py-0.5 font-mono text-[8.5px] uppercase tracking-[0.18em] text-sea backdrop-blur-sm sm:right-6 sm:top-6 sm:text-[9.5px] sm:tracking-[0.2em]">
               FF · DIV 01
             </span>
             <PlaceholderFrame
               src={settings.logoUrl || undefined}
               alt="Pirates Esports official branding artwork"
-              aspectClass="aspect-[4/5] rounded-xl"
+              aspectClass="aspect-square rounded-xl sm:aspect-[4/5]"
               slotLabel="TEAM / KEY ART SLOT"
               hint="UPLOAD VIA ADMIN CMS"
               variant="portrait"
             />
-            <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 rounded-xl border border-brass/25 bg-obsidian/88 px-3 py-2.5 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:px-4 sm:py-3">
-              <div className="flex items-center gap-3">
-                <PiratesMark className="h-7 w-7" />
+            <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between gap-2 rounded-xl border border-brass/25 bg-obsidian/88 px-3 py-2 backdrop-blur-md sm:bottom-6 sm:left-6 sm:right-6 sm:px-4 sm:py-3">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <PiratesMark className="h-6 w-6 sm:h-7 sm:w-7" />
                 <div className="leading-none">
-                  <p className="font-display text-xs font-medium uppercase tracking-[0.16em] text-mist">
+                  <p className="font-display text-[11px] font-medium uppercase tracking-[0.14em] text-mist sm:text-xs sm:tracking-[0.16em]">
                     Official Division
                   </p>
-                  <p className="mt-1 font-mono text-[10px] text-pewter">
+                  <p className="mt-0.5 font-mono text-[9.5px] text-pewter sm:mt-1 sm:text-[10px]">
                     {settings.gameTitle} Competitive
                   </p>
                 </div>
               </div>
-              <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-brass">
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.14em] text-brass sm:text-[10px] sm:tracking-[0.16em]">
                 EST. TBD
               </span>
             </div>

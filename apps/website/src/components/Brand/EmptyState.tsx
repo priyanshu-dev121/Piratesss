@@ -17,15 +17,15 @@ export const EmptyState: React.FC<EmptyStateProps> = ({
   actionLabel,
   actionTo,
 }) => (
-  <div className="clean-card mx-auto flex max-w-2xl flex-col items-center px-8 py-16 text-center">
-    <PiratesMark className="h-12 w-12 opacity-40" />
-    <span className="mt-5 font-mono text-[10.5px] uppercase tracking-[0.2em] text-tidal">
+  <div className="clean-card mx-auto flex max-w-2xl flex-col items-center px-5 py-10 text-center sm:px-8 sm:py-16">
+    <PiratesMark className="h-10 w-10 opacity-40 sm:h-12 sm:w-12" />
+    <span className="mt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-tidal sm:mt-5 sm:text-[10.5px] sm:tracking-[0.2em]">
       {eyebrow}
     </span>
-    <h2 className="mt-2 font-display text-2xl font-medium text-mist">{title}</h2>
-    <p className="mt-2.5 max-w-md text-sm leading-relaxed text-pewter">{description}</p>
+    <h2 className="mt-2 font-display text-xl font-medium text-mist sm:text-2xl">{title}</h2>
+    <p className="mt-2 max-w-md text-xs leading-relaxed text-pewter sm:mt-2.5 sm:text-sm">{description}</p>
     {actionLabel && actionTo && (
-      <Link to={actionTo} className="btn-secondary mt-6">
+      <Link to={actionTo} className="btn-secondary mt-5 sm:mt-6">
         {actionLabel}
       </Link>
     )}

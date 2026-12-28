@@ -78,23 +78,23 @@ export const Management: React.FC = () => {
             initial="hidden"
             whileInView="visible"
             viewport={defaultViewport}
-            className="mb-16"
+            className="mb-10 sm:mb-16"
           >
-            <div className="mb-5 flex items-center gap-3">
-              <span className="h-px w-8 bg-gradient-to-r from-brass to-sea" />
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-brass">
+            <div className="mb-4 flex items-center gap-2.5 sm:mb-5 sm:gap-3">
+              <span className="h-px w-6 bg-gradient-to-r from-brass to-sea sm:w-8" />
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-brass sm:text-[10.5px] sm:tracking-[0.24em]">
                 Core Team Command — Director · Coach · Manager
               </span>
             </div>
-            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+            <div className="grid grid-cols-1 gap-3.5 sm:gap-5 lg:grid-cols-3">
               {coreStaff.map((member) => {
                 const Icon = iconForDesignation(member.designation);
                 return (
                   <SpotlightCard
                     key={member.id}
-                    className="hud-corners group grid grid-cols-1 overflow-hidden bg-gradient-to-br from-[#0F141B] via-slatebase to-[#0B0F14] sm:grid-cols-12"
+                    className="hud-corners group grid grid-cols-12 overflow-hidden bg-gradient-to-br from-[#0F141B] via-slatebase to-[#0B0F14]"
                   >
-                    <div className="relative sm:col-span-5">
+                    <div className="relative col-span-4 sm:col-span-5">
                       <PlaceholderFrame
                         src={member.image}
                         alt={member.designation}
@@ -104,28 +104,28 @@ export const Management: React.FC = () => {
                       />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-obsidian/40"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-transparent to-obsidian/40"
                       />
                     </div>
-                    <div className="relative z-10 flex flex-col justify-between p-6 sm:col-span-7">
+                    <div className="relative z-10 col-span-8 flex flex-col justify-between p-3.5 sm:col-span-7 sm:p-6">
                       <div>
                         <div className="flex items-center justify-between gap-2">
                           <span className={badgeClass(member.department)}>
                             {member.department}
                           </span>
-                          <Icon className="h-4 w-4 text-brass/80" />
+                          <Icon className="h-3.5 w-3.5 text-brass/80 sm:h-4 sm:w-4" />
                         </div>
-                        <p className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.22em] text-tidal">
+                        <p className="mt-2 font-mono text-[9.5px] uppercase tracking-[0.16em] text-tidal sm:mt-4 sm:text-[10.5px] sm:tracking-[0.22em]">
                           {member.designation}
                         </p>
-                        <h3 className="mt-1 font-display text-2xl font-medium text-mist transition-colors group-hover:text-brass">
+                        <h3 className="mt-0.5 font-display text-base font-medium text-mist transition-colors group-hover:text-brass sm:mt-1 sm:text-2xl">
                           {member.name}
                         </h3>
-                        <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-pewter">
+                        <p className="mt-1.5 line-clamp-2 text-[11.5px] leading-relaxed text-pewter sm:mt-3 sm:line-clamp-3 sm:text-xs">
                           {member.description}
                         </p>
                       </div>
-                      <div className="mt-5 flex items-center gap-2 border-t border-hairline pt-4">
+                      <div className="mt-3 flex items-center gap-1.5 border-t border-hairline pt-2.5 sm:mt-5 sm:gap-2 sm:pt-4">
                         {member.socials.map((social) => (
                           <a
                             key={social.label}
@@ -133,9 +133,9 @@ export const Management: React.FC = () => {
                             target={social.url.startsWith('http') ? '_blank' : undefined}
                             rel={social.url.startsWith('http') ? 'noreferrer' : undefined}
                             aria-label={`${member.designation} ${social.label}`}
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-mist/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/60 hover:bg-brass/15 hover:text-brass"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-mist/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/60 hover:bg-brass/15 hover:text-brass sm:h-9 sm:w-9"
                           >
-                            <SocialIcon platform={social.platform} className="h-4 w-4" />
+                            <SocialIcon platform={social.platform} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                           </a>
                         ))}
                       </div>
@@ -148,11 +148,11 @@ export const Management: React.FC = () => {
         )}
 
         {/* Department Filter Bar */}
-        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+        <div className="mb-6 flex flex-wrap items-center justify-between gap-3 sm:mb-10 sm:gap-4">
           <div
             role="tablist"
             aria-label="Filter management by department"
-            className="inline-flex flex-wrap items-center gap-1 rounded-full border border-hairline bg-slatebase/80 p-1"
+            className="inline-flex flex-wrap items-center gap-0.5 rounded-full border border-hairline bg-slatebase/80 p-1 sm:gap-1"
           >
             {DEPT_TABS.map((tab) => {
               const active = deptFilter === tab.id;
@@ -163,7 +163,7 @@ export const Management: React.FC = () => {
                   role="tab"
                   aria-selected={active}
                   onClick={() => setDeptFilter(tab.id)}
-                  className={`relative rounded-full px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.18em] transition-colors ${
+                  className={`relative rounded-full px-2.5 py-1.5 font-mono text-[9.5px] uppercase tracking-[0.12em] transition-colors sm:px-4 sm:py-2 sm:text-[10.5px] sm:tracking-[0.18em] ${
                     active ? 'text-obsidian' : 'text-pewter hover:text-mist'
                   }`}
                 >
@@ -179,7 +179,7 @@ export const Management: React.FC = () => {
               );
             })}
           </div>
-          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-pewter">
+          <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-pewter sm:text-[11px] sm:tracking-[0.2em]">
             {String(visibleMembers.length).padStart(2, '0')} Profiles
           </span>
         </div>
@@ -191,7 +191,7 @@ export const Management: React.FC = () => {
           whileInView="visible"
           viewport={defaultViewport}
           layout
-          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+          className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-4"
         >
           <AnimatePresence mode="popLayout">
             {visibleMembers.map((member) => (
@@ -215,26 +215,26 @@ export const Management: React.FC = () => {
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent sm:h-24"
                     />
-                    <span className={`absolute left-3.5 top-3.5 ${badgeClass(member.department)}`}>
+                    <span className={`absolute left-2 top-2 sm:left-3.5 sm:top-3.5 ${badgeClass(member.department)}`}>
                       {member.department}
                     </span>
                   </div>
 
-                  <div className="relative z-10 flex flex-1 flex-col p-5">
-                    <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-tidal">
+                  <div className="relative z-10 flex flex-1 flex-col p-3 sm:p-5">
+                    <span className="font-mono text-[9px] uppercase tracking-[0.14em] text-tidal sm:text-[10.5px] sm:tracking-[0.2em]">
                       {member.designation}
                     </span>
-                    <h3 className="mt-1.5 font-display text-xl font-medium text-mist transition-colors group-hover:text-brass">
+                    <h3 className="mt-1 font-display text-base font-medium text-mist transition-colors group-hover:text-brass sm:mt-1.5 sm:text-xl">
                       {member.name}
                     </h3>
-                    <p className="mt-2.5 flex-1 text-[13px] leading-relaxed text-pewter">
+                    <p className="mt-1.5 line-clamp-3 flex-1 text-[11.5px] leading-relaxed text-pewter sm:mt-2.5 sm:line-clamp-none sm:text-[13px]">
                       {member.description}
                     </p>
 
                     {member.socials.length > 0 && (
-                      <div className="mt-5 flex items-center gap-2.5 border-t border-hairline pt-4">
+                      <div className="mt-3.5 flex items-center gap-1.5 border-t border-hairline pt-2.5 sm:mt-5 sm:gap-2.5 sm:pt-4">
                         {member.socials.map((social) => (
                           <a
                             key={social.label}
@@ -242,9 +242,9 @@ export const Management: React.FC = () => {
                             target={social.url.startsWith('http') ? '_blank' : undefined}
                             rel={social.url.startsWith('http') ? 'noreferrer' : undefined}
                             aria-label={`${member.designation} ${social.label}`}
-                            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-mist/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/60 hover:bg-brass/15 hover:text-brass"
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline bg-obsidian/70 text-mist/85 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/60 hover:bg-brass/15 hover:text-brass sm:h-9 sm:w-9"
                           >
-                            <SocialIcon platform={social.platform} className="h-4 w-4" />
+                            <SocialIcon platform={social.platform} className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
                           </a>
                         ))}
                       </div>

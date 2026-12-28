@@ -45,15 +45,15 @@ export const Roadmap: React.FC = () => {
         />
 
         {/* Legend */}
-        <div className="mb-12 flex flex-wrap items-center gap-6">
+        <div className="mb-8 flex flex-wrap items-center gap-4 sm:mb-12 sm:gap-6">
           {(['completed', 'in-progress', 'upcoming'] as RoadmapStatus[]).map((status) => (
-            <div key={status} className="inline-flex items-center gap-2.5">
+            <div key={status} className="inline-flex items-center gap-2 sm:gap-2.5">
               <span
-                className={`inline-flex h-5 w-5 items-center justify-center rounded-full border ${statusMeta[status].nodeClass}`}
+                className={`inline-flex h-4 w-4 items-center justify-center rounded-full border sm:h-5 sm:w-5 ${statusMeta[status].nodeClass}`}
               >
                 {statusMeta[status].icon}
               </span>
-              <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-pewter">
+              <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-pewter sm:text-[10.5px] sm:tracking-[0.2em]">
                 {statusMeta[status].label}
               </span>
             </div>
@@ -72,21 +72,21 @@ export const Roadmap: React.FC = () => {
                 initial="hidden"
                 whileInView="visible"
                 viewport={defaultViewport}
-                className="group grid grid-cols-1 gap-6 py-8 transition-colors duration-300 hover:bg-white/[0.015] lg:grid-cols-12 lg:items-start lg:gap-8 lg:px-4"
+                className="group grid grid-cols-1 gap-4 py-5 transition-colors duration-300 hover:bg-white/[0.015] sm:gap-6 sm:py-8 lg:grid-cols-12 lg:items-start lg:gap-8 lg:px-4"
               >
                 {/* Phase + Status */}
-                <div className="flex items-center gap-4 lg:col-span-3">
+                <div className="flex items-center gap-3 sm:gap-4 lg:col-span-3">
                   <span
-                    className={`inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border ${meta.nodeClass}`}
+                    className={`inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full border sm:h-7 sm:w-7 ${meta.nodeClass}`}
                   >
                     {meta.icon}
                   </span>
                   <div>
-                    <span className="block font-mono text-[10.5px] uppercase tracking-[0.22em] text-pewter">
+                    <span className="block font-mono text-[9.5px] uppercase tracking-[0.18em] text-pewter sm:text-[10.5px] sm:tracking-[0.22em]">
                       {milestone.phase}
                     </span>
                     <span
-                      className={`mt-1 inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[9.5px] uppercase tracking-[0.16em] ${meta.badgeClass}`}
+                      className={`mt-1 inline-flex rounded-full border px-2 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] sm:px-2.5 sm:text-[9.5px] sm:tracking-[0.16em] ${meta.badgeClass}`}
                     >
                       {milestone.timeframe}
                     </span>
@@ -95,10 +95,10 @@ export const Roadmap: React.FC = () => {
 
                 {/* Title + Summary */}
                 <div className="lg:col-span-5">
-                  <h3 className="font-display text-2xl font-medium tracking-[-0.02em] text-mist transition-colors group-hover:text-tidal">
+                  <h3 className="font-display text-lg font-medium tracking-[-0.02em] text-mist transition-colors group-hover:text-tidal sm:text-2xl">
                     {milestone.title}
                   </h3>
-                  <p className="mt-2.5 text-[14.5px] leading-relaxed text-pewter">
+                  <p className="mt-1.5 text-xs leading-relaxed text-pewter sm:mt-2.5 sm:text-[14.5px]">
                     {milestone.summary}
                   </p>
                 </div>
