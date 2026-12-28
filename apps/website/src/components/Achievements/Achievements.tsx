@@ -160,19 +160,19 @@ export const Achievements: React.FC = () => {
                               openGallery();
                             }
                           }}
-                          className={`relative overflow-hidden border border-hairline bg-[#060913] transition-colors duration-500 group-hover:border-tidal/35 ${
+                          className={`relative mx-auto w-full max-w-[430px] overflow-hidden rounded-xl border border-hairline bg-[#060913] transition-colors duration-500 group-hover:border-tidal/35 ${
                             pics.length > 0 ? 'cursor-pointer' : ''
                           }`}
                         >
                           <PlaceholderFrame
                             src={item.eventImage}
                             alt={`${item.tournamentName} event photo`}
-                            aspectClass="aspect-[16/10]"
+                            aspectClass="aspect-[5/6]"
                             slotLabel="EVENT PHOTO SLOT"
                             hint={item.tier}
-                            variant="landscape"
+                            variant="portrait"
                             preset="gallery"
-                            imgClassName="!object-contain"
+                            imgClassName="object-cover object-center"
                           />
                           {pics.length > 0 && (
                             <div className="pointer-events-none absolute bottom-3 right-3 flex items-center gap-1.5">
@@ -238,10 +238,10 @@ export const Achievements: React.FC = () => {
                       </div>
                       <div>
                         <span className="block font-mono text-[9.5px] uppercase tracking-[0.2em] text-pewter">
-                          Logo Slot
+                          Tier
                         </span>
-                        <span className="mt-1 block text-sm font-medium text-pewter">
-                          {item.tournamentLogo ? 'Attached' : 'Pending'}
+                        <span className="mt-1 block text-sm font-medium text-tidal">
+                          {item.tier}
                         </span>
                       </div>
                     </div>
