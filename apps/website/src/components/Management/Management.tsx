@@ -1,0 +1,257 @@
+import React, { useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Compass, Shield, Sparkles } from 'lucide-react';
+import { useContent } from '../../context/ContentContext';
+import { type ManagementMember } from '../../data/management';
+import { SectionHeading } from '../Brand/SectionHeading';
+import { PlaceholderFrame } from '../Brand/PlaceholderFrame';
+import { SocialIcon } from '../Brand/SocialIcon';
+import { SpotlightCard } from '../Brand/SpotlightCard';
+import { defaultViewport, EDITORIAL_EASE, fadeUp, staggerContainer } from '../../animations/motion';
+
+type DeptFilter = 'All' | ManagementMember['department'];
+
+const DEPT_TABS: { id: DeptFilter; label: string }[] = [
+  { id: 'All', label: 'All Staff' },
+  { id: 'Executive', label: 'Executive' },
+  { id: 'Competitive', label: 'Coaching & Ops' },
+  { id: 'Creative', label: 'Creative' },
+];
+
+function badgeClass(dept: ManagementMember['department']) {
+  if (dept === 'Executive') return 'role-badge-brass';
+  if (dept === 'Competitive') return 'role-badge-sea';
+  return 'role-badge-steel';
+}
+
+function getCorePriority(designation: string): number {
+  const d = designation.toLowerCase();
+  if (d === 'director') return 1;
+  if (d.includes('head coach') || d === 'coach') return 2;
+  if (d === 'manager' || d === 'team manager') return 3;
+  return 99;
+}
+
+export const Management: React.FC = () => {
+  const { management: managementMembers } = useContent();
+  const [deptFilter, setDeptFilter] = useState<DeptFilter>('All');
+
+  const coreStaff = useMemo(() => {
+    return managementMembers
+      .filter((m) => getCorePriority(m.designation) <= 3)
+      .sort((a, b) => getCorePriority(a.designation) - getCorePriority(b.designation))
+      .slice(0, 3);
+  }, [managementMembers]);
+
+  const visibleMembers = useMemo(() => {
+    if (deptFilter === 'All') return managementMembers;
+    return managementMembers.filter((m) => m.department === deptFilter);
+  }, [deptFilter, managementMembers]);
+
+  const iconForDesignation = (designation: string) => {
+    const d = designation.toLowerCase();
+    if (d.includes('director')) return Compass;
+    if (d.includes('coach')) return Sparkles;
+    return Shield;
+  };
+
+  return (
+    <section
+      id="management"
+      className="section-padding relative border-t border-hairline bg-transparent"
+    >
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-brass/40 to-transparent"
+      />
+      <div className="editorial-container">
+        <SectionHeading
+          eyebrow="02 / MANAGEMENT & STAFF"
+          title={['THE PEOPLE BEHIND', 'THE PIRATES.']}
+          description="Executive leadership, coaching direction, team operations, and creative specialists guiding Pirates Esports — all managed live from the Admin CMS."
+        />
+
+        {/* Highlighted Core Command Trio: Director · Head Coach · Manager */}
+        {coreStaff.length > 0 && (
+          <motion.div
+            variants={fadeUp}
+            initial="hidden"
+            whileInView="visible"
+            viewport={defaultViewport}
+            className="mb-16"
+          >
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-px w-8 bg-gradient-to-r from-brass to-sea" />
+              <span className="font-mono text-[10.5px] uppercase tracking-[0.24em] text-brass">
+                Core Team Command — Director · Coach · Manager
+              </span>
+            </div>
+            <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+              {coreStaff.map((member) => {
+                const Icon = iconForDesignation(member.designation);
+                return (
+                  <SpotlightCard
+                    key={member.id}
+                    className="hud-corners group grid grid-cols-1 overflow-hidden bg-gradient-to-br from-[#0F141B] via-slatebase to-[#0B0F14] sm:grid-cols-12"
+                  >
+                    <div className="relative sm:col-span-5">
+                      <PlaceholderFrame
+                        src={member.image}
+                        alt={member.designation}
+                        aspectClass="aspect-[4/5] h-full"
+                        slotLabel={member.designation.toUpperCase()}
+                        variant="portrait"
+                      />
+                      <div
+                        aria-hidden="true"
+                        className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/70 via-transparent to-transparent sm:bg-gradient-to-r sm:from-transparent sm:to-obsidian/40"
+                      />
+                    </div>
+                    <div className="relative z-10 flex flex-col justify-between p-6 sm:col-span-7">
+                      <div>
+                        <div className="flex items-center justify-between gap-2">
+                          <span className={badgeClass(member.department)}>
+                            {member.department}
+                          </span>
+                          <Icon className="h-4 w-4 text-brass/80" />
+                        </div>
+                        <p className="mt-4 font-mono text-[10.5px] uppercase tracking-[0.22em] text-tidal">
+                          {member.designation}
+                        </p>
+                        <h3 className="mt-1 font-display text-2xl font-medium text-mist transition-colors group-hover:text-brass">
+                          {member.name}
+                        </h3>
+                        <p className="mt-3 line-clamp-3 text-xs leading-relaxed text-pewter">
+                          {member.description}
+                        </p>
+                      </div>
+                      <div className="mt-5 flex items-center gap-2 border-t border-hairline pt-4">
+                        {member.socials.map((social) => (
+                          <a
+                            key={social.label}
+                            href={social.url}
+                            aria-label={`${member.designation} ${social.label}`}
+                            className="inline-flex h-7 w-7 items-center justify-center rounded-full border border-hairline text-pewter transition-colors hover:border-brass/50 hover:text-brass"
+                          >
+                            <SocialIcon platform={social.platform} className="h-3 w-3" />
+                          </a>
+                        ))}
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                );
+              })}
+            </div>
+          </motion.div>
+        )}
+
+        {/* Department Filter Bar */}
+        <div className="mb-10 flex flex-wrap items-center justify-between gap-4">
+          <div
+            role="tablist"
+            aria-label="Filter management by department"
+            className="inline-flex flex-wrap items-center gap-1 rounded-full border border-hairline bg-slatebase/80 p-1"
+          >
+            {DEPT_TABS.map((tab) => {
+              const active = deptFilter === tab.id;
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  role="tab"
+                  aria-selected={active}
+                  onClick={() => setDeptFilter(tab.id)}
+                  className={`relative rounded-full px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.18em] transition-colors ${
+                    active ? 'text-obsidian' : 'text-pewter hover:text-mist'
+                  }`}
+                >
+                  {active && (
+                    <motion.span
+                      layoutId="mgmt-dept-pill"
+                      transition={{ duration: 0.34, ease: EDITORIAL_EASE }}
+                      className="absolute inset-0 rounded-full bg-gradient-to-r from-mist to-[#D9C7A8]"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-pewter">
+            {String(visibleMembers.length).padStart(2, '0')} Profiles
+          </span>
+        </div>
+
+        {/* Full Leadership Grid */}
+        <motion.div
+          variants={staggerContainer}
+          initial="hidden"
+          whileInView="visible"
+          viewport={defaultViewport}
+          layout
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4"
+        >
+          <AnimatePresence mode="popLayout">
+            {visibleMembers.map((member) => (
+              <motion.article
+                layout
+                key={member.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.38, ease: EDITORIAL_EASE }}
+              >
+                <SpotlightCard className="hud-corners group flex h-full flex-col bg-slatebase/75">
+                  <div className="relative overflow-hidden">
+                    <PlaceholderFrame
+                      src={member.image}
+                      alt={`${member.designation} portrait`}
+                      aspectClass="aspect-[4/5]"
+                      slotLabel={member.slot}
+                      hint="4:5 PORTRAIT SLOT"
+                      variant="portrait"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-obsidian/80 via-obsidian/20 to-transparent"
+                    />
+                    <span className={`absolute left-3.5 top-3.5 ${badgeClass(member.department)}`}>
+                      {member.department}
+                    </span>
+                  </div>
+
+                  <div className="relative z-10 flex flex-1 flex-col p-5">
+                    <span className="font-mono text-[10.5px] uppercase tracking-[0.2em] text-tidal">
+                      {member.designation}
+                    </span>
+                    <h3 className="mt-1.5 font-display text-xl font-medium text-mist transition-colors group-hover:text-brass">
+                      {member.name}
+                    </h3>
+                    <p className="mt-2.5 flex-1 text-[13px] leading-relaxed text-pewter">
+                      {member.description}
+                    </p>
+
+                    {member.socials.length > 0 && (
+                      <div className="mt-5 flex items-center gap-2.5 border-t border-hairline pt-4">
+                        {member.socials.map((social) => (
+                          <a
+                            key={social.label}
+                            href={social.url}
+                            aria-label={`${member.designation} ${social.label}`}
+                            className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-hairline text-pewter transition-all duration-300 hover:border-brass/50 hover:bg-brass/10 hover:text-brass"
+                          >
+                            <SocialIcon platform={social.platform} className="h-3.5 w-3.5" />
+                          </a>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </SpotlightCard>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </section>
+  );
+};

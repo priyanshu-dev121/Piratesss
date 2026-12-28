@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    background-color: #080a0d;
+    color: #f2f1ec;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: 'Space Grotesk', 'Inter', system-ui, sans-serif;
+    letter-spacing: -0.025em;
+  }
+
+  ::selection {
+    background-color: rgba(200, 169, 120, 0.25);
+    color: #f2f1ec;
+  }
+}
+
+@layer components {
+  .steel-brass-text {
+    background: linear-gradient(108deg, #f2f1ec 0%, #9db4c4 38%, #5aa2a8 65%, #c8a978 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+
+  .admin-input {
+    @apply w-full rounded-lg border border-hairline bg-obsidian/80 px-3.5 py-2.5 text-sm text-mist placeholder:text-pewter/50 transition-colors focus:border-brass/70 focus:outline-none focus:ring-1 focus:ring-brass/25;
+  }
+
+  .admin-label {
+    @apply mb-1.5 block text-xs font-medium text-pewter;
+  }
+
+  .admin-btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-gradient-to-r from-[#E6E2D8] via-[#F2F1EC] to-[#D9C7A8] px-4 py-2 text-xs font-medium text-[#080A0D] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_26px_-10px_rgba(200,169,120,0.45)] disabled:cursor-not-allowed disabled:opacity-50;
+  }
+
+  .admin-btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-hairline bg-white/[0.03] px-3.5 py-2 text-xs font-medium text-mist transition-colors hover:border-sea/55 hover:bg-sea/[0.07] disabled:opacity-50;
+  }
+
+  .admin-card {
+    @apply rounded-xl border border-hairline bg-slatebase/90 transition-colors hover:border-brass/25;
+  }
+}
+
+.admin-film-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 240 240' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080a0d;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(200, 169, 120, 0.25);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(200, 169, 120, 0.45);
+}

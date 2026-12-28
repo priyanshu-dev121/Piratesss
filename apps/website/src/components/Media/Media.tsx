@@ -1,0 +1,181 @@
+import React, { useEffect, useMemo, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { Maximize2, X } from 'lucide-react';
+import {
+  mediaCategories,
+  type MediaCategory,
+  type MediaItem,
+} from '../../data/media';
+import { useContent } from '../../context/ContentContext';
+import { SectionHeading } from '../Brand/SectionHeading';
+import { PlaceholderFrame } from '../Brand/PlaceholderFrame';
+import { EDITORIAL_EASE, modalBackdrop, modalPanel } from '../../animations/motion';
+
+export const Media: React.FC = () => {
+  const { media: mediaItems } = useContent();
+  const [category, setCategory] = useState<'all' | MediaCategory>('all');
+  const [activeItem, setActiveItem] = useState<MediaItem | null>(null);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setActiveItem(null);
+    };
+    if (activeItem) {
+      window.addEventListener('keydown', onKeyDown);
+      document.body.style.overflow = 'hidden';
+    }
+    return () => {
+      window.removeEventListener('keydown', onKeyDown);
+      document.body.style.overflow = '';
+    };
+  }, [activeItem]);
+
+  const filtered = useMemo(() => {
+    if (category === 'all') return mediaItems;
+    return mediaItems.filter((item) => item.category === category);
+  }, [category, mediaItems]);
+
+  return (
+    <section
+      id="media"
+      className="section-padding relative border-t border-hairline bg-slatebase"
+    >
+      <div className="editorial-container">
+        <SectionHeading
+          eyebrow="07 / MEDIA"
+          title="BEYOND THE GAME."
+          description="Highlights, documentary video slots, photography, behind-the-scenes stills, and official campaign artwork arranged in a clean editorial grid."
+        />
+
+        {/* Category Filter Bar */}
+        <div className="mb-12 flex flex-wrap gap-2">
+          {mediaCategories.map((cat) => {
+            const active = category === cat.id;
+            return (
+              <button
+                key={cat.id}
+                type="button"
+                onClick={() => setCategory(cat.id)}
+                className={`rounded-full border px-4 py-2 font-mono text-[10.5px] uppercase tracking-[0.18em] transition-all duration-300 ${
+                  active
+                    ? 'border-mist bg-mist text-obsidian'
+                    : 'border-hairline bg-transparent text-pewter hover:border-tidal/50 hover:text-mist'
+                }`}
+              >
+                {cat.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Editorial Gallery Grid */}
+        <motion.div layout className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          <AnimatePresence mode="popLayout">
+            {filtered.map((item) => (
+              <motion.article
+                layout
+                key={item.id}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, scale: 0.97 }}
+                transition={{ duration: 0.42, ease: EDITORIAL_EASE }}
+                onClick={() => setActiveItem(item)}
+                className={`group flex cursor-pointer flex-col border border-hairline bg-obsidian/45 transition-colors duration-500 hover:border-tidal/40 ${
+                  item.aspect === 'wide' ? 'md:col-span-2 lg:col-span-2' : ''
+                }`}
+              >
+                <div className="relative overflow-hidden">
+                  <PlaceholderFrame
+                    src={item.image}
+                    alt={item.title}
+                    aspectClass={
+                      item.aspect === 'wide'
+                        ? 'aspect-[16/9]'
+                        : item.aspect === 'portrait'
+                          ? 'aspect-[4/5] md:aspect-[4/4.2]'
+                          : 'aspect-[4/3]'
+                    }
+                    slotLabel={item.format}
+                    hint={item.categoryLabel.toUpperCase()}
+                    variant={item.aspect === 'wide' ? 'landscape' : item.aspect === 'portrait' ? 'portrait' : 'square'}
+                  />
+                  <div className="absolute right-4 top-4 inline-flex h-9 w-9 items-center justify-center rounded-full border border-white/15 bg-obsidian/70 text-mist opacity-0 backdrop-blur-md transition-opacity duration-300 group-hover:opacity-100">
+                    <Maximize2 className="h-3.5 w-3.5" />
+                  </div>
+                </div>
+
+                <div className="flex flex-1 flex-col p-6">
+                  <div className="flex items-center justify-between gap-4">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-tidal">
+                      {item.categoryLabel}
+                    </span>
+                    <span className="font-mono text-[10px] text-pewter">{item.date}</span>
+                  </div>
+                  <h3 className="mt-2 font-display text-xl font-medium text-mist transition-colors group-hover:text-tidal">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 text-sm leading-relaxed text-pewter">{item.caption}</p>
+                </div>
+              </motion.article>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+
+      {/* Lightbox Modal */}
+      <AnimatePresence>
+        {activeItem && (
+          <motion.div
+            variants={modalBackdrop}
+            initial="hidden"
+            animate="visible"
+            exit="exit"
+            onClick={() => setActiveItem(null)}
+            className="fixed inset-0 z-[80] flex items-center justify-center bg-black/85 p-4 backdrop-blur-md sm:p-6"
+          >
+            <motion.div
+              variants={modalPanel}
+              initial="hidden"
+              animate="visible"
+              exit="exit"
+              onClick={(e) => e.stopPropagation()}
+              role="dialog"
+              aria-modal="true"
+              className="w-full max-w-3xl border border-hairline bg-slatebase"
+            >
+              <div className="flex items-center justify-between border-b border-hairline px-6 py-4">
+                <div>
+                  <span className="meta-label text-tidal">{activeItem.categoryLabel}</span>
+                  <h3 className="mt-1 font-display text-xl font-medium text-mist">
+                    {activeItem.title}
+                  </h3>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setActiveItem(null)}
+                  aria-label="Close media preview"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-hairline text-pewter transition-colors hover:border-tidal/50 hover:text-mist"
+                >
+                  <X className="h-4 w-4" />
+                </button>
+              </div>
+              <div className="p-6">
+                <PlaceholderFrame
+                  src={activeItem.image}
+                  alt={activeItem.title}
+                  aspectClass="aspect-[16/9]"
+                  slotLabel={activeItem.format}
+                  hint="DROP OFFICIAL MEDIA IN src/assets/"
+                  variant="landscape"
+                />
+                <p className="mt-5 text-[15px] leading-relaxed text-pewter">
+                  {activeItem.caption}
+                </p>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </section>
+  );
+};

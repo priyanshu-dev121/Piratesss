@@ -1,0 +1,20 @@
+{
+  "name": "pirates-esports-platform",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Pirates Esports full-stack platform: public website, private admin CMS, and Node/Express/MongoDB API",
+  "scripts": {
+    "dev:server": "npm --prefix server run dev",
+    "dev:website": "npm --prefix apps/website run dev",
+    "dev:admin": "npm --prefix apps/admin run dev",
+    "build:server": "npm --prefix server run build",
+    "build:website": "npm --prefix apps/website run build",
+    "build:admin": "npm --prefix apps/admin run build",
+    "build": "npm run build:server && npm run build:website && npm run build:admin",
+    "seed:admin": "npm --prefix server run seed:admin",
+    "seed:data": "npm --prefix server run seed:data",
+    "lint:server": "npm --prefix server run lint",
+    "lint:website": "npm --prefix apps/website run lint",
+    "lint:admin": "npm --prefix apps/admin run lint"
+  }
+}

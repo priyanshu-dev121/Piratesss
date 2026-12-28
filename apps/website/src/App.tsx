@@ -1,0 +1,68 @@
+import React from 'react';
+import { MotionConfig } from 'framer-motion';
+import { HashRouter, Route, Routes } from 'react-router-dom';
+import { ContentProvider } from './context/ContentContext';
+import { Header } from './components/Header/Header';
+import { Footer } from './components/Footer/Footer';
+import { ScrollProgress } from './components/Brand/ScrollProgress';
+import { Home } from './pages/Home';
+import { PlayerDetails } from './pages/PlayerDetails';
+import { NewsDetails } from './pages/NewsDetails';
+import { MerchDetails } from './pages/MerchDetails';
+import {
+  AboutPage,
+  AchievementsPage,
+  CompetitiveLandingPage,
+  ContactPage,
+  HallOfFamePage,
+  JoinPage,
+  ManagementPage,
+  MediaPage,
+  MerchPage,
+  NewsPage,
+  PotmPage,
+  RoadmapPage,
+  RosterPage,
+  TeamLandingPage,
+  TournamentHistoryPage,
+} from './pages/SectionPages';
+
+export const App: React.FC = () => {
+  return (
+    <MotionConfig reducedMotion="user">
+      <ContentProvider>
+        <HashRouter>
+          <div className="min-h-screen bg-transparent text-mist">
+            <ScrollProgress />
+            <Header />
+            <Routes>
+              <Route path="/" element={<Home />} />
+              <Route path="/about" element={<AboutPage />} />
+              <Route path="/team" element={<TeamLandingPage />} />
+              <Route path="/roster" element={<RosterPage />} />
+              <Route path="/management" element={<ManagementPage />} />
+              <Route path="/hall-of-fame" element={<HallOfFamePage />} />
+              <Route path="/player-of-the-month" element={<PotmPage />} />
+              <Route path="/competitive" element={<CompetitiveLandingPage />} />
+              <Route path="/achievements" element={<AchievementsPage />} />
+              <Route path="/tournament-history" element={<TournamentHistoryPage />} />
+              <Route path="/roadmap" element={<RoadmapPage />} />
+              <Route path="/merch" element={<MerchPage />} />
+              <Route path="/merch/:id" element={<MerchDetails />} />
+              <Route path="/media" element={<MediaPage />} />
+              <Route path="/news" element={<NewsPage />} />
+              <Route path="/join" element={<JoinPage />} />
+              <Route path="/contact" element={<ContactPage />} />
+              <Route path="/players/:id" element={<PlayerDetails />} />
+              <Route path="/news/:id" element={<NewsDetails />} />
+              <Route path="*" element={<Home />} />
+            </Routes>
+            <Footer />
+          </div>
+        </HashRouter>
+      </ContentProvider>
+    </MotionConfig>
+  );
+};
+
+export default App;
