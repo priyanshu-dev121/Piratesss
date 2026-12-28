@@ -31,6 +31,9 @@ export const Footer: React.FC = () => {
   const { settings } = useContent();
   const [legalDoc, setLegalDoc] = useState<LegalDoc>(null);
 
+  const footerSocials = settings.socials.filter(
+    (s) => s.platform === 'instagram' || s.platform === 'discord'
+  );
   const discordSocial = settings.socials.find((s) => s.platform === 'discord');
   const discordHref = discordSocial?.url && !discordSocial.url.startsWith('#')
     ? discordSocial.url
@@ -64,17 +67,17 @@ export const Footer: React.FC = () => {
               <PiratesLogo size="md" />
             </Link>
 
-            <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-7 sm:gap-3">
-              {settings.socials.map((social) => (
+            <div className="mt-5 flex flex-wrap items-center gap-3 sm:mt-7 sm:gap-3.5">
+              {footerSocials.map((social) => (
                 <a
                   key={social.label}
                   href={social.url}
                   aria-label={social.label}
                   target={social.url.startsWith('http') ? '_blank' : undefined}
                   rel={social.url.startsWith('http') ? 'noreferrer' : undefined}
-                  className="inline-flex h-9 w-9 items-center justify-center rounded-full text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:bg-white/10 hover:text-white sm:h-10 sm:w-10"
+                  className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/[0.03] text-white/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-white/25 hover:bg-white/10 hover:text-white"
                 >
-                  <SocialIcon platform={social.platform} className="h-4 w-4 sm:h-[18px] sm:w-[18px]" />
+                  <SocialIcon platform={social.platform} className="h-5 w-5 sm:h-[22px] sm:w-[22px]" />
                 </a>
               ))}
             </div>

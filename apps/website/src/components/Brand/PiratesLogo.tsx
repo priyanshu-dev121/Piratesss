@@ -52,12 +52,26 @@ export const PiratesLogo: React.FC<PiratesLogoProps> = ({
   size = 'md',
 }) => {
   const iconClass =
-    size === 'sm' ? 'h-7 w-7 sm:h-8 sm:w-8' : size === 'lg' ? 'h-10 w-10 sm:h-12 sm:w-12' : 'h-8 w-8 sm:h-10 sm:w-10';
+    size === 'sm'
+      ? 'h-8 w-8 sm:h-9 sm:w-9'
+      : size === 'lg'
+        ? 'h-12 w-12 sm:h-14 sm:w-14'
+        : 'h-10 w-10 sm:h-12 sm:w-12';
   const titleClass =
-    size === 'sm' ? 'text-[11px] sm:text-xs' : size === 'lg' ? 'text-sm sm:text-base' : 'text-xs sm:text-[13px]';
+    size === 'sm'
+      ? 'text-sm sm:text-[15px]'
+      : size === 'lg'
+        ? 'text-base sm:text-lg'
+        : 'text-[15px] sm:text-[17px]';
+  const subtitleClass =
+    size === 'sm'
+      ? 'text-[9.5px] sm:text-[10.5px]'
+      : size === 'lg'
+        ? 'text-[11px] sm:text-xs'
+        : 'text-[10px] sm:text-[11px]';
 
   return (
-    <span className={`inline-flex items-center gap-2.5 text-mist sm:gap-3 ${className}`}>
+    <span className={`inline-flex items-center gap-2.5 text-mist sm:gap-3.5 ${className}`}>
       <PiratesMark className={iconClass} />
       {showWordmark && (
         <span className="flex flex-col leading-none">
@@ -66,7 +80,9 @@ export const PiratesLogo: React.FC<PiratesLogoProps> = ({
           >
             PIRATES
           </span>
-          <span className="mt-0.5 font-mono text-[8px] uppercase tracking-[0.24em] text-pewter sm:mt-1 sm:text-[9px] sm:tracking-[0.3em]">
+          <span
+            className={`mt-0.5 font-mono uppercase tracking-[0.24em] text-pewter sm:mt-1 sm:tracking-[0.3em] ${subtitleClass}`}
+          >
             {subtitle ?? 'ESPORTS'}
           </span>
         </span>
