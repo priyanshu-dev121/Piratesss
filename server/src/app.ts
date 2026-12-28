@@ -67,7 +67,10 @@ export function createApp() {
 
   // Mount API routes
   app.use('/api/auth', authRoutes);
-  app.use('/api/public', publicRoutes);
+  app.use('/api/public', (_req, res, next) => {
+    res.setHeader('Cache-Control', 'no-store');
+    next();
+  }, publicRoutes);
   app.use('/api/admin', adminRoutes);
 
   app.use(notFoundHandler);

@@ -3,15 +3,32 @@ const API_BASE =
   'http://localhost:5000/api';
 
 export async function fetchPublicJson<T>(path: string, signal?: AbortSignal): Promise<T> {
-  const res = await fetch(`${API_BASE}${path}`, {
-    method: 'GET',
-    headers: { Accept: 'application/json' },
-    signal,
-  });
-  if (!res.ok) {
-    throw new Error(`API ${res.status}`);
+  let lastError: unknown;
+  for (let attempt = 0; attempt < 2; attempt += 1) {
+    try {
+      const res = await fetch(`${API_BASE}${path}`, {
+        method: 'GET',
+        headers: { Accept: 'application/json' },
+        cache: 'no-store',
+        signal,
+      });
+      if (!res.ok) {
+        if (res.status >= 500 && attempt === 0) {
+          await new Promise((r) => setTimeout(r, 400));
+          continue;
+        }
+        throw new Error(`API ${res.status}`);
+      }
+      return (await res.json()) as T;
+    } catch (err) {
+      if (signal?.aborted) throw err;
+      lastError = err;
+      if (attempt === 0) {
+        await new Promise((r) => setTimeout(r, 400));
+      }
+    }
   }
-  return (await res.json()) as T;
+  throw lastError instanceof Error ? lastError : new Error('Failed to fetch API');
 }
 
 export async function submitPublicApplication(payload: {

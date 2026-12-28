@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /admin/
 
-Sitemap: https://piratesesports.com/sitemap.xml
+Sitemap: https://pirates-esports-website.vercel.app/sitemap.xml

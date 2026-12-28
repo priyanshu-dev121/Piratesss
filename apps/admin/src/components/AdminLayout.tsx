@@ -7,6 +7,7 @@ import {
   ChevronLeft,
   ChevronRight,
   Crown,
+  ExternalLink,
   Handshake,
   Image,
   LayoutDashboard,
@@ -66,6 +67,10 @@ const NAV_GROUPS = [
     ],
   },
 ];
+
+const WEBSITE_URL =
+  (import.meta.env.VITE_WEBSITE_URL as string | undefined)?.replace(/\/$/, '') ||
+  'https://pirates-esports-website.vercel.app';
 
 export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
   const { user, logout } = useAuth();
@@ -149,15 +154,25 @@ export const AdminLayout: React.FC<{ children: React.ReactNode }> = ({ children 
         })}
       </nav>
 
-      <div className="border-t border-hairline p-3">
+        <div className="space-y-2 border-t border-hairline p-3">
         {(!collapsed || isMobile) && (
-          <div className="mb-2.5 truncate px-1">
+          <div className="mb-1.5 truncate px-1">
             <p className="truncate text-xs font-medium text-mist">{user?.name}</p>
             <p className="truncate text-[11px] text-pewter">
               {user?.role.replace('_', ' ')}
             </p>
           </div>
         )}
+        <a
+          href={WEBSITE_URL}
+          target="_blank"
+          rel="noreferrer"
+          title={collapsed && !isMobile ? 'View Live Website' : undefined}
+          className="flex w-full items-center justify-center gap-2 rounded-lg border border-hairline bg-obsidian/50 py-2 text-xs font-medium text-tidal transition-colors hover:border-tidal/50 hover:text-mist"
+        >
+          <ExternalLink className="h-3.5 w-3.5 shrink-0" />
+          {(!collapsed || isMobile) && <span>View Live Website</span>}
+        </a>
         <button
           type="button"
           onClick={handleLogout}
