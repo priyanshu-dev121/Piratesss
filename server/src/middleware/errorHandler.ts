@@ -10,7 +10,7 @@ export function notFoundHandler(_req: Request, res: Response): void {
 
 export function errorHandler(
   err: unknown,
-  _req: Request,
+  req: Request,
   res: Response,
   _next: NextFunction
 ): void {
@@ -23,9 +23,12 @@ export function errorHandler(
   }
 
   if (err instanceof multer.MulterError) {
+    const isVideo = req.path.includes('/video');
     const message =
       err.code === 'LIMIT_FILE_SIZE'
-        ? 'Image exceeds maximum size of 5 MB.'
+        ? isVideo
+          ? 'Video exceeds maximum size of 40 MB.'
+          : 'Image exceeds maximum size of 2.5 MB.'
         : `Upload error: ${err.message}`;
     res.status(400).json({ message });
     return;

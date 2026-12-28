@@ -82,6 +82,7 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
     name: user.name,
     email: user.email,
     role: user.role,
+    playerId: user.playerId ? String(user.playerId) : null,
   };
   await logActivity({
     req,
@@ -97,6 +98,7 @@ export const login = asyncHandler(async (req: Request, res: Response) => {
       name: user.name,
       email: user.email,
       role: user.role,
+      playerId: user.playerId ? String(user.playerId) : null,
       lastLogin: user.lastLogin,
     },
     csrfToken,

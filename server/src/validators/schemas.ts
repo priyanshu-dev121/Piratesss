@@ -63,6 +63,13 @@ export const imageAssetArraySchema = z
       .filter((img) => Boolean(img.secure_url))
   );
 
+const gameplayVideosSchema = z
+  .array(z.string().trim().max(500))
+  .optional()
+  .default([])
+  .transform((items) => items.filter(Boolean))
+  .refine((items) => items.length <= 3, 'Maximum 3 gameplay videos allowed per player.');
+
 export const playerSchema = z.object({
   slug: z.string().trim().max(100).optional(),
   ign: z.string().trim().min(1).max(60),
@@ -70,11 +77,7 @@ export const playerSchema = z.object({
   division: z.enum(['boys', 'girls']).optional().default('boys'),
   profileImage: imageAssetInputSchema,
   galleryImages: imageAssetArraySchema,
-  gameplayVideos: z
-    .array(z.string().trim().max(500))
-    .optional()
-    .default([])
-    .transform((items) => items.filter(Boolean)),
+  gameplayVideos: gameplayVideosSchema,
   role: z.enum(['IGL', 'Rusher', 'Support', 'Sniper', 'Substitute']),
   jerseyNumber: z.string().trim().max(10).optional().default('—'),
   tenure: z.string().trim().max(120).optional().default(''),
@@ -89,6 +92,24 @@ export const playerSchema = z.object({
   status: z.enum(['active', 'inactive']).default('active'),
   displayOrder: z.coerce.number().int().min(0).max(9999).optional().default(0),
   ...publishShape,
+});
+
+export const playerSelfUpdateSchema = z.object({
+  ign: z.string().trim().min(1).max(60),
+  realName: z.string().trim().min(1).max(100),
+  role: z.enum(['IGL', 'Rusher', 'Support', 'Sniper', 'Substitute']),
+  jerseyNumber: z.string().trim().max(10).optional().default('—'),
+  tenure: z.string().trim().max(120).optional().default(''),
+  biography: z.string().trim().max(2000).optional().default(''),
+  profileImage: imageAssetInputSchema,
+  galleryImages: imageAssetArraySchema,
+  gameplayVideos: gameplayVideosSchema,
+  profileNotes: z
+    .array(z.string().trim().max(200))
+    .optional()
+    .default([])
+    .transform((items) => items.filter(Boolean)),
+  socialLinks: z.array(socialLinkSchema).optional().default([]),
 });
 
 export const managementSchema = z.object({
@@ -330,11 +351,13 @@ export const createAdminUserSchema = z.object({
   email: z.string().trim().email().toLowerCase(),
   password: z.string().min(10, 'Password must be at least 10 characters').max(128),
   role: z.enum(ADMIN_ROLES),
+  playerId: z.string().trim().nullable().optional(),
 });
 
 export const updateAdminUserSchema = z.object({
   name: z.string().trim().min(2).max(100).optional(),
   role: z.enum(ADMIN_ROLES).optional(),
+  playerId: z.string().trim().nullable().optional(),
   isActive: z.boolean().optional(),
   password: z.string().min(10).max(128).optional(),
 });

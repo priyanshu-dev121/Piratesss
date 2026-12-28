@@ -10,6 +10,7 @@ export interface AuthenticatedAdmin {
   name: string;
   email: string;
   role: AdminRole;
+  playerId?: string | null;
 }
 
 declare global {
@@ -48,6 +49,7 @@ export const requireAuth = asyncHandler(async (req: Request, _res: Response, nex
     name: user.name,
     email: user.email,
     role: user.role,
+    playerId: user.playerId ? String(user.playerId) : null,
   };
 
   next();

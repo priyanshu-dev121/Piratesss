@@ -1,13 +1,14 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from 'react';
 import { apiRequest, setCsrfToken } from '../lib/api';
 
-export type AdminRole = 'SUPER_ADMIN' | 'ADMIN' | 'EDITOR' | 'APPLICATION_MANAGER';
+export type AdminRole = 'SUPER_ADMIN' | 'ADMIN' | 'EDITOR' | 'APPLICATION_MANAGER' | 'PLAYER';
 
 export interface AdminUser {
   id: string;
   name: string;
   email: string;
   role: AdminRole;
+  playerId?: string | null;
   twoFactorEnabled?: boolean;
   lastLogin?: string | null;
 }

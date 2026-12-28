@@ -159,7 +159,13 @@ export const verifyLogin2FA = asyncHandler(async (req: Request, res: Response) =
   const csrfToken = generateCsrfToken();
   setAuthCookies(res, token, csrfToken);
 
-  req.admin = { id: String(user._id), name: user.name, email: user.email, role: user.role };
+  req.admin = {
+    id: String(user._id),
+    name: user.name,
+    email: user.email,
+    role: user.role,
+    playerId: user.playerId ? String(user.playerId) : null,
+  };
   await logActivity({
     req,
     action: 'LOGIN',
@@ -174,6 +180,7 @@ export const verifyLogin2FA = asyncHandler(async (req: Request, res: Response) =
       name: user.name,
       email: user.email,
       role: user.role,
+      playerId: user.playerId ? String(user.playerId) : null,
       twoFactorEnabled: true,
     },
     csrfToken,

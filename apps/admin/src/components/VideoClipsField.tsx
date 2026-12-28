@@ -2,10 +2,14 @@ import React, { useRef, useState } from 'react';
 import { Film, Plus, Upload, X } from 'lucide-react';
 import { uploadGameplayVideo } from '../lib/api';
 
+const MAX_VIDEO_BYTES = 40 * 1024 * 1024; // 40 MB
+const DEFAULT_MAX_CLIPS = 3;
+
 interface VideoClipsFieldProps {
   label: string;
   category?: string;
   labelHint?: string;
+  maxClips?: number;
   value: string[];
   onChange: (next: string[]) => void;
 }
@@ -42,27 +46,29 @@ export const VideoClipsField: React.FC<VideoClipsFieldProps> = ({
   label,
   category = 'players',
   labelHint,
+  maxClips = DEFAULT_MAX_CLIPS,
   value,
   onChange,
 }) => {
-  const [rows, setRows] = useState<ClipRow[]>(() => parseRows(value));
+  const [rows, setRows] = useState<ClipRow[]>(() => parseRows(value).slice(0, maxClips));
   const [uploadingIdx, setUploadingIdx] = useState<number | null>(null);
   const [progress, setProgress] = useState(0);
   const [uploadError, setUploadError] = useState('');
   const fileInputRef = useRef<HTMLInputElement>(null);
   const targetRowRef = useRef<number>(0);
 
-  // Sync if form is reopened for another item
   React.useEffect(() => {
-    setRows(parseRows(value));
-  }, [value]);
+    setRows(parseRows(value).slice(0, maxClips));
+  }, [value, maxClips]);
 
   const commit = (nextRows: ClipRow[]) => {
-    setRows(nextRows);
-    onChange(serializeRows(nextRows));
+    const limited = nextRows.slice(0, maxClips);
+    setRows(limited);
+    onChange(serializeRows(limited));
   };
 
   const addRow = () => {
+    if (rows.length >= maxClips) return;
     setRows((prev) => [...prev, { title: '', url: '' }]);
   };
 
@@ -88,6 +94,11 @@ export const VideoClipsField: React.FC<VideoClipsFieldProps> = ({
     e.target.value = '';
     if (!file) return;
 
+    if (file.size > MAX_VIDEO_BYTES) {
+      setUploadError('Video exceeds the 40 MB maximum size limit.');
+      return;
+    }
+
     const idx = targetRowRef.current;
     setUploadingIdx(idx);
     setProgress(0);
@@ -109,6 +120,8 @@ export const VideoClipsField: React.FC<VideoClipsFieldProps> = ({
     }
   };
 
+  const atLimit = rows.length >= maxClips;
+
   return (
     <div className="space-y-3 sm:col-span-2">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -118,16 +131,17 @@ export const VideoClipsField: React.FC<VideoClipsFieldProps> = ({
             <span>{label}</span>
           </label>
           <p className="mt-0.5 text-[11px] text-pewter">
-            Paste a YouTube / Shorts / Instagram Reel link, or upload an MP4/WEBM clip (max 50 MB).
+            {rows.length} / {maxClips} clips · Paste YouTube/Reel link or upload MP4/WEBM (max 40 MB).
           </p>
         </div>
         <button
           type="button"
+          disabled={atLimit}
           onClick={addRow}
-          className="inline-flex items-center gap-1.5 rounded-lg border border-brass/40 bg-brass/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-brass transition-colors hover:bg-brass/20"
+          className="inline-flex items-center gap-1.5 rounded-lg border border-brass/40 bg-brass/10 px-3 py-1.5 font-mono text-[10px] uppercase tracking-[0.16em] text-brass transition-colors hover:bg-brass/20 disabled:cursor-not-allowed disabled:opacity-40"
         >
           <Plus className="h-3.5 w-3.5" />
-          <span>Add Video Clip</span>
+          <span>{atLimit ? `Max ${maxClips} Clips` : 'Add Video Clip'}</span>
         </button>
       </div>
 
@@ -147,7 +161,7 @@ export const VideoClipsField: React.FC<VideoClipsFieldProps> = ({
 
       {rows.length === 0 ? (
         <div className="rounded-lg border border-dashed border-hairline bg-obsidian/40 px-4 py-4 text-center text-xs text-pewter">
-          No gameplay clips added yet. Click &ldquo;+ Add Video Clip&rdquo; to upload or link a clip.
+          No gameplay clips added yet. Click &ldquo;+ Add Video Clip&rdquo; to upload or link up to {maxClips} clips.
         </div>
       ) : (
         <div className="space-y-3">
@@ -182,7 +196,7 @@ export const VideoClipsField: React.FC<VideoClipsFieldProps> = ({
                 >
                   <Upload className="h-3.5 w-3.5" />
                   <span>
-                    {uploadingIdx === idx ? `Uploading ${progress}%…` : 'Upload MP4 / WEBM'}
+                    {uploadingIdx === idx ? `Uploading ${progress}%…` : 'Upload MP4 / WEBM (≤40 MB)'}
                   </span>
                 </button>
 

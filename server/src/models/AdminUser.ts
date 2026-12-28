@@ -1,4 +1,4 @@
-import { Schema, model, type Document } from 'mongoose';
+import { Schema, model, type Document, type Types } from 'mongoose';
 import { ADMIN_ROLES, type AdminRole } from '../utils/permissions.js';
 
 export interface IAdminUser extends Document {
@@ -6,6 +6,7 @@ export interface IAdminUser extends Document {
   email: string;
   passwordHash: string;
   role: AdminRole;
+  playerId?: Types.ObjectId | null;
   isActive: boolean;
   lastLogin?: Date | null;
   failedLoginAttempts: number;
@@ -35,6 +36,7 @@ const adminUserSchema = new Schema<IAdminUser>(
     },
     passwordHash: { type: String, required: true, select: false },
     role: { type: String, enum: ADMIN_ROLES, default: 'EDITOR', required: true },
+    playerId: { type: Schema.Types.ObjectId, ref: 'Player', default: null, index: true },
     isActive: { type: Boolean, default: true, index: true },
     lastLogin: { type: Date, default: null },
     failedLoginAttempts: { type: Number, default: 0 },

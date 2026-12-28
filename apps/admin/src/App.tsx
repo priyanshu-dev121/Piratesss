@@ -14,6 +14,7 @@ import { SettingsPage } from './pages/SettingsPage';
 import { AdminUsersPage } from './pages/AdminUsersPage';
 import { ActivityLogsPage } from './pages/ActivityLogsPage';
 import { SecurityPage } from './pages/SecurityPage';
+import { MyProfilePage } from './pages/MyProfilePage';
 import type { FieldConfig } from './components/ResourceCrudPage';
 
 const PUBLISH_FIELDS: FieldConfig[] = [
@@ -80,6 +81,18 @@ const ProtectedRoutes: React.FC = () => {
 
   if (!user) {
     return <Navigate to="/login" replace />;
+  }
+
+  if (user.role === 'PLAYER') {
+    return (
+      <AdminLayout>
+        <Routes>
+          <Route path="/" element={<MyProfilePage />} />
+          <Route path="/security" element={<SecurityPage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </AdminLayout>
+    );
   }
 
   const canDelete = user.role === 'SUPER_ADMIN' || user.role === 'ADMIN';

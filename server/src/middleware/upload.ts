@@ -8,7 +8,7 @@ export const ALLOWED_IMAGE_MIME_TYPES = new Set([
   'image/webp',
 ]);
 
-export const MAX_IMAGE_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB per image
+export const MAX_IMAGE_FILE_SIZE_BYTES = Math.floor(2.5 * 1024 * 1024); // 2.5 MB per image
 export const MAX_MULTI_UPLOAD_COUNT = 10;
 
 export const ALLOWED_VIDEO_MIME_TYPES = new Set([
@@ -16,7 +16,7 @@ export const ALLOWED_VIDEO_MIME_TYPES = new Set([
   'video/webm',
   'video/quicktime',
 ]);
-export const MAX_VIDEO_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB per video
+export const MAX_VIDEO_FILE_SIZE_BYTES = 40 * 1024 * 1024; // 40 MB per video
 
 export const imageUpload = multer({
   storage: multer.memoryStorage(),

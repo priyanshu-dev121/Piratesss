@@ -47,6 +47,10 @@ import { HallOfFameMember } from '../models/HallOfFame.js';
 import { PlayerOfTheMonth } from '../models/PlayerOfTheMonth.js';
 import { UpcomingTournament } from '../models/UpcomingTournament.js';
 import {
+  getMyProfile,
+  updateMyProfile,
+} from '../controllers/myProfileController.js';
+import {
   achievementSchema,
   createAdminUserSchema,
   hallOfFameSchema,
@@ -56,6 +60,7 @@ import {
   newsSchema,
   playerOfTheMonthSchema,
   playerSchema,
+  playerSelfUpdateSchema,
   roadmapSchema,
   settingsSchema,
   sponsorSchema,
@@ -69,6 +74,15 @@ const router = Router();
 
 // Every administrative endpoint requires valid HTTP-only session + CSRF double-submit token on mutations
 router.use(requireAuth, verifyCsrf);
+
+// Scoped self-service profile for logged-in PLAYER accounts
+router.get('/my-profile', requirePermission('self:profile'), getMyProfile);
+router.put(
+  '/my-profile',
+  requirePermission('self:profile'),
+  validateBody(playerSelfUpdateSchema),
+  updateMyProfile
+);
 
 // Overview, DB Health Status & Logs
 router.get('/overview', requirePermission('overview:read'), getOverview);

@@ -3,7 +3,7 @@ import { CheckCircle2, Loader2, Trash2, UploadCloud } from 'lucide-react';
 import { deleteCloudinaryImage, uploadMultipleImages, type ImageAsset } from '../lib/api';
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = Math.floor(2.5 * 1024 * 1024);
 
 interface MultiImageUploaderProps {
   label: string;
@@ -41,7 +41,7 @@ export const MultiImageUploader: React.FC<MultiImageUploaderProps> = ({
         return;
       }
       if (file.size > MAX_BYTES) {
-        setStatus({ kind: 'err', text: `${file.name} exceeds 5 MB limit.` });
+        setStatus({ kind: 'err', text: `${file.name} exceeds 2.5 MB limit.` });
         return;
       }
     }
@@ -101,7 +101,7 @@ export const MultiImageUploader: React.FC<MultiImageUploaderProps> = ({
       >
         <UploadCloud className="h-6 w-6 text-tidal/80" />
         <p className="mt-2 text-xs text-pewter">
-          Drag &amp; drop multiple JPG, PNG, or WEBP files (max 5 MB each, up to 10 files)
+          Drag &amp; drop multiple JPG, PNG, or WEBP files (max 2.5 MB each, up to 10 files)
         </p>
         <input
           ref={inputRef}

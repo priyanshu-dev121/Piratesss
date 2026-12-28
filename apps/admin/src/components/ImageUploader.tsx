@@ -8,7 +8,7 @@ import {
 } from '../lib/api';
 
 const ALLOWED_TYPES = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp'];
-const MAX_BYTES = 5 * 1024 * 1024;
+const MAX_BYTES = Math.floor(2.5 * 1024 * 1024);
 
 interface ImageUploaderProps {
   label: string;
@@ -45,7 +45,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
       return;
     }
     if (file.size > MAX_BYTES) {
-      setStatus({ kind: 'err', text: 'Image exceeds the 5 MB maximum size limit.' });
+      setStatus({ kind: 'err', text: 'Image exceeds the 2.5 MB maximum size limit.' });
       return;
     }
 
@@ -142,7 +142,7 @@ export const ImageUploader: React.FC<ImageUploaderProps> = ({
 
         <div className="min-w-0 flex-1 space-y-2.5">
           <p className="text-xs text-pewter">
-            Drag &amp; drop a JPG, PNG, or WEBP (max 5 MB), or paste an existing URL below.
+            Drag &amp; drop a JPG, PNG, or WEBP (max 2.5 MB), or paste an existing URL below.
           </p>
 
           <input

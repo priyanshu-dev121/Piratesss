@@ -19,7 +19,8 @@ export const uploadSingleImage = asyncHandler(async (req: Request, res: Response
     throw new AppError(400, 'Please attach an image file under the "image" field.');
   }
 
-  const category = typeof req.body?.category === 'string' ? req.body.category.trim() : 'media';
+  const rawCategory = typeof req.body?.category === 'string' ? req.body.category.trim() : 'media';
+  const category = req.admin?.role === 'PLAYER' ? 'players' : rawCategory;
   const label = typeof req.body?.label === 'string' ? req.body.label.trim() : undefined;
 
   const image = await uploadImageBuffer(req.file.buffer, category, label);
@@ -53,7 +54,8 @@ export const uploadSingleVideo = asyncHandler(async (req: Request, res: Response
     throw new AppError(400, 'Please attach a video file under the "video" field.');
   }
 
-  const category = typeof req.body?.category === 'string' ? req.body.category.trim() : 'media';
+  const rawCategory = typeof req.body?.category === 'string' ? req.body.category.trim() : 'media';
+  const category = req.admin?.role === 'PLAYER' ? 'players' : rawCategory;
   const label = typeof req.body?.label === 'string' ? req.body.label.trim() : undefined;
 
   const video = await uploadVideoBuffer(req.file.buffer, category, label);
@@ -86,7 +88,8 @@ export const uploadMultipleImages = asyncHandler(async (req: Request, res: Respo
     throw new AppError(400, 'Please attach at least one image under the "images" field.');
   }
 
-  const category = typeof req.body?.category === 'string' ? req.body.category.trim() : 'media';
+  const rawCategory = typeof req.body?.category === 'string' ? req.body.category.trim() : 'media';
+  const category = req.admin?.role === 'PLAYER' ? 'players' : rawCategory;
   const label = typeof req.body?.label === 'string' ? req.body.label.trim() : undefined;
 
   const uploaded = [];
@@ -132,7 +135,8 @@ export const replaceImage = asyncHandler(async (req: Request, res: Response) => 
     throw new AppError(400, 'Please attach the replacement image under the "image" field.');
   }
 
-  const category = typeof req.body?.category === 'string' ? req.body.category.trim() : 'media';
+  const rawCategory = typeof req.body?.category === 'string' ? req.body.category.trim() : 'media';
+  const category = req.admin?.role === 'PLAYER' ? 'players' : rawCategory;
   const label = typeof req.body?.label === 'string' ? req.body.label.trim() : undefined;
   const oldPublicId = typeof req.body?.oldPublicId === 'string' ? req.body.oldPublicId.trim() : '';
 
@@ -183,6 +187,10 @@ export const deleteImage = asyncHandler(async (req: Request, res: Response) => {
   const rawParam = req.params[0] ?? req.params.publicId ?? '';
   const decoded = decodeURIComponent(rawParam);
   const publicId = validatePublicId(decoded);
+
+  if (req.admin?.role === 'PLAYER' && !publicId.startsWith('pirates-esports/players/')) {
+    throw new AppError(403, 'Players may only manage assets under their player folder.');
+  }
 
   const refs = await findImageReferences(publicId);
   if (refs.length > 0) {

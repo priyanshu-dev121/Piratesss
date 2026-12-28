@@ -21,6 +21,7 @@ import {
   ShieldCheck,
   Shirt,
   Star,
+  User,
   UserCheck,
   Users,
   X,
@@ -33,6 +34,7 @@ const NAV_GROUPS = [
     label: 'Overview',
     items: [
       { to: '/', label: 'Command Centre', icon: LayoutDashboard, roles: ['SUPER_ADMIN', 'ADMIN', 'EDITOR', 'APPLICATION_MANAGER'] },
+      { to: '/', label: 'My Profile', icon: User, roles: ['PLAYER'] },
     ],
   },
   {
@@ -62,7 +64,7 @@ const NAV_GROUPS = [
     items: [
       { to: '/settings', label: 'Settings', icon: Settings, roles: ['SUPER_ADMIN', 'ADMIN'] },
       { to: '/logs', label: 'Activity Logs', icon: Activity, roles: ['SUPER_ADMIN', 'ADMIN'] },
-      { to: '/security', label: 'Security', icon: Lock, roles: ['SUPER_ADMIN', 'ADMIN', 'EDITOR', 'APPLICATION_MANAGER'] },
+      { to: '/security', label: 'Security', icon: Lock, roles: ['SUPER_ADMIN', 'ADMIN', 'EDITOR', 'APPLICATION_MANAGER', 'PLAYER'] },
       { to: '/users', label: 'Admin Users', icon: ShieldCheck, roles: ['SUPER_ADMIN'] },
     ],
   },

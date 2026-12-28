@@ -3,6 +3,7 @@ export const ADMIN_ROLES = [
   'ADMIN',
   'EDITOR',
   'APPLICATION_MANAGER',
+  'PLAYER',
 ] as const;
 
 export type AdminRole = (typeof ADMIN_ROLES)[number];
@@ -20,7 +21,8 @@ export type Permission =
   | 'settings:write'
   | 'users:manage'
   | 'logs:read'
-  | 'uploads:write';
+  | 'uploads:write'
+  | 'self:profile';
 
 const ROLE_PERMISSIONS: Record<AdminRole, Permission[]> = {
   SUPER_ADMIN: [
@@ -64,6 +66,10 @@ const ROLE_PERMISSIONS: Record<AdminRole, Permission[]> = {
     'applications:write',
     'messages:read',
     'messages:write',
+  ],
+  PLAYER: [
+    'self:profile',
+    'uploads:write',
   ],
 };
 
