@@ -1,6 +1,7 @@
 import React, { createContext, useContext, useEffect, useState } from 'react';
 import { fetchPublicJson } from '../services/api';
 import { extractImageUrl } from '../utils/cloudinary';
+import { extractYouTubeId } from '../utils/video';
 import { aboutContent, siteConfig, type SocialLink } from '../data/site';
 import { managementMembers as fallbackManagement, type ManagementMember } from '../data/management';
 import { players as fallbackPlayers, type Player } from '../data/players';
@@ -330,6 +331,12 @@ function mapRoadmap(raw: Record<string, unknown>, idx: number): RoadmapMilestone
 function mapMedia(raw: Record<string, unknown>, idx: number): MediaItem {
   const category = (raw.category as MediaItem['category']) || 'highlights';
   const mediaType = String(raw.mediaType ?? 'image');
+  const mediaUrl = raw.mediaUrl ? String(raw.mediaUrl).trim() : '';
+  const ytId = mediaUrl ? extractYouTubeId(mediaUrl) : null;
+  const thumb =
+    extractImageUrl(raw.thumbnail) ||
+    (mediaType === 'image' ? extractImageUrl(raw.mediaUrl) : undefined) ||
+    (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : undefined);
   return {
     id: String(raw._id || `media-${idx}`),
     title: String(raw.title ?? ''),
@@ -337,9 +344,9 @@ function mapMedia(raw: Record<string, unknown>, idx: number): MediaItem {
     categoryLabel: category.charAt(0).toUpperCase() + category.slice(1),
     format: mediaType.toUpperCase(),
     date: 'LIVE',
-    aspect: mediaType === 'video' ? 'wide' : 'square',
-    image: extractImageUrl(raw.thumbnail) || (mediaType === 'image' ? extractImageUrl(raw.mediaUrl) : undefined),
-    externalUrl: raw.mediaUrl ? String(raw.mediaUrl) : undefined,
+    aspect: 'wide',
+    image: thumb,
+    externalUrl: mediaUrl || undefined,
     caption: String(raw.description ?? ''),
   };
 }

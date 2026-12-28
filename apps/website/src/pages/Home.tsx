@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Calendar, MessageCircle, Play } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useContent } from '../context/ContentContext';
@@ -8,6 +8,8 @@ import { PlaceholderFrame } from '../components/Brand/PlaceholderFrame';
 import { SpotlightCard } from '../components/Brand/SpotlightCard';
 import { SocialIcon } from '../components/Brand/SocialIcon';
 import { ManagementProfileModal } from '../components/Management/ManagementProfileModal';
+import { InlineMediaPlayer } from '../components/Media/InlineMediaPlayer';
+import { extractYouTubeId } from '../utils/video';
 
 const bandMotion = {
   initial: { opacity: 0, y: 20 },
@@ -47,12 +49,13 @@ export const Home: React.FC = () => {
       .slice(0, 3);
   }, [management]);
   const latestAchievement = achievements[0];
-  const mediaPreview = media.slice(0, 3);
+  const mediaPreview = media.slice(0, 4);
   const featuredJersey = merch[0];
   const latestNews = news.slice(0, 3);
   const [jerseySide, setJerseySide] = useState<'front' | 'back'>('front');
   const [jerseySize, setJerseySize] = useState<string>('M');
   const [selectedStaffId, setSelectedStaffId] = useState<string | null>(null);
+  const [activeMediaId, setActiveMediaId] = useState<string | null>(null);
 
   return (
     <main className="bg-transparent">
@@ -565,7 +568,7 @@ export const Home: React.FC = () => {
 
       {/* SECTION 5: MEDIA & COMMUNITY */}
       {v.media && mediaPreview.length > 0 && (
-        <section className="border-b border-hairline bg-transparent py-12 sm:py-20 lg:py-24">
+        <section id="media-preview" className="border-b border-hairline bg-transparent py-12 sm:py-20 lg:py-24">
           <motion.div {...bandMotion} className="editorial-container">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-10 sm:gap-4">
               <div>
@@ -580,34 +583,105 @@ export const Home: React.FC = () => {
               </Link>
             </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:gap-5 md:grid-cols-3">
+            <AnimatePresence>
+              {activeMediaId && (
+                <InlineMediaPlayer
+                  items={mediaPreview}
+                  activeId={activeMediaId}
+                  onSelect={(item) => setActiveMediaId(item.id)}
+                  onClose={() => setActiveMediaId(null)}
+                />
+              )}
+            </AnimatePresence>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
               {mediaPreview.map((item) => {
-                const isVideo = item.category === 'highlights' || item.category === 'youtube';
+                const isVideo =
+                  item.format === 'VIDEO' ||
+                  item.category === 'highlights' ||
+                  item.category === 'youtube' ||
+                  Boolean(item.externalUrl && extractYouTubeId(item.externalUrl));
+                const isPlaying = activeMediaId === item.id;
                 return (
-                  <SpotlightCard key={item.id} className="group">
-                    <Link to="/media" className="block">
-                      <div className="relative">
+                  <div
+                    key={item.id}
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setActiveMediaId(isPlaying ? null : item.id)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setActiveMediaId(isPlaying ? null : item.id);
+                      }
+                    }}
+                    aria-label={isVideo ? `Play ${item.title}` : `View ${item.title}`}
+                    className="cursor-pointer text-left focus:outline-none"
+                  >
+                    <SpotlightCard
+                      className={`hud-corners group flex h-full flex-col transition-all duration-500 hover:-translate-y-1 hover:shadow-[0_20px_50px_-22px_rgba(200,169,120,0.28)] ${
+                        isPlaying
+                          ? 'border-brass/75 bg-[#0E1627] shadow-[0_0_32px_-12px_rgba(200,169,120,0.45)]'
+                          : ''
+                      }`}
+                    >
+                      <div className="relative overflow-hidden">
                         <PlaceholderFrame
                           src={item.image}
                           alt={item.title}
-                          aspectClass="aspect-[16/10]"
+                          aspectClass="aspect-video"
                           slotLabel={item.format}
                           variant="landscape"
+                          preset="gallery"
                         />
-                        <span className="absolute right-3 top-3 inline-flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-obsidian/85 text-mist backdrop-blur-sm transition-colors group-hover:border-brass group-hover:text-brass">
-                          {isVideo ? <Play className="h-3.5 w-3.5" /> : <ArrowUpRight className="h-3.5 w-3.5" />}
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-0 bg-gradient-to-t from-obsidian/80 via-obsidian/15 to-transparent"
+                        />
+                        <div
+                          aria-hidden="true"
+                          className="pointer-events-none absolute inset-y-0 -left-full w-2/3 -skew-x-12 bg-gradient-to-r from-transparent via-white/[0.14] to-transparent opacity-0 transition-all duration-700 ease-out group-hover:translate-x-[260%] group-hover:opacity-100"
+                        />
+                        {isPlaying ? (
+                          <span className="absolute left-3 top-3 inline-flex items-center gap-1.5 rounded-full border border-brass/70 bg-obsidian/90 px-2.5 py-1 font-mono text-[9px] uppercase tracking-[0.18em] text-brass backdrop-blur-md">
+                            <span className="h-1.5 w-1.5 animate-ping rounded-full bg-brass" />
+                            <span>Playing</span>
+                          </span>
+                        ) : (
+                          isVideo && (
+                            <span className="absolute left-3 top-3 rounded-full border border-white/15 bg-obsidian/80 px-2.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.18em] text-sea backdrop-blur-md">
+                              POV · YT
+                            </span>
+                          )
+                        )}
+                        <span
+                          className={`absolute right-3 top-3 inline-flex h-9 w-9 items-center justify-center rounded-full border backdrop-blur-md transition-all duration-300 ${
+                            isPlaying
+                              ? 'border-brass bg-brass text-obsidian'
+                              : 'border-white/20 bg-obsidian/85 text-mist group-hover:scale-110 group-hover:border-brass group-hover:text-brass'
+                          }`}
+                        >
+                          {isVideo ? (
+                            <Play className="ml-0.5 h-3.5 w-3.5 fill-current" />
+                          ) : (
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          )}
                         </span>
                       </div>
-                      <div className="relative z-10 p-4 sm:p-5">
-                        <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-tidal sm:text-[10px] sm:tracking-[0.18em]">
-                          {item.categoryLabel}
+                      <div className="relative z-10 flex flex-1 flex-col justify-between p-4">
+                        <div>
+                          <span className="font-mono text-[9.5px] uppercase tracking-[0.16em] text-tidal sm:text-[10px] sm:tracking-[0.18em]">
+                            {item.categoryLabel}
+                          </span>
+                          <h3 className="mt-1 line-clamp-2 font-display text-sm font-medium leading-snug text-mist transition-colors group-hover:text-brass sm:text-base">
+                            {item.title}
+                          </h3>
+                        </div>
+                        <span className="mt-3 inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-pewter transition-colors group-hover:text-brass">
+                          {isPlaying ? 'Playing Above' : isVideo ? 'Watch Inline →' : 'Inspect →'}
                         </span>
-                        <h3 className="mt-1 font-display text-base font-medium text-mist group-hover:text-brass sm:mt-1.5 sm:text-lg">
-                          {item.title}
-                        </h3>
                       </div>
-                    </Link>
-                  </SpotlightCard>
+                    </SpotlightCard>
+                  </div>
                 );
               })}
             </div>
