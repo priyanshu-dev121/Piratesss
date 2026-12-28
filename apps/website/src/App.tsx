@@ -14,6 +14,7 @@ import {
   AchievementsPage,
   CompetitiveLandingPage,
   ContactPage,
+  GirlsRosterPage,
   HallOfFamePage,
   JoinPage,
   ManagementPage,
@@ -43,6 +44,7 @@ const AnimatedRoutes: React.FC = () => {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/team" element={<TeamLandingPage />} />
           <Route path="/roster" element={<RosterPage />} />
+          <Route path="/girls-roster" element={<GirlsRosterPage />} />
           <Route path="/management" element={<ManagementPage />} />
           <Route path="/hall-of-fame" element={<HallOfFamePage />} />
           <Route path="/player-of-the-month" element={<PotmPage />} />

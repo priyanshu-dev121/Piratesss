@@ -100,6 +100,21 @@ const ProtectedRoutes: React.FC = () => {
                 { key: 'profileImage', label: 'Photo', render: (it) => renderThumb(it.profileImage, String(it.ign || '')) },
                 { key: 'ign', label: 'IGN' },
                 { key: 'realName', label: 'Name' },
+                {
+                  key: 'division',
+                  label: 'Lineup',
+                  render: (it) => (
+                    <span
+                      className={`inline-flex rounded-full border px-2.5 py-0.5 font-mono text-[10px] uppercase tracking-[0.16em] ${
+                        it.division === 'girls'
+                          ? 'border-brass/45 bg-brass/10 text-brass'
+                          : 'border-sea/40 bg-sea/10 text-sea'
+                      }`}
+                    >
+                      {it.division === 'girls' ? 'Girls' : 'Boys'}
+                    </span>
+                  ),
+                },
                 { key: 'role', label: 'Role' },
                 { key: 'jerseyNumber', label: 'Jersey' },
                 { key: 'rosterType', label: 'Roster' },
@@ -108,6 +123,16 @@ const ProtectedRoutes: React.FC = () => {
               fields={[
                 { key: 'ign', label: 'IGN', type: 'text', required: true },
                 { key: 'realName', label: 'Real Name', type: 'text', required: true },
+                {
+                  key: 'division',
+                  label: 'Lineup / Division',
+                  type: 'select',
+                  defaultValue: 'boys',
+                  options: [
+                    { value: 'boys', label: 'Boys Lineup' },
+                    { value: 'girls', label: 'Girls Lineup' },
+                  ],
+                },
                 {
                   key: 'role',
                   label: 'Role',

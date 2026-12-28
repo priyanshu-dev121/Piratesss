@@ -6,6 +6,7 @@ interface SectionVisibility {
   about: boolean;
   management: boolean;
   players: boolean;
+  girlsRoster?: boolean;
   achievements: boolean;
   hallOfFame: boolean;
   playerOfTheMonth: boolean;
@@ -39,7 +40,8 @@ interface SettingsState {
 const VISIBILITY_ITEMS: { key: keyof SectionVisibility; label: string }[] = [
   { key: 'about', label: 'About' },
   { key: 'management', label: 'Management' },
-  { key: 'players', label: 'Players' },
+  { key: 'players', label: 'Players (Boys)' },
+  { key: 'girlsRoster', label: 'Girls Lineup' },
   { key: 'achievements', label: 'Achievements' },
   { key: 'hallOfFame', label: 'Hall of Fame' },
   { key: 'playerOfTheMonth', label: 'Player of the Month' },
@@ -137,7 +139,8 @@ export const SettingsPage: React.FC = () => {
         </div>
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {VISIBILITY_ITEMS.map(({ key, label }) => {
-            const checked = settings.sectionVisibility?.[key] ?? true;
+            const checked =
+              settings.sectionVisibility?.[key] ?? (key === 'girlsRoster' ? false : true);
             return (
               <label
                 key={key}

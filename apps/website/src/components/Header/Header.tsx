@@ -62,6 +62,7 @@ export const Header: React.FC = () => {
 
   const teamItems: DropdownLink[] = [
     { label: 'Active Roster', to: '/roster', description: 'Competitive players & substitutes', visible: v.players },
+    { label: 'Girls Lineup', to: '/girls-roster', description: 'Competitive Free Fire girls squad', visible: v.girlsRoster },
     { label: 'Management', to: '/management', description: 'Leadership & coaching staff', visible: v.management },
     { label: 'Hall of Fame', to: '/hall-of-fame', description: 'Honoured organisation legends', visible: v.hallOfFame },
     { label: 'Player of the Month', to: '/player-of-the-month', description: 'Monthly standout recognition', visible: v.playerOfTheMonth },
@@ -76,7 +77,7 @@ export const Header: React.FC = () => {
   const isActive = (path: string) =>
     path === '/' ? location.pathname === '/' : location.pathname.startsWith(path);
 
-  const isTeamActive = ['/team', '/roster', '/management', '/hall-of-fame', '/player-of-the-month', '/players'].some(
+  const isTeamActive = ['/team', '/roster', '/girls-roster', '/management', '/hall-of-fame', '/player-of-the-month', '/players'].some(
     (p) => location.pathname.startsWith(p)
   );
   const isCompActive = ['/competitive', '/achievements', '/tournament-history', '/roadmap'].some(

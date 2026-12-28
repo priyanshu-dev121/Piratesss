@@ -12,6 +12,7 @@ export interface ISectionVisibility {
   about: boolean;
   management: boolean;
   players: boolean;
+  girlsRoster: boolean;
   achievements: boolean;
   hallOfFame: boolean;
   playerOfTheMonth: boolean;
@@ -50,6 +51,7 @@ const defaultVisibility: ISectionVisibility = {
   about: true,
   management: true,
   players: true,
+  girlsRoster: false,
   achievements: true,
   hallOfFame: true,
   playerOfTheMonth: true,
@@ -135,6 +137,7 @@ const settingsSchema = new Schema<IWebsiteSettings>(
           about: { type: Boolean, default: true },
           management: { type: Boolean, default: true },
           players: { type: Boolean, default: true },
+          girlsRoster: { type: Boolean, default: false },
           achievements: { type: Boolean, default: true },
           hallOfFame: { type: Boolean, default: true },
           playerOfTheMonth: { type: Boolean, default: true },

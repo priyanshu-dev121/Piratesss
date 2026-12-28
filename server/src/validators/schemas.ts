@@ -67,6 +67,7 @@ export const playerSchema = z.object({
   slug: z.string().trim().max(100).optional(),
   ign: z.string().trim().min(1).max(60),
   realName: z.string().trim().min(1).max(100),
+  division: z.enum(['boys', 'girls']).optional().default('boys'),
   profileImage: imageAssetInputSchema,
   galleryImages: imageAssetArraySchema,
   gameplayVideos: z
@@ -291,6 +292,7 @@ export const settingsSchema = z.object({
       about: z.boolean().optional(),
       management: z.boolean().optional(),
       players: z.boolean().optional(),
+      girlsRoster: z.boolean().optional(),
       achievements: z.boolean().optional(),
       hallOfFame: z.boolean().optional(),
       playerOfTheMonth: z.boolean().optional(),

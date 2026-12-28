@@ -1,12 +1,14 @@
 import type { SocialLink } from './site';
 
 export type RosterStatus = 'active' | 'substitute' | 'former';
+export type PlayerDivision = 'boys' | 'girls';
 
 export interface Player {
   id: string;
   slot: string;
   ign: string;
   realName: string;
+  division?: PlayerDivision;
   role: string;
   jerseyNumber: string;
   status: RosterStatus;

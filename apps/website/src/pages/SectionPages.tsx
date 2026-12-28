@@ -30,6 +30,7 @@ export const TeamLandingPage: React.FC = () => {
   const v = settings.sectionVisibility;
   const links = [
     { label: 'Active Roster', to: '/roster', desc: 'Starters, substitutes, and former players.', show: v.players },
+    { label: 'Girls Lineup', to: '/girls-roster', desc: 'Competitive Free Fire girls squad.', show: v.girlsRoster },
     { label: 'Management', to: '/management', desc: 'Executive leadership, coaching, and creative staff.', show: v.management },
     { label: 'Hall of Fame', to: '/hall-of-fame', desc: 'Selected former players and key contributors.', show: v.hallOfFame },
     { label: 'Player of the Month', to: '/player-of-the-month', desc: 'Current monthly honouree and archive.', show: v.playerOfTheMonth },
@@ -126,6 +127,43 @@ export const RosterPage: React.FC = () => {
         breadcrumbs={[{ label: 'Team', to: '/team' }, { label: 'Active Roster' }]}
       />
       <Roster />
+    </main>
+  );
+};
+
+export const GirlsRosterPage: React.FC = () => {
+  useScrollTop();
+  const { settings } = useContent();
+  if (!settings.sectionVisibility.girlsRoster) {
+    return (
+      <main className="min-h-screen bg-obsidian pt-[72px]">
+        <PageHeader
+          eyebrow="Team · Girls Lineup"
+          title="Girls Lineup"
+          description="This lineup is currently hidden from public view."
+          breadcrumbs={[{ label: 'Team', to: '/team' }, { label: 'Girls Lineup' }]}
+        />
+        <div className="editorial-container py-20">
+          <EmptyState
+            eyebrow="Coming Soon"
+            title="Girls lineup is not live yet."
+            description="Check back soon for official Pirates Esports announcements."
+            actionLabel="View Boys Roster"
+            actionTo="/roster"
+          />
+        </div>
+      </main>
+    );
+  }
+  return (
+    <main className="pt-[72px]">
+      <PageHeader
+        eyebrow="Team · Girls Lineup"
+        title="Girls Lineup"
+        description="Pirates Esports competitive Free Fire girls roster."
+        breadcrumbs={[{ label: 'Team', to: '/team' }, { label: 'Girls Lineup' }]}
+      />
+      <Roster defaultDivision="girls" />
     </main>
   );
 };

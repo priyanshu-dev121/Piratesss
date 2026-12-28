@@ -2,7 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import { type RosterStatus } from '../../data/players';
+import { type PlayerDivision, type RosterStatus } from '../../data/players';
 import { useContent } from '../../context/ContentContext';
 import { SectionHeading } from '../Brand/SectionHeading';
 import { PlaceholderFrame } from '../Brand/PlaceholderFrame';
@@ -21,20 +21,32 @@ const tabs: { id: FilterValue; label: string }[] = [
 
 const ROLE_FILTERS = ['All Roles', 'IGL', 'Rusher', 'Support', 'Sniper', 'Substitute'] as const;
 
-export const Roster: React.FC = () => {
+type DivisionFilter = 'all' | PlayerDivision;
+
+export const Roster: React.FC<{ defaultDivision?: DivisionFilter }> = ({
+  defaultDivision = 'boys',
+}) => {
   const { players, management, settings, isLoading } = useContent();
+  const girlsEnabled = settings.sectionVisibility.girlsRoster;
+  const [divisionFilter, setDivisionFilter] = useState<DivisionFilter>(
+    defaultDivision === 'girls' && !girlsEnabled ? 'boys' : defaultDivision
+  );
   const [filter, setFilter] = useState<FilterValue>('active');
   const [roleFilter, setRoleFilter] = useState<string>('All Roles');
 
+  const activeDivision: DivisionFilter = girlsEnabled ? divisionFilter : 'boys';
+
   const visiblePlayers = useMemo(() => {
     return players.filter((player) => {
+      const div = player.division ?? 'boys';
+      if (activeDivision !== 'all' && div !== activeDivision) return false;
       if (filter !== 'all' && player.status !== filter) return false;
       if (roleFilter !== 'All Roles') {
         return player.role.toLowerCase().includes(roleFilter.toLowerCase());
       }
       return true;
     });
-  }, [filter, players, roleFilter]);
+  }, [activeDivision, filter, players, roleFilter]);
 
   const teamStaff = useMemo(() => {
     const rank = (d: string) => {
@@ -57,10 +69,38 @@ export const Roster: React.FC = () => {
     >
       <div className="editorial-container">
         <SectionHeading
-          eyebrow="03 / PLAYER ROSTER"
-          title="MEET THE CREW."
+          eyebrow={activeDivision === 'girls' ? '03 / GIRLS LINEUP' : '03 / PLAYER ROSTER'}
+          title={activeDivision === 'girls' ? 'GIRLS CREW.' : 'MEET THE CREW.'}
           description="Competitive Free Fire roster slots organised across active starters, substitutes, and former alumni. Select any profile to open full player details."
         />
+
+        {girlsEnabled && (
+          <div className="mb-6 flex flex-wrap gap-2">
+            {(
+              [
+                { id: 'boys', label: 'Boys Lineup' },
+                { id: 'girls', label: 'Girls Lineup' },
+                { id: 'all', label: 'All Lineups' },
+              ] as const
+            ).map((d) => {
+              const active = divisionFilter === d.id;
+              return (
+                <button
+                  key={d.id}
+                  type="button"
+                  onClick={() => setDivisionFilter(d.id)}
+                  className={`rounded-full border px-4 py-1.5 font-mono text-[10.5px] uppercase tracking-[0.18em] transition-colors ${
+                    active
+                      ? 'border-brass bg-brass/15 text-brass'
+                      : 'border-hairline text-pewter hover:border-white/25 hover:text-mist'
+                  }`}
+                >
+                  {d.label}
+                </button>
+              );
+            })}
+          </div>
+        )}
 
         {/* Animated Filter Tabs */}
         <div className="mb-12 flex flex-wrap items-center justify-between gap-6">

@@ -20,6 +20,7 @@ export interface SectionVisibility {
   about: boolean;
   management: boolean;
   players: boolean;
+  girlsRoster: boolean;
   achievements: boolean;
   hallOfFame: boolean;
   playerOfTheMonth: boolean;
@@ -110,6 +111,7 @@ const defaultVisibility: SectionVisibility = {
   about: true,
   management: true,
   players: true,
+  girlsRoster: false,
   achievements: true,
   hallOfFame: true,
   playerOfTheMonth: true,
@@ -204,6 +206,7 @@ function mapPlayer(raw: Record<string, unknown>, idx: number): Player {
     slot: `ROSTER · ${String(idx + 1).padStart(2, '0')}`,
     ign: String(raw.ign ?? ''),
     realName: String(raw.realName ?? 'Name Pending'),
+    division: raw.division === 'girls' ? 'girls' : 'boys',
     role: String(raw.role ?? 'Rusher'),
     jerseyNumber: String(raw.jerseyNumber ?? '—'),
     status: rosterType,

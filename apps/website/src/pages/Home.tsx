@@ -26,7 +26,12 @@ export const Home: React.FC = () => {
   const v = settings.sectionVisibility;
   const nextTournament = upcomingTournaments[0];
 
-  const featuredPlayers = players.filter((p) => p.status === 'active').slice(0, 4);
+  const featuredPlayers = players
+    .filter((p) => p.status === 'active' && (p.division ?? 'boys') !== 'girls')
+    .slice(0, 4);
+  const girlsFeaturedPlayers = players
+    .filter((p) => p.status === 'active' && p.division === 'girls')
+    .slice(0, 4);
   const commandStaff = React.useMemo(() => {
     const rank = (d: string) => {
       const lower = d.toLowerCase();
@@ -271,6 +276,77 @@ export const Home: React.FC = () => {
                   ))}
                 </div>
               </>
+            )}
+
+            {/* Girls Lineup Showcase (controlled by Admin Settings -> Girls Lineup) */}
+            {v.girlsRoster && girlsFeaturedPlayers.length > 0 && (
+              <div className={v.players && featuredPlayers.length > 0 ? 'mt-16 border-t border-hairline pt-12' : ''}>
+                <div className="mb-8 flex flex-wrap items-end justify-between gap-4">
+                  <div>
+                    <span className="meta-label text-brass">Girls Division</span>
+                    <h3 className="mt-1.5 font-display text-2xl font-medium text-mist sm:text-3xl">
+                      Girls <span className="steel-brass-text">Lineup</span>
+                    </h3>
+                  </div>
+                  <Link to="/girls-roster" className="btn-secondary text-xs">
+                    <span>View Girls Lineup</span>
+                    <ArrowRight className="h-3.5 w-3.5" />
+                  </Link>
+                </div>
+
+                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                  {girlsFeaturedPlayers.map((player) => (
+                    <SpotlightCard key={player.id} className="hud-corners group bg-slatebase/75">
+                      <Link to={`/players/${player.id}`} className="block">
+                        <div className="relative">
+                          <PlaceholderFrame
+                            src={player.image}
+                            alt={player.ign}
+                            aspectClass="aspect-[4/5]"
+                            slotLabel={player.slot}
+                            variant="portrait"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-obsidian/85 via-obsidian/20 to-transparent"
+                          />
+                          <span className="absolute right-3 top-3 rounded-lg border border-brass/35 bg-obsidian/85 px-2.5 py-1 font-mono text-xs text-brass backdrop-blur-sm">
+                            #{player.jerseyNumber}
+                          </span>
+                          <span className="role-badge-brass absolute bottom-3 left-3">
+                            {player.role}
+                          </span>
+                        </div>
+                      </Link>
+                      <div className="relative z-10 flex items-end justify-between gap-2 p-4">
+                        <div>
+                          <Link to={`/players/${player.id}`}>
+                            <h4 className="font-display text-lg font-medium text-mist transition-colors group-hover:text-brass">
+                              {player.ign}
+                            </h4>
+                          </Link>
+                          <p className="text-xs text-pewter">{player.realName}</p>
+                        </div>
+                        <div className="flex items-center gap-2">
+                          {player.socials.slice(0, 2).map((s) => (
+                            <a
+                              key={s.label}
+                              href={s.url}
+                              target={s.url.startsWith('http') ? '_blank' : undefined}
+                              rel={s.url.startsWith('http') ? 'noreferrer' : undefined}
+                              onClick={(e) => e.stopPropagation()}
+                              aria-label={`${player.ign} ${s.label}`}
+                              className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-hairline bg-obsidian/75 text-mist/90 transition-all duration-200 hover:-translate-y-0.5 hover:border-brass/65 hover:bg-brass/15 hover:text-brass"
+                            >
+                              <SocialIcon platform={s.platform} className="h-5 w-5" />
+                            </a>
+                          ))}
+                        </div>
+                      </div>
+                    </SpotlightCard>
+                  ))}
+                </div>
+              </div>
             )}
 
             {/* Command Staff Trio: Director · Head Coach · Manager */}

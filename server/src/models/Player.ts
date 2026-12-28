@@ -9,12 +9,14 @@ import {
 } from './shared.js';
 
 export type RosterType = 'active' | 'substitute' | 'former';
+export type PlayerDivision = 'boys' | 'girls';
 export type PlayerRole = 'IGL' | 'Rusher' | 'Support' | 'Sniper' | 'Substitute';
 
 export interface IPlayer extends Document {
   slug: string;
   ign: string;
   realName: string;
+  division: PlayerDivision;
   profileImage: IImageAsset;
   galleryImages: IImageAsset[];
   gameplayVideos: string[];
@@ -39,6 +41,12 @@ const playerSchema = new Schema<IPlayer>(
     slug: { type: String, required: true, unique: true, lowercase: true, trim: true, index: true },
     ign: { type: String, required: true, trim: true, maxlength: 60 },
     realName: { type: String, required: true, trim: true, maxlength: 100 },
+    division: {
+      type: String,
+      enum: ['boys', 'girls'],
+      default: 'boys',
+      index: true,
+    },
     profileImage: { type: imageAssetSchema, default: () => ({ secure_url: '', public_id: '' }) },
     galleryImages: { type: [imageAssetSchema], default: [] },
     gameplayVideos: { type: [String], default: [] },

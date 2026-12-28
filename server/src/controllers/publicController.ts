@@ -32,7 +32,19 @@ export const getPublicSettings = asyncHandler(async (_req: Request, res: Respons
 
 export const getPublicPlayers = asyncHandler(async (req: Request, res: Response) => {
   const { page, limit, skip } = getPagination(req.query);
+  const settings = await WebsiteSettings.findOne({ key: 'default' })
+    .select('sectionVisibility.girlsRoster')
+    .lean();
+  const girlsEnabled = Boolean(settings?.sectionVisibility?.girlsRoster);
+
   const filter: Record<string, unknown> = { status: 'active', ...publicVisibilityFilter() };
+  const divisionParam = typeof req.query.division === 'string' ? req.query.division : undefined;
+  if (!girlsEnabled) {
+    filter.division = { $ne: 'girls' };
+  } else if (divisionParam && ['boys', 'girls'].includes(divisionParam)) {
+    filter.division = divisionParam === 'boys' ? { $ne: 'girls' } : 'girls';
+  }
+
   const rosterType = typeof req.query.rosterType === 'string' ? req.query.rosterType : req.query.status;
   if (typeof rosterType === 'string' && ['active', 'substitute', 'former'].includes(rosterType)) {
     filter.rosterType = rosterType;
@@ -56,6 +68,14 @@ export const getPublicPlayerBySlug = asyncHandler(async (req: Request, res: Resp
     ...publicVisibilityFilter(),
   }).lean();
   if (!player) throw new AppError(404, 'Player not found.');
+  if (player.division === 'girls') {
+    const settings = await WebsiteSettings.findOne({ key: 'default' })
+      .select('sectionVisibility.girlsRoster')
+      .lean();
+    if (!settings?.sectionVisibility?.girlsRoster) {
+      throw new AppError(404, 'Player not found.');
+    }
+  }
   res.json({ item: player });
 });
 
