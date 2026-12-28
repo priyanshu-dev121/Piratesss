@@ -160,9 +160,9 @@ export const Hero: React.FC = () => {
               className="relative aspect-[4/5] w-full overflow-hidden"
               style={{
                 WebkitMaskImage:
-                  'radial-gradient(ellipse 84% 88% at 52% 44%, #000 56%, rgba(0,0,0,0.72) 74%, transparent 98%)',
+                  'radial-gradient(ellipse 88% 92% at 50% 46%, #000 62%, rgba(0,0,0,0.75) 80%, transparent 99%)',
                 maskImage:
-                  'radial-gradient(ellipse 84% 88% at 52% 44%, #000 56%, rgba(0,0,0,0.72) 74%, transparent 98%)',
+                  'radial-gradient(ellipse 88% 92% at 50% 46%, #000 62%, rgba(0,0,0,0.75) 80%, transparent 99%)',
               }}
             >
               <img
