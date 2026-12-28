@@ -82,7 +82,7 @@ const settingsSchema = new Schema<IWebsiteSettings>(
     socialLinks: {
       type: [socialLinkSchema],
       default: [
-        { label: 'Instagram', platform: 'instagram', url: '#instagram-placeholder' },
+        { label: 'Instagram', platform: 'instagram', url: 'https://www.instagram.com/pirates.264?gwpx=ZDNlZDc0MzIxNw==' },
         { label: 'YouTube', platform: 'youtube', url: '#youtube-placeholder' },
         { label: 'X / Twitter', platform: 'x', url: '#x-placeholder' },
         { label: 'Discord', platform: 'discord', url: '#discord-placeholder' },

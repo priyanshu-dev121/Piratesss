@@ -20,7 +20,7 @@ export const siteConfig = {
   /** Replace with your real form backend endpoint (e.g. Formspree, custom API) when ready */
   recruitmentEndpoint: '',
   socials: [
-    { label: 'Instagram', platform: 'instagram', url: '#instagram-placeholder' },
+    { label: 'Instagram', platform: 'instagram', url: 'https://www.instagram.com/pirates.264?gwpx=ZDNlZDc0MzIxNw==' },
     { label: 'YouTube', platform: 'youtube', url: '#youtube-placeholder' },
     { label: 'X / Twitter', platform: 'x', url: '#x-placeholder' },
     { label: 'Discord', platform: 'discord', url: '#discord-placeholder' },
