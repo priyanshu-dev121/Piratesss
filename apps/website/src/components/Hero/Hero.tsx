@@ -210,6 +210,8 @@ export const Hero: React.FC = () => {
                 <img
                   src={heroArtSrc}
                   alt="Pirates Esports competitive team roster"
+                  loading="eager"
+                  fetchPriority="high"
                   decoding="async"
                   onError={() => setImgFailed(true)}
                   className="h-full w-full object-cover object-top transition-all duration-700 ease-out group-hover/heroart:scale-[1.045] group-hover/heroart:brightness-[1.07] group-hover/heroart:contrast-[1.03]"

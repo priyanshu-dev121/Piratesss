@@ -212,7 +212,7 @@ export const Footer: React.FC = () => {
               onClick={(e) => e.stopPropagation()}
               role="dialog"
               aria-modal="true"
-              className="w-full max-w-xl rounded-xl border border-white/10 bg-slatebase p-5 sm:p-10"
+              className="max-h-[88vh] w-full max-w-xl overflow-y-auto rounded-xl border border-white/10 bg-slatebase p-5 sm:p-10"
             >
               <div className="flex items-start justify-between gap-4">
                 <div>

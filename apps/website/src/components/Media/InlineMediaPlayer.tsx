@@ -29,7 +29,7 @@ export const InlineMediaPlayer: React.FC<InlineMediaPlayerProps> = ({
 
   useEffect(() => {
     if (!activeItem || !stageRef.current) return;
-    const top = stageRef.current.getBoundingClientRect().top + window.scrollY - 96;
+    const top = stageRef.current.getBoundingClientRect().top + window.scrollY - 84;
     window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
   }, [activeId, activeItem]);
 

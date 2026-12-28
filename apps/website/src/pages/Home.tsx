@@ -87,7 +87,7 @@ export const Home: React.FC = () => {
 
       {/* SECTION 2: ORGANISATION INTRODUCTION */}
       {v.about && (
-        <section className="relative border-b border-hairline bg-slatebase/45 py-12 backdrop-blur-[2px] sm:py-20 lg:py-24">
+        <section className="relative border-b border-hairline bg-slatebase/65 py-12 sm:py-20 lg:py-24 lg:backdrop-blur-[2px]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-sea/40 to-transparent"
@@ -463,7 +463,7 @@ export const Home: React.FC = () => {
 
       {/* SECTION 4: COMPETITIVE HIGHLIGHTS */}
       {v.achievements && (
-        <section className="border-b border-hairline bg-slatebase/45 py-12 backdrop-blur-[2px] sm:py-20 lg:py-24">
+        <section className="border-b border-hairline bg-slatebase/65 py-12 sm:py-20 lg:py-24 lg:backdrop-blur-[2px]">
           <motion.div {...bandMotion} className="editorial-container">
             <div className="mb-6 flex flex-wrap items-end justify-between gap-3 sm:mb-10 sm:gap-4">
               <div>
@@ -691,7 +691,7 @@ export const Home: React.FC = () => {
 
       {/* SECTION 6: MERCHANDISE DROP SHOWCASE */}
       {v.jerseys && featuredJersey && (
-        <section className="relative border-b border-hairline bg-slatebase/45 py-12 backdrop-blur-[2px] sm:py-20 lg:py-24">
+        <section className="relative border-b border-hairline bg-slatebase/65 py-12 sm:py-20 lg:py-24 lg:backdrop-blur-[2px]">
           <div
             aria-hidden="true"
             className="pointer-events-none absolute inset-0"
@@ -915,7 +915,7 @@ export const Home: React.FC = () => {
 
       {/* SECTION 8: RECRUITMENT CTA */}
       {v.recruitment && (
-        <section className="relative bg-slatebase/45 py-12 backdrop-blur-[2px] sm:py-20 lg:py-24">
+        <section className="relative bg-slatebase/65 py-12 sm:py-20 lg:py-24 lg:backdrop-blur-[2px]">
           <motion.div {...bandMotion} className="editorial-container">
             <div className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl border border-brass/25 bg-gradient-to-br from-[#0B1218] via-[#080A0D] to-[#15110B] px-5 py-8 sm:gap-8 sm:px-12 sm:py-14 lg:flex-row lg:items-center">
               <div
