@@ -4,6 +4,7 @@ import {
   deleteCloudinaryAsset,
   destroyCloudinaryAsset,
   uploadImageBuffer,
+  uploadVideoBuffer,
   validatePublicId,
 } from '../services/cloudinaryUpload.js';
 import { findImageReferences } from '../services/imageRefChecker.js';
@@ -39,6 +40,38 @@ export const uploadSingleImage = asyncHandler(async (req: Request, res: Response
       height: image.height,
       format: image.format,
       bytes: image.bytes,
+    },
+  });
+});
+
+/**
+ * POST /api/admin/uploads/video
+ * Multipart fields: `video` (MP4/WEBM/MOV file up to 50 MB), `category`, optional `label`
+ */
+export const uploadSingleVideo = asyncHandler(async (req: Request, res: Response) => {
+  if (!req.file) {
+    throw new AppError(400, 'Please attach a video file under the "video" field.');
+  }
+
+  const category = typeof req.body?.category === 'string' ? req.body.category.trim() : 'media';
+  const label = typeof req.body?.label === 'string' ? req.body.label.trim() : undefined;
+
+  const video = await uploadVideoBuffer(req.file.buffer, category, label);
+
+  await logActivity({
+    req,
+    action: 'UPLOAD',
+    resourceType: 'CloudinaryVideo',
+    resourceId: video.public_id,
+    summary: `Uploaded gameplay video to ${category}`,
+  });
+
+  res.status(201).json({
+    video: {
+      secure_url: video.secure_url,
+      public_id: video.public_id,
+      format: video.format,
+      bytes: video.bytes,
     },
   });
 });

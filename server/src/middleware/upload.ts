@@ -11,6 +11,13 @@ export const ALLOWED_IMAGE_MIME_TYPES = new Set([
 export const MAX_IMAGE_FILE_SIZE_BYTES = 5 * 1024 * 1024; // 5 MB per image
 export const MAX_MULTI_UPLOAD_COUNT = 10;
 
+export const ALLOWED_VIDEO_MIME_TYPES = new Set([
+  'video/mp4',
+  'video/webm',
+  'video/quicktime',
+]);
+export const MAX_VIDEO_FILE_SIZE_BYTES = 50 * 1024 * 1024; // 50 MB per video
+
 export const imageUpload = multer({
   storage: multer.memoryStorage(),
   limits: {
@@ -20,6 +27,21 @@ export const imageUpload = multer({
   fileFilter(_req, file, cb) {
     if (!ALLOWED_IMAGE_MIME_TYPES.has(file.mimetype.toLowerCase())) {
       cb(new AppError(400, 'Only JPG, JPEG, PNG, and WEBP image files are permitted.'));
+      return;
+    }
+    cb(null, true);
+  },
+});
+
+export const videoUpload = multer({
+  storage: multer.memoryStorage(),
+  limits: {
+    fileSize: MAX_VIDEO_FILE_SIZE_BYTES,
+    files: 1,
+  },
+  fileFilter(_req, file, cb) {
+    if (!ALLOWED_VIDEO_MIME_TYPES.has(file.mimetype.toLowerCase())) {
+      cb(new AppError(400, 'Only MP4, WEBM, and MOV video files are permitted.'));
       return;
     }
     cb(null, true);

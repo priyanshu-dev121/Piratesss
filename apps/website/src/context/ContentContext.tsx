@@ -207,7 +207,14 @@ function mapPlayer(raw: Record<string, unknown>, idx: number): Player {
     role: String(raw.role ?? 'Rusher'),
     jerseyNumber: String(raw.jerseyNumber ?? '—'),
     status: rosterType,
-    tenure: rosterType === 'former' ? 'Former Player' : rosterType === 'substitute' ? 'Substitute Roster' : 'Active Roster',
+    tenure:
+      typeof raw.tenure === 'string' && raw.tenure.trim()
+        ? raw.tenure.trim()
+        : rosterType === 'former'
+          ? 'Former Player'
+          : rosterType === 'substitute'
+            ? 'Substitute Roster'
+            : 'Active Roster',
     image: extractImageUrl(raw.profileImage),
     galleryImages: Array.isArray(raw.galleryImages)
       ? (raw.galleryImages as unknown[])
@@ -218,7 +225,9 @@ function mapPlayer(raw: Record<string, unknown>, idx: number): Player {
       ? (raw.gameplayVideos as unknown[]).map((v) => String(v || '').trim()).filter(Boolean)
       : [],
     bio: String(raw.biography ?? ''),
-    notes: [],
+    notes: Array.isArray(raw.profileNotes)
+      ? (raw.profileNotes as unknown[]).map((n) => String(n || '').trim()).filter(Boolean)
+      : [],
     socials: Array.isArray(raw.socialLinks) ? (raw.socialLinks as SocialLink[]) : [],
   };
 }

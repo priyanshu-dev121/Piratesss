@@ -3,7 +3,7 @@ import type { AnyZodObject } from 'zod';
 import { requireAuth, requirePermission, requireRole } from '../middleware/auth.js';
 import { verifyCsrf } from '../middleware/csrf.js';
 import { validateBody } from '../middleware/validate.js';
-import { imageUpload } from '../middleware/upload.js';
+import { imageUpload, videoUpload } from '../middleware/upload.js';
 import { uploadLimiter } from '../middleware/rateLimit.js';
 import { createAdminCrudController } from '../controllers/crudFactory.js';
 import { getActivityLogs, getDbStatus, getOverview } from '../controllers/overviewController.js';
@@ -28,6 +28,7 @@ import {
   replaceImage,
   uploadMultipleImages,
   uploadSingleImage,
+  uploadSingleVideo,
 } from '../controllers/uploadController.js';
 import { Player } from '../models/Player.js';
 import { ManagementMember } from '../models/ManagementMember.js';
@@ -81,6 +82,13 @@ router.post(
   requirePermission('uploads:write'),
   imageUpload.single('image'),
   uploadSingleImage
+);
+router.post(
+  '/uploads/video',
+  uploadLimiter,
+  requirePermission('uploads:write'),
+  videoUpload.single('video'),
+  uploadSingleVideo
 );
 router.post(
   '/uploads/multiple',

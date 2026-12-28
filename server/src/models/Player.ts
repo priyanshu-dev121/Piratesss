@@ -20,7 +20,9 @@ export interface IPlayer extends Document {
   gameplayVideos: string[];
   role: PlayerRole;
   jerseyNumber: string;
+  tenure: string;
   biography: string;
+  profileNotes: string[];
   socialLinks: ISocialLink[];
   rosterType: RosterType;
   status: 'active' | 'inactive';
@@ -47,7 +49,9 @@ const playerSchema = new Schema<IPlayer>(
       default: 'Rusher',
     },
     jerseyNumber: { type: String, default: '—', trim: true, maxlength: 10 },
+    tenure: { type: String, default: '', trim: true, maxlength: 120 },
     biography: { type: String, default: '', maxlength: 2000 },
+    profileNotes: { type: [String], default: [] },
     socialLinks: { type: [socialLinkSchema], default: [] },
     rosterType: {
       type: String,

@@ -4,6 +4,7 @@ import { ArrowDown, ArrowUp, Eye, EyeOff, Loader2, Pencil, Plus, Search, Trash2,
 import { apiRequest, type ImageAsset } from '../lib/api';
 import { ImageUploader } from './ImageUploader';
 import { MultiImageUploader } from './MultiImageUploader';
+import { VideoClipsField } from './VideoClipsField';
 
 export type FieldType =
   | 'text'
@@ -13,6 +14,7 @@ export type FieldType =
   | 'boolean'
   | 'image'
   | 'images'
+  | 'videos'
   | 'tags'
   | 'lines'
   | 'socials';
@@ -668,6 +670,29 @@ export const ResourceCrudPage: React.FC<ResourceCrudPageProps> = ({
                           className="admin-input"
                         />
                       </div>
+                    );
+                  }
+
+                  if (field.type === 'videos') {
+                    const arr = Array.isArray(val) ? (val as string[]) : [];
+                    const category = field.folder || endpoint;
+                    const labelHint = String(
+                      formState.ign || formState.productName || formState.title || ''
+                    );
+                    return (
+                      <VideoClipsField
+                        key={field.key}
+                        label={field.label}
+                        category={category}
+                        labelHint={labelHint}
+                        value={arr}
+                        onChange={(next) =>
+                          setFormState((prev) => ({
+                            ...prev,
+                            [field.key]: next,
+                          }))
+                        }
+                      />
                     );
                   }
 

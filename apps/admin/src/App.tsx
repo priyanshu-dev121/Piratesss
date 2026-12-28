@@ -127,6 +127,7 @@ const ProtectedRoutes: React.FC = () => {
                   ],
                 },
                 { key: 'jerseyNumber', label: 'Jersey #', type: 'text', defaultValue: '01' },
+                { key: 'tenure', label: 'Roster Tenure / Tag', type: 'text', placeholder: 'e.g. Active Roster · Since 2025' },
                 {
                   key: 'status',
                   label: 'Visibility Status',
@@ -138,17 +139,23 @@ const ProtectedRoutes: React.FC = () => {
                   ],
                 },
                 { key: 'displayOrder', label: 'Display Order', type: 'number', defaultValue: 0 },
-                { key: 'profileImage', label: 'Player Photograph', type: 'image', folder: 'players' },
-                { key: 'galleryImages', label: 'Player Gallery Pics (shown on profile)', type: 'images', folder: 'players', colSpan: 2 },
+                { key: 'profileImage', label: 'Main Portrait Photograph', type: 'image', folder: 'players' },
+                { key: 'galleryImages', label: 'Player Gallery Pics (shown first on profile)', type: 'images', folder: 'players', colSpan: 2 },
                 {
                   key: 'gameplayVideos',
-                  label: 'Gameplay Videos (one URL per line, or "Title | URL")',
-                  type: 'lines',
-                  placeholder: 'Clutch Highlight | https://www.youtube.com/watch?v=...\nhttps://www.instagram.com/reel/...',
+                  label: 'Gameplay Highlights / Videos (shown after pics)',
+                  type: 'videos',
+                  folder: 'players',
                   colSpan: 2,
                 },
                 { key: 'biography', label: 'Biography', type: 'textarea' },
-                { key: 'socialLinks', label: 'Social Links', type: 'socials' },
+                {
+                  key: 'profileNotes',
+                  label: 'Profile Notes / Specs (optional)',
+                  type: 'lines',
+                  placeholder: 'Signature Weapon: MP40\nHUD: 4-Finger Claw',
+                },
+                { key: 'socialLinks', label: 'Social Links (Instagram, YouTube, etc.)', type: 'socials' },
                 ...PUBLISH_FIELDS,
               ]}
             />

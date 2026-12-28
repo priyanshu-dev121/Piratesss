@@ -168,3 +168,22 @@ export async function deleteCloudinaryImage(publicId: string): Promise<void> {
     method: 'DELETE',
   });
 }
+
+export async function uploadGameplayVideo(
+  file: File,
+  category: string,
+  label?: string,
+  onProgress?: (percent: number) => void
+): Promise<ImageAsset> {
+  const formData = new FormData();
+  formData.append('video', file);
+  formData.append('category', category);
+  if (label) formData.append('label', label);
+
+  const data = await xhrUpload<{ video: ImageAsset }>(
+    '/admin/uploads/video',
+    formData,
+    onProgress
+  );
+  return { secure_url: data.video.secure_url, public_id: data.video.public_id };
+}

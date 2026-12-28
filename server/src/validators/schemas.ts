@@ -76,7 +76,13 @@ export const playerSchema = z.object({
     .transform((items) => items.filter(Boolean)),
   role: z.enum(['IGL', 'Rusher', 'Support', 'Sniper', 'Substitute']),
   jerseyNumber: z.string().trim().max(10).optional().default('—'),
+  tenure: z.string().trim().max(120).optional().default(''),
   biography: z.string().trim().max(2000).optional().default(''),
+  profileNotes: z
+    .array(z.string().trim().max(200))
+    .optional()
+    .default([])
+    .transform((items) => items.filter(Boolean)),
   socialLinks: z.array(socialLinkSchema).optional().default([]),
   rosterType: z.enum(['active', 'substitute', 'former']).default('active'),
   status: z.enum(['active', 'inactive']).default('active'),

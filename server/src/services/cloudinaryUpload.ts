@@ -44,6 +44,22 @@ export function hasValidImageMagicBytes(buffer: Buffer): boolean {
   return false;
 }
 
+export function hasValidVideoMagicBytes(buffer: Buffer): boolean {
+  if (!buffer || buffer.length < 12) return false;
+  // MP4 / MOV: ....ftyp
+  if (buffer.toString('ascii', 4, 8) === 'ftyp') return true;
+  // WEBM / Matroska: 1A 45 DF A3
+  if (
+    buffer[0] === 0x1a &&
+    buffer[1] === 0x45 &&
+    buffer[2] === 0xdf &&
+    buffer[3] === 0xa3
+  ) {
+    return true;
+  }
+  return false;
+}
+
 export function resolveSafeFolder(category: string): string {
   if (!isValidUploadCategory(category)) {
     throw new AppError(
@@ -107,6 +123,56 @@ export async function uploadImageBuffer(
       (error, res) => {
         if (error || !res) {
           reject(new AppError(502, error?.message || 'Cloudinary upload failed.'));
+          return;
+        }
+        resolve(res);
+      }
+    );
+    stream.end(buffer);
+  });
+
+  return {
+    secure_url: result.secure_url,
+    public_id: result.public_id,
+    width: result.width,
+    height: result.height,
+    format: result.format,
+    bytes: result.bytes,
+  };
+}
+
+export async function uploadVideoBuffer(
+  buffer: Buffer,
+  category: string,
+  labelHint?: string
+): Promise<StoredImageAsset> {
+  if (!hasValidVideoMagicBytes(buffer)) {
+    throw new AppError(400, 'Invalid video file signature. Only authentic MP4, WEBM, and MOV files are accepted.');
+  }
+
+  const folder = resolveSafeFolder(category);
+
+  if (!isCloudinaryConfigured()) {
+    throw new AppError(
+      503,
+      'Cloudinary is not configured. Add CLOUDINARY_CLOUD_NAME, CLOUDINARY_API_KEY, and CLOUDINARY_API_SECRET in server/.env.'
+    );
+  }
+
+  const publicId = buildPublicId(labelHint);
+
+  const result = await new Promise<UploadApiResponse>((resolve, reject) => {
+    const stream = cloudinary.uploader.upload_stream(
+      {
+        folder,
+        public_id: publicId,
+        resource_type: 'video',
+        overwrite: false,
+        unique_filename: false,
+      },
+      (error, res) => {
+        if (error || !res) {
+          reject(new AppError(502, error?.message || 'Cloudinary video upload failed.'));
           return;
         }
         resolve(res);
