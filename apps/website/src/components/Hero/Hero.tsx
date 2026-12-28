@@ -215,6 +215,46 @@ export const Hero: React.FC = () => {
                   className="h-full w-full object-cover object-top transition-all duration-700 ease-out group-hover/heroart:scale-[1.045] group-hover/heroart:brightness-[1.07] group-hover/heroart:contrast-[1.03]"
                 />
 
+                {/* Minimal silk flag wave ripple across dark obsidian backdrop */}
+                <div
+                  aria-hidden="true"
+                  className="animate-flag-silk pointer-events-none absolute -inset-x-10 inset-y-4 opacity-40 mix-blend-screen transition-opacity duration-700 group-hover/heroart:opacity-85"
+                  style={{
+                    background:
+                      'linear-gradient(108deg, transparent 14%, rgba(255,153,51,0.065) 26%, rgba(142,181,201,0.09) 38%, transparent 50%, rgba(242,241,236,0.075) 62%, rgba(76,161,173,0.085) 74%, rgba(19,136,8,0.06) 84%, transparent 94%)',
+                  }}
+                />
+
+                {/* Subtle waving banner edge fold highlight */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 400 500"
+                  preserveAspectRatio="none"
+                  className="animate-flag-silk pointer-events-none absolute inset-0 h-full w-full opacity-35 mix-blend-screen transition-opacity duration-700 group-hover/heroart:opacity-75"
+                  style={{ animationDelay: '-2.8s', animationDuration: '9.5s' }}
+                >
+                  <defs>
+                    <linearGradient id="hero-flag-fold" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stopColor="rgba(255,153,51,0.16)" />
+                      <stop offset="48%" stopColor="rgba(242,241,236,0.14)" />
+                      <stop offset="100%" stopColor="rgba(19,136,8,0.16)" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M-20,90 C90,40 160,150 280,105 C350,78 395,115 430,95"
+                    fill="none"
+                    stroke="url(#hero-flag-fold)"
+                    strokeWidth="1.25"
+                    opacity="0.7"
+                  />
+                  <path
+                    d="M-20,126 C85,78 165,184 285,138 C355,110 398,148 430,128"
+                    fill="none"
+                    stroke="rgba(142,181,201,0.18)"
+                    strokeWidth="0.9"
+                  />
+                </svg>
+
                 {/* Cursor-following champagne brass & sea-teal spotlight aura */}
                 <div
                   aria-hidden="true"
@@ -250,8 +290,17 @@ export const Hero: React.FC = () => {
             {/* Restrained division badge floating cleanly in lower fade */}
             <Link
               to="/roster"
-              className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between gap-2 rounded-xl border border-brass/20 bg-obsidian/75 px-3.5 py-2 backdrop-blur-md transition-all duration-500 group-hover/heroart:-translate-y-0.5 group-hover/heroart:border-brass/45 group-hover/heroart:bg-obsidian/88 group-hover/heroart:shadow-[0_14px_38px_-14px_rgba(200,169,120,0.35)] sm:bottom-6 sm:left-8 sm:right-8 sm:px-4 sm:py-2.5"
+              className="absolute bottom-3 left-4 right-4 z-20 flex items-center justify-between gap-2 overflow-hidden rounded-xl border border-brass/20 bg-obsidian/75 px-3.5 py-2 backdrop-blur-md transition-all duration-500 group-hover/heroart:-translate-y-0.5 group-hover/heroart:border-brass/45 group-hover/heroart:bg-obsidian/88 group-hover/heroart:shadow-[0_14px_38px_-14px_rgba(200,169,120,0.35)] sm:bottom-6 sm:left-8 sm:right-8 sm:px-4 sm:py-2.5"
             >
+              {/* Minimalist tricolour hairline ribbon along bottom edge of pill */}
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-x-0 bottom-0 h-[1.5px] opacity-55 transition-opacity duration-500 group-hover/heroart:opacity-95"
+                style={{
+                  background:
+                    'linear-gradient(90deg, rgba(255,153,51,0.85) 0%, rgba(242,241,236,0.85) 50%, rgba(19,136,8,0.85) 100%)',
+                }}
+              />
               <div className="flex items-center gap-2.5 sm:gap-3">
                 <PiratesMark className="h-6 w-6 transition-transform duration-500 group-hover/heroart:scale-105 sm:h-7 sm:w-7" />
                 <div className="leading-none">
@@ -263,7 +312,18 @@ export const Hero: React.FC = () => {
                   </p>
                 </div>
               </div>
-              <span className="inline-flex items-center gap-1 font-mono text-[9.5px] uppercase tracking-[0.16em] text-sea transition-colors duration-300 group-hover/heroart:text-brass sm:text-[10px]">
+              <span className="inline-flex items-center gap-1.5 font-mono text-[9.5px] uppercase tracking-[0.16em] text-sea transition-colors duration-300 group-hover/heroart:text-brass sm:text-[10px]">
+                {/* Tiny minimal waving tricolour flag icon */}
+                <svg
+                  aria-hidden="true"
+                  viewBox="0 0 18 12"
+                  className="h-2.5 w-3.5 shrink-0 opacity-85 transition-transform duration-500 group-hover/heroart:scale-110"
+                >
+                  <path d="M1 1.5 Q5.5 0.3 9 1.5 T17 1.5 V4.5 Q13.5 3.3 9 4.5 T1 4.5 Z" fill="#FF9933" />
+                  <path d="M1 4.5 Q5.5 3.3 9 4.5 T17 4.5 V7.5 Q13.5 6.3 9 7.5 T1 7.5 Z" fill="#F2F1EC" />
+                  <circle cx="9" cy="6" r="1.05" fill="#1D4ED8" />
+                  <path d="M1 7.5 Q5.5 6.3 9 7.5 T17 7.5 V10.5 Q13.5 9.3 9 10.5 T1 10.5 Z" fill="#138808" />
+                </svg>
                 <span>FF · DIV 01</span>
                 <ArrowRight className="h-3 w-3 -translate-x-1 opacity-0 transition-all duration-300 group-hover/heroart:translate-x-0 group-hover/heroart:opacity-100" />
               </span>

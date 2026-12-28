@@ -334,6 +334,20 @@
   animation-play-state: paused;
 }
 
+@keyframes flag-silk-drift {
+  0%,
+  100% {
+    transform: translate3d(-4%, 0, 0) skewY(-2deg) scaleX(1);
+  }
+  50% {
+    transform: translate3d(4%, -1.5%, 0) skewY(2deg) scaleX(1.04);
+  }
+}
+
+.animate-flag-silk {
+  animation: flag-silk-drift 7.5s ease-in-out infinite;
+}
+
 .animate-mote {
   animation: mote-drift 9s ease-in-out infinite;
 }
@@ -342,6 +356,7 @@
   .animate-compass-slow,
   .animate-compass-reverse,
   .animate-ticker,
+  .animate-flag-silk,
   .animate-mote {
     animation: none;
   }
